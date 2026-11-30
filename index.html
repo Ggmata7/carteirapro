@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CarteiraPro" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CarteiraPro</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'] },
+        colors: { iosbg: '#09090b', ioscard: '#141418', iosborder: '#24242c', brand: '#8b5cf6' }
+      } }
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .card { @apply rounded-3xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder p-5; }
+      .tile { @apply rounded-2xl bg-zinc-100 dark:bg-zinc-900; }
+      .inp { @apply w-full px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-iosborder text-base focus:outline-none focus:border-violet-500; }
+      .lbl { @apply block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1; }
+      .btn { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700; }
+      .btn-pri { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition bg-violet-600 hover:bg-violet-500 text-white; }
+      .btn-ok { @apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition bg-emerald-600 hover:bg-emerald-500 text-white; }
+      .icon-btn { @apply p-2 rounded-xl bg-zinc-100 dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:bg-zinc-200 dark:hover:bg-zinc-800 transition; }
+      .sub { @apply text-xs text-zinc-500 dark:text-zinc-400; }
+      .h3 { @apply text-sm font-bold; }
+      .chip { @apply text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap; }
+      .sheet { @apply fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4; }
+      .sheet-body { @apply w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder p-5 max-h-[92vh] overflow-y-auto space-y-4 text-xs; }
+    }
+  </style>
+  <style>
+    :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    html, body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    body { padding-top: var(--safe-top); padding-bottom: calc(82px + var(--safe-bottom)); }
+    .ios-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .ios-tab-bar { padding-bottom: calc(8px + var(--safe-bottom)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] { accent-color: #8b5cf6; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #ptr { transition: transform .15s ease-out, opacity .15s; }
+    @media (prefers-reduced-motion: reduce) { .fade-in, .spin { animation: none; } }
+    .sheet-body { padding-bottom: calc(20px + var(--safe-bottom)); }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-iosbg dark:text-zinc-100 font-sans antialiased selection:bg-violet-500/30">
+
+  <!-- Pull to refresh indicator -->
+  <div id="ptr" class="fixed left-1/2 z-40 -translate-x-1/2 opacity-0 pointer-events-none" style="top:calc(var(--safe-top) + 64px)">
+    <div class="w-9 h-9 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-lg"><i data-lucide="refresh-cw" class="w-4 h-4" id="ptr-icon"></i></div>
+  </div>
+
+  <header class="sticky top-0 z-30 ios-blur bg-white/85 dark:bg-iosbg/85 border-b border-zinc-200 dark:border-iosborder">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20 shrink-0">
+          <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight truncate">CarteiraPro <span class="text-xs font-semibold text-violet-500">v2</span></h1>
+          <p id="header-status" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Dados locais</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-refresh" type="button" title="Atualizar cotações e indicadores" class="icon-btn"><i data-lucide="refresh-cw" class="w-4 h-4" id="refresh-icon"></i></button>
+        <button id="btn-toggle-privacy" type="button" title="Ocultar valores" class="icon-btn"><i data-lucide="eye" class="w-4 h-4"></i></button>
+        <button id="btn-open-config" type="button" title="Configurações" class="icon-btn"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-4 pb-6 space-y-5">
+
+    <!-- ==================== RESUMO ==================== -->
+    <section id="view-resumo" class="space-y-5 fade-in">
+      <div id="onboarding"></div>
+      <div id="resumo-banner"></div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-violet-700 via-violet-800 to-indigo-950 text-white p-5 sm:p-6 shadow-xl shadow-violet-950/30 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex flex-wrap items-start justify-between gap-4 relative">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-violet-200 font-medium">Patrimônio total</p>
+            <h2 id="kpi-total" class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">R$ 0,00</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs">
+              <span id="kpi-resultado" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 font-semibold">--</span>
+              <span class="text-violet-200">Custo: <strong id="kpi-custo" class="text-white">R$ 0,00</strong></span>
+            </div>
+          </div>
+          <div class="bg-black/25 rounded-2xl p-3.5 border border-white/10 min-w-[170px]">
+            <p class="text-xs text-violet-200">Renda passiva estimada</p>
+            <p id="kpi-renda" class="text-xl font-bold text-emerald-300 mt-0.5">R$ 0,00</p>
+            <p class="text-xs text-violet-200 mt-1">YoC: <strong id="kpi-yoc" class="text-white">0,00%</strong> a.a.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/15 text-xs">
+          <div><span class="text-violet-200 block">Selic meta</span><strong id="m-selic" class="text-sm">--</strong><span id="m-selic-d" class="block text-[10px] text-violet-300"></span></div>
+          <div><span class="text-violet-200 block">CDI</span><strong id="m-cdi" class="text-sm">--</strong><span id="m-cdi-d" class="block text-[10px] text-violet-300"></span></div>
+          <div><span class="text-violet-200 block">IPCA 12M</span><strong id="m-ipca" class="text-sm">--</strong><span id="m-ipca-d" class="block text-[10px] text-violet-300"></span></div>
+        </div>
+      </div>
+
+      <div id="card-proximo-aporte"></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button data-goto="decisao" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-violet-500 transition text-left">
+          <span class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          <div class="min-w-0"><p class="text-xs font-semibold truncate">Plano de aporte</p><p class="text-[11px] text-zinc-500 truncate">O que comprar</p></div>
+        </button>
+        <button id="qa-compra" type="button" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-emerald-500 transition text-left">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i data-lucide="plus-circle" class="w-4 h-4"></i></span>
+          <div class="min-w-0"><p class="text-xs font-semibold truncate">Registrar compra</p><p class="text-[11px] text-zinc-500 truncate">Ação, FII ou RF</p></div>
+        </button>
+        <button data-goto="agenda" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-amber-500 transition text-left">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-4 h-4"></i></span>
+          <div class="min-w-0"><p class="text-xs font-semibold truncate">Agenda</p><p class="text-[11px] text-zinc-500 truncate">Aportes e proventos</p></div>
+        </button>
+        <button data-goto="futuro" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-sky-500 transition text-left">
+          <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0"><i data-lucide="rocket" class="w-4 h-4"></i></span>
+          <div class="min-w-0"><p class="text-xs font-semibold truncate">Projeção</p><p class="text-[11px] text-zinc-500 truncate">Em reais de hoje</p></div>
+        </button>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="h3 flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>Diagnóstico da carteira</h3>
+          <span id="diag-perfil" class="chip bg-violet-500/15 text-violet-500 text-[11px] px-2.5 py-1">Moderado</span>
+        </div>
+        <div id="diag-lista" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card">
+          <h3 class="h3 mb-1">Distribuição por classe</h3>
+          <p class="sub mb-3">Atual contra a meta do seu perfil</p>
+          <div class="relative h-56"><canvas id="chart-alocacao"></canvas></div>
+          <div id="alocacao-legenda" class="grid grid-cols-2 gap-2 mt-3 text-xs"></div>
+        </div>
+        <div class="card">
+          <h3 class="h3 mb-1">Exposição ao risco</h3>
+          <p class="sub mb-3">O que está por trás de cada ativo. Limite por exposição: <strong id="lbl-lim-exp">40%</strong></p>
+          <div id="exposicao-lista" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex items-center justify-between mb-3">
+          <div><h3 class="h3">Próximos 30 dias</h3><p class="sub">Aportes, Data-Com e pagamentos</p></div>
+          <button data-goto="agenda" type="button" class="qa btn">Agenda completa</button>
+        </div>
+        <div id="resumo-proximos" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CARTEIRA ==================== -->
+    <section id="view-carteira" class="hidden space-y-4 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Meus ativos</h2>
+          <p id="carteira-count" class="sub">0 ativos</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-novo-ativo" type="button" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Ativo</button>
+          <button id="btn-nova-compra" type="button" class="btn-pri shadow-lg shadow-violet-600/25"><i data-lucide="shopping-cart" class="w-4 h-4"></i>Compra/Venda</button>
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="busca" type="text" placeholder="Buscar por ticker, nome ou setor" class="inp pl-10 rounded-2xl bg-white dark:bg-ioscard" />
+        </div>
+        <div id="filtros" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="lista-ativos" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div class="card space-y-3">
+        <div><h3 class="h3">Movimentações</h3><p class="sub">Cada compra e venda registrada. O preço médio sai daqui.</p></div>
+        <div id="lista-trades" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== AGENDA ==================== -->
+    <section id="view-agenda" class="hidden space-y-5 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Agenda</h2>
+          <p class="sub">Dia de aporte, Data-Com, Data-Ex e pagamentos</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-anuncio" type="button" class="btn"><i data-lucide="megaphone" class="w-4 h-4"></i>Anúncio</button>
+          <button id="btn-recebido" type="button" class="btn-ok"><i data-lucide="banknote" class="w-4 h-4"></i>Recebido</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card p-4"><p class="sub">Mensal FIIs + Infra</p><p id="ag-kpi-fii" class="text-xl font-bold text-emerald-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Isento de IR (PF)</p></div>
+        <div class="card p-4"><p class="sub">Projeção 12 meses</p><p id="ag-kpi-ano" class="text-xl font-bold text-violet-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Todas as classes</p></div>
+        <div class="card p-4"><p class="sub">A receber (30 dias)</p><p id="ag-kpi-30" class="text-xl font-bold text-amber-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Estimado + anunciado</p></div>
+        <div class="card p-4"><p class="sub">Recebido no ano</p><p id="ag-kpi-rec" class="text-xl font-bold text-sky-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Confirmado por você</p></div>
+      </div>
+
+      <div id="ag-pendentes"></div>
+
+      <div class="card space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="h3">Linha do tempo (90 dias)</h3>
+            <p class="sub">Estimado = calculado pela regra do ativo. Anunciado = data oficial (você lançou ou veio da API).</p>
+          </div>
+          <button id="btn-ics" type="button" class="btn"><i data-lucide="calendar-plus" class="w-4 h-4"></i>Calendário</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <span class="chip bg-violet-500/15 text-violet-500">Aporte</span>
+          <span class="chip bg-amber-500/15 text-amber-500">Data-Com</span>
+          <span class="chip bg-emerald-500/15 text-emerald-500">Pagamento</span>
+        </div>
+        <div id="ag-timeline" class="space-y-3"></div>
+        <p class="text-[11px] text-zinc-500 leading-relaxed pt-2 border-t border-zinc-200 dark:border-iosborder">Na Data-Ex a cota costuma cair perto do valor do provento. Comprar antes da Data-Com organiza o fluxo de renda, mas não é ganho extra.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card">
+          <h3 class="h3 mb-1">Recebido por mês</h3>
+          <p class="sub mb-3">Evolução real dos proventos confirmados</p>
+          <div class="relative h-56"><canvas id="chart-dividendos"></canvas></div>
+        </div>
+        <div class="card flex flex-col">
+          <h3 class="h3 mb-1">Histórico</h3>
+          <p class="sub mb-3">Recebidos e anúncios lançados</p>
+          <div id="historico-prov" class="space-y-2 max-h-64 overflow-y-auto pr-1 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DECISÃO ==================== -->
+    <section id="view-decisao" class="hidden space-y-5 fade-in">
+      <div>
+        <h2 class="text-xl font-bold tracking-tight">Plano de aporte</h2>
+        <p class="sub">Um aporte por mês, na data fixa. O plano respeita metas por classe e limites de concentração.</p>
+      </div>
+
+      <div class="card space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="h3 flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i>Fluxo de caixa do mês</h3>
+          <span id="fc-status" class="chip"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl" for="fc-renda">Renda líquida mensal</label><input id="fc-renda" type="number" inputmode="decimal" min="0" step="50" class="inp" /></div>
+          <div><label class="lbl" for="fc-gastos">Gastos mensais</label><input id="fc-gastos" type="number" inputmode="decimal" min="0" step="50" class="inp" /></div>
+          <div><label class="lbl" for="fc-reserva">Reserva de emergência hoje</label><input id="fc-reserva" type="number" inputmode="decimal" min="0" step="100" class="inp" /></div>
+          <div><label class="lbl" for="fc-meses">Reserva alvo (meses de gasto)</label><input id="fc-meses" type="number" inputmode="numeric" min="0" max="24" step="1" class="inp" /></div>
+        </div>
+        <div id="fc-resultado" class="tile p-3.5 text-xs leading-relaxed"></div>
+      </div>
+
+      <div class="card space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-aporte" class="lbl">Valor do aporte (R$)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-violet-500">R$</span>
+              <input id="input-aporte" type="number" inputmode="decimal" min="50" step="50" class="inp pl-10 font-bold" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" data-quick="1000" class="quick btn px-2.5 py-1">R$ 1k</button>
+              <button type="button" data-quick="2000" class="quick btn px-2.5 py-1">R$ 2k</button>
+              <button type="button" data-quick="5000" class="quick btn px-2.5 py-1">R$ 5k</button>
+              <button type="button" id="btn-usar-sobra" class="btn px-2.5 py-1 text-emerald-600 dark:text-emerald-400">Usar sobra do mês</button>
+            </div>
+          </div>
+          <div>
+            <label class="lbl">Perfil</label>
+            <div id="perfil-sel" class="grid grid-cols-3 gap-2">
+              <button type="button" data-perfil="conservador" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Conservador</button>
+              <button type="button" data-perfil="moderado" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Moderado</button>
+              <button type="button" data-perfil="arrojado" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Arrojado</button>
+            </div>
+            <p id="perfil-desc" class="text-[11px] text-zinc-500 mt-2"></p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-zinc-200 dark:border-iosborder">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-semibold">Meta por classe</span>
+            <span id="meta-soma" class="font-bold text-emerald-500">Total: 100%</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="tile p-3"><div class="flex justify-between mb-1"><span>Ações</span><strong id="lbl-meta-acoes">35%</strong></div><input id="range-meta-acoes" type="range" min="0" max="80" step="5" class="w-full" /></div>
+            <div class="tile p-3"><div class="flex justify-between mb-1"><span>FIIs &amp; FI-Infra</span><strong id="lbl-meta-fiis">45%</strong></div><input id="range-meta-fiis" type="range" min="0" max="80" step="5" class="w-full" /></div>
+            <div class="tile p-3"><div class="flex justify-between mb-1"><span>Renda Fixa</span><strong id="lbl-meta-rf">20%</strong></div><input id="range-meta-rf" type="range" min="0" max="80" step="5" class="w-full" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-4">
+        <div>
+          <h3 class="h3 flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-violet-500"></i><span id="plano-titulo">Plano para o próximo aporte</span></h3>
+          <p id="plano-sub" class="sub"></p>
+        </div>
+        <div id="plano-classes" class="grid grid-cols-3 gap-2 text-xs"></div>
+        <div id="plano-cards" class="space-y-3"></div>
+        <div id="plano-bloqueados" class="text-[11px] text-zinc-500 leading-relaxed"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <h3 class="h3">Termômetro de preço médio</h3>
+        <p class="sub">Abaixo do PM, um aporte baixa seu custo, desde que o ativo não passe do limite de concentração.</p>
+        <div id="termometro" class="space-y-2.5"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="h3 flex items-center gap-2"><i data-lucide="radar" class="w-4 h-4 text-emerald-500"></i>Radar (lista de observação)</h3>
+            <p class="sub">Cotação ao vivo. DY e P/VP são referência que você edita; confira antes de comprar.</p>
+          </div>
+          <button id="btn-radar-add" type="button" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Ticker</button>
+        </div>
+        <div id="radar-lista" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <p class="text-[11px] text-zinc-500">Ferramenta pessoal de apoio à decisão. Não é recomendação de investimento.</p>
+      </div>
+    </section>
+
+    <!-- ==================== FUTURO ==================== -->
+    <section id="view-futuro" class="hidden space-y-5 fade-in">
+      <div>
+        <h2 class="text-xl font-bold tracking-tight">Projeção</h2>
+        <p class="sub">Efeito bola de neve, com cenários e opção de ver tudo em reais de hoje.</p>
+      </div>
+      <div class="card space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Aporte mensal</span><strong id="lbl-sim-aporte" class="text-violet-500"></strong></div><input id="sim-aporte" type="range" min="200" max="15000" step="100" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Horizonte</span><strong id="lbl-sim-anos" class="text-violet-500"></strong></div><input id="sim-anos" type="range" min="1" max="35" step="1" value="15" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Rentabilidade nominal (cenário base)</span><strong id="lbl-sim-taxa" class="text-emerald-500"></strong></div><input id="sim-taxa" type="range" min="6" max="18" step="0.5" value="11.5" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Meta de renda mensal</span><strong id="lbl-sim-meta" class="text-amber-500"></strong></div><input id="sim-meta" type="range" min="500" max="30000" step="250" value="3000" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Aumento do aporte por ano</span><strong id="lbl-sim-cresc" class="text-violet-500"></strong></div><input id="sim-cresc" type="range" min="0" max="10" step="0.5" value="0" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span class="font-semibold">Inflação média projetada</span><strong id="lbl-sim-ipca" class="text-rose-500"></strong></div><input id="sim-ipca" type="range" min="2" max="10" step="0.25" value="4.5" class="w-full" /></div>
+        </div>
+        <div class="flex flex-col gap-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder text-xs font-semibold">
+          <label class="inline-flex items-center gap-2.5"><input id="sim-real" type="checkbox" checked class="w-4 h-4 accent-violet-600" />Mostrar em reais de hoje (desconta a inflação)</label>
+          <label class="inline-flex items-center gap-2.5"><input id="sim-reinvestir" type="checkbox" checked class="w-4 h-4 accent-violet-600" />Reinvestir 100% dos proventos</label>
+        </div>
+        <div id="sim-cenarios" class="grid grid-cols-3 gap-2 text-xs"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="card p-4"><p class="sub">Patrimônio projetado</p><p id="sim-kpi-pat" class="text-2xl font-bold text-violet-500 mt-1"></p><p id="sim-kpi-juros" class="text-[11px] text-emerald-500 mt-0.5"></p></div>
+        <div class="card p-4"><p class="sub">Renda mensal projetada</p><p id="sim-kpi-renda" class="text-2xl font-bold text-emerald-500 mt-1"></p><p id="sim-kpi-dy" class="text-[11px] text-zinc-500 mt-0.5"></p></div>
+        <div class="card p-4"><p class="sub">Total aportado do bolso</p><p id="sim-kpi-aport" class="text-2xl font-bold mt-1"></p><p class="text-[11px] text-zinc-500 mt-0.5">Patrimônio inicial + aportes</p></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card"><h3 class="h3 mb-1">Patrimônio</h3><p id="sim-unid" class="sub mb-3"></p><div class="relative h-64"><canvas id="chart-proj-pat"></canvas></div></div>
+        <div class="card"><h3 class="h3 mb-1">Renda mensal</h3><p class="sub mb-3">Cenário base, fim de cada ano</p><div class="relative h-64"><canvas id="chart-proj-renda"></canvas></div></div>
+      </div>
+      <div class="card space-y-3">
+        <h3 class="h3 flex items-center gap-2"><i data-lucide="snowflake" class="w-4 h-4 text-sky-400"></i>Número mágico dos fundos</h3>
+        <p class="sub">Cotas necessárias para o rendimento mensal comprar uma cota nova sozinho.</p>
+        <div id="magic" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-0 inset-x-0 z-40 ios-blur bg-white/90 dark:bg-iosbg/90 border-t border-zinc-200 dark:border-iosborder ios-tab-bar">
+    <div class="max-w-5xl mx-auto px-2 pt-2 grid grid-cols-5 gap-1">
+      <button type="button" data-tab="resumo" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Resumo</span></button>
+      <button type="button" data-tab="carteira" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="briefcase" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Carteira</span></button>
+      <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Agenda</span></button>
+      <button type="button" data-tab="decisao" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Aporte</span></button>
+      <button type="button" data-tab="futuro" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="line-chart" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Futuro</span></button>
+    </div>
+  </nav>
+
+  <!-- ===== MODAL ATIVO ===== -->
+  <div id="modal-ativo" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 id="ativo-titulo" class="text-base font-bold">Novo ativo</h3>
+        <button type="button" data-close="modal-ativo" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-ativo" class="space-y-3">
+        <input type="hidden" id="at-orig" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Ticker / código</label><input id="at-ticker" required placeholder="HGLG11" class="inp uppercase font-bold" autocapitalize="characters" /></div>
+          <div><label class="lbl">Classe</label>
+            <select id="at-classe" class="inp"><option>Ação</option><option>FII/Fiagro</option><option>FI-Infra</option><option>Renda Fixa</option></select></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Nome</label><input id="at-nome" placeholder="Pátria Logística" class="inp" /></div>
+          <div><label class="lbl">Setor</label><input id="at-setor" placeholder="Logística" class="inp" /></div>
+        </div>
+        <div><label class="lbl">Exposição (o risco por trás)</label><input id="at-exp" list="lista-exp" placeholder="Crédito privado, Bancos, Commodities..." class="inp" /><datalist id="lista-exp"></datalist></div>
+
+        <div id="at-bloco-rv" class="space-y-3">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div><label class="lbl">Cotação</label><input id="at-cot" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+            <div><label class="lbl">DY 12M (%)</label><input id="at-dy" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+            <div><label class="lbl">P/VP</label><input id="at-pvp" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="lbl">Último provento por cota (R$)</label><input id="at-div" type="number" step="0.0001" min="0" inputmode="decimal" class="inp" /></div>
+            <div><label class="lbl">Frequência</label><input id="at-freq" placeholder="Mensal" class="inp" /></div>
+          </div>
+          <div class="tile p-3 space-y-3">
+            <p class="font-semibold">Regra das datas (para a agenda calcular sozinha)</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="lbl">Data-Com</label>
+                <select id="at-rc-tipo" class="inp">
+                  <option value="manual">Sem regra (só anúncios)</option>
+                  <option value="ultimoDU">Último dia útil do mês</option>
+                  <option value="dia">Dia fixo (ou útil anterior)</option>
+                  <option value="nDU">N-ésimo dia útil do mês</option>
+                </select></div>
+              <div><label class="lbl">Dia / N</label><input id="at-rc-n" type="number" min="1" max="31" class="inp" /></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="col-span-3 sm:col-span-1"><label class="lbl">Pagamento</label>
+                <select id="at-rp-tipo" class="inp">
+                  <option value="manual">Sem regra</option>
+                  <option value="du">N-ésimo dia útil, X meses depois</option>
+                  <option value="duApos">N dias úteis após a Data-Com</option>
+                </select></div>
+              <div><label class="lbl">N</label><input id="at-rp-n" type="number" min="1" max="40" class="inp" /></div>
+              <div><label class="lbl">Meses depois</label><input id="at-rp-m" type="number" min="0" max="6" class="inp" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="at-bloco-rf" class="hidden tile p-3 space-y-3">
+          <p class="font-semibold">Renda fixa: o valor atual é estimado pelo indexador (bruto de IR)</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="lbl">Indexador</label>
+              <select id="at-rf-idx" class="inp"><option value="SELIC">Selic + spread</option><option value="CDI">% do CDI</option><option value="IPCA">IPCA + taxa</option><option value="PRE">Prefixado</option></select></div>
+            <div><label class="lbl" id="at-rf-taxa-lbl">Taxa</label><input id="at-rf-taxa" type="number" step="0.01" inputmode="decimal" class="inp" /></div>
+          </div>
+          <div><label class="lbl">Vencimento</label><input id="at-rf-venc" type="date" class="inp" /></div>
+        </div>
+
+        <div id="at-bloco-inicial" class="tile p-3 space-y-3">
+          <p class="font-semibold">Primeira compra (opcional)</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div><label class="lbl">Data</label><input id="at-ini-data" type="date" class="inp" /></div>
+            <div><label class="lbl" id="at-ini-qtd-lbl">Quantidade</label><input id="at-ini-qtd" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+            <div id="at-ini-preco-box"><label class="lbl">Preço (R$)</label><input id="at-ini-preco" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+          </div>
+        </div>
+
+        <div id="at-hist" class="hidden space-y-2"></div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button id="btn-at-excluir" type="button" class="btn text-rose-500 hidden">Excluir ativo</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" data-close="modal-ativo" class="btn">Cancelar</button>
+            <button type="submit" class="btn-pri">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL TRADE ===== -->
+  <div id="modal-trade" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Registrar movimentação</h3>
+        <button type="button" data-close="modal-trade" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-trade" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2 p-1 tile">
+          <button type="button" data-tipo="C" class="tipo-btn py-2 rounded-xl font-semibold">Compra</button>
+          <button type="button" data-tipo="V" class="tipo-btn py-2 rounded-xl font-semibold">Venda</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Ativo</label><input id="tr-ticker" list="lista-tickers" required class="inp uppercase font-bold" autocapitalize="characters" /><datalist id="lista-tickers"></datalist></div>
+          <div><label class="lbl">Data</label><input id="tr-data" type="date" required class="inp" /></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div><label class="lbl" id="tr-qtd-lbl">Quantidade</label><input id="tr-qtd" type="number" step="0.01" min="0.01" required inputmode="decimal" class="inp font-bold" /></div>
+          <div id="tr-preco-box"><label class="lbl">Preço (R$)</label><input id="tr-preco" type="number" step="0.01" min="0.01" inputmode="decimal" class="inp font-bold" /></div>
+          <div><label class="lbl">Taxas (R$)</label><input id="tr-taxas" type="number" step="0.01" min="0" inputmode="decimal" class="inp" /></div>
+        </div>
+        <div id="tr-preview" class="p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/20 leading-relaxed"></div>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close="modal-trade" class="btn">Cancelar</button>
+          <button type="submit" class="btn-ok">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL PROVENTO ===== -->
+  <div id="modal-prov" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 id="prov-titulo" class="text-base font-bold">Provento</h3>
+        <button type="button" data-close="modal-prov" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-prov" class="space-y-3">
+        <input type="hidden" id="pv-modo" />
+        <div><label class="lbl">Ativo</label><select id="pv-ticker" class="inp font-semibold"></select></div>
+        <div id="pv-bloco-anuncio" class="grid grid-cols-3 gap-2.5">
+          <div><label class="lbl">Data-Com</label><input id="pv-com" type="date" class="inp" /></div>
+          <div><label class="lbl">Pagamento</label><input id="pv-pgto" type="date" class="inp" /></div>
+          <div><label class="lbl">R$ por cota</label><input id="pv-cota" type="number" step="0.0001" min="0" inputmode="decimal" class="inp" /></div>
+        </div>
+        <div id="pv-bloco-recebido" class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Valor recebido (R$)</label><input id="pv-valor" type="number" step="0.01" min="0.01" inputmode="decimal" class="inp font-bold" /></div>
+          <div><label class="lbl">Data do crédito</label><input id="pv-data" type="date" class="inp" /></div>
+        </div>
+        <p id="pv-hint" class="text-zinc-500"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close="modal-prov" class="btn">Cancelar</button>
+          <button type="submit" class="btn-ok">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL RADAR ===== -->
+  <div id="modal-radar" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 id="rd-titulo" class="text-base font-bold">Radar</h3>
+        <button type="button" data-close="modal-radar" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-radar" class="space-y-3">
+        <input type="hidden" id="rd-orig" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Ticker</label><input id="rd-ticker" required class="inp uppercase font-bold" autocapitalize="characters" /></div>
+          <div><label class="lbl">Classe</label><select id="rd-classe" class="inp"><option>Ação</option><option>FII/Fiagro</option><option>FI-Infra</option><option>Renda Fixa</option></select></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="lbl">Nome</label><input id="rd-nome" class="inp" /></div>
+          <div><label class="lbl">Exposição</label><input id="rd-exp" list="lista-exp" class="inp" /></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div><label class="lbl">DY 12M (%)</label><input id="rd-dy" type="number" step="0.01" inputmode="decimal" class="inp" /></div>
+          <div><label class="lbl">P/VP</label><input id="rd-pvp" type="number" step="0.01" inputmode="decimal" class="inp" /></div>
+          <div><label class="lbl">Provento/cota</label><input id="rd-div" type="number" step="0.0001" inputmode="decimal" class="inp" /></div>
+        </div>
+        <div><label class="lbl">Por que está no radar</label><input id="rd-nota" class="inp" /></div>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-rd-excluir" type="button" class="btn text-rose-500">Remover</button>
+          <div class="flex gap-2"><button type="button" data-close="modal-radar" class="btn">Cancelar</button><button type="submit" class="btn-pri">Salvar</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL CONFIG ===== -->
+  <div id="modal-config" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Configurações</h3>
+        <button type="button" data-close="modal-config" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="font-bold text-sm">Dados ao vivo</p>
+        <label class="lbl" for="cfg-token">Token da brapi.dev (plano gratuito serve)</label>
+        <div class="flex gap-2">
+          <input id="cfg-token" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui o token" class="inp flex-1" />
+          <button id="btn-token-ver" type="button" class="btn px-3"><i data-lucide="eye" class="w-4 h-4"></i></button>
+        </div>
+        <label class="inline-flex items-center gap-2.5 font-semibold"><input id="cfg-auto" type="checkbox" class="w-4 h-4 accent-violet-600" />Atualizar sozinho ao abrir (se passou de 30 min)</label>
+        <button id="btn-cfg-testar" type="button" class="btn-pri w-full"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Salvar e atualizar agora</button>
+        <p id="cfg-status" class="text-zinc-500 leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder">
+        <p class="font-bold text-sm">Aporte</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div><label class="lbl">Dia do mês</label><input id="cfg-dia" type="number" min="1" max="28" class="inp" /></div>
+          <div><label class="lbl">Limite por ativo %</label><input id="cfg-lim" type="number" min="5" max="100" class="inp" /></div>
+          <div><label class="lbl">Limite por exposição %</label><input id="cfg-lime" type="number" min="10" max="100" class="inp" /></div>
+        </div>
+        <p class="text-zinc-500">Se o dia cair em fim de semana ou feriado da B3, o app usa o próximo dia útil.</p>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t border-zinc-200 dark:border-iosborder">
+        <p class="font-bold text-sm">Aparência</p>
+        <button id="btn-tema" type="button" class="btn w-full"><i data-lucide="sun" class="w-4 h-4"></i>Alternar tema claro/escuro</button>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t border-zinc-200 dark:border-iosborder">
+        <p class="font-bold text-sm">Backup</p>
+        <p id="cfg-backup-info" class="text-zinc-500"></p>
+        <button id="btn-exportar" type="button" class="btn w-full"><i data-lucide="download" class="w-4 h-4"></i>Exportar backup (JSON)</button>
+        <label class="btn w-full cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo (v1 ou v2)<input id="input-importar" type="file" accept=".json,application/json" class="hidden" /></label>
+        <details class="tile p-3">
+          <summary class="font-semibold cursor-pointer">Colar JSON em vez de arquivo</summary>
+          <textarea id="cfg-colar" rows="4" class="inp mt-2 font-mono text-xs" placeholder='{"version":2,...}'></textarea>
+          <button id="btn-colar" type="button" class="btn-pri w-full mt-2">Importar texto colado</button>
+        </details>
+        <button id="btn-apagar" type="button" class="btn w-full text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i>Apagar todos os dados deste aparelho</button>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/20 space-y-1">
+        <p class="font-bold text-violet-500">Instalar no iPhone</p>
+        <p class="text-zinc-500 leading-relaxed">Abra este endereço no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início. Os dados ficam só neste aparelho; exporte o backup de vez em quando.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold shadow-2xl max-w-[90vw] text-center" style="top:calc(var(--safe-top) + 64px)"></div>
+
+<script>
+{
+// =====================================================================
+// UTILITÁRIOS
+// =====================================================================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const round2 = n => Math.round(n * 100) / 100;
+const STORAGE_KEY = 'carteirapro_v2';
+const TEST_TICKERS = ['PETR4', 'VALE3', 'ITUB4', 'MGLU3'];
+const CLASSES = ['Ação', 'FII/Fiagro', 'FI-Infra', 'Renda Fixa'];
+const isFundo = c => c === 'FII/Fiagro' || c === 'FI-Infra';
+
+function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function parseISO(s) { if (!s || typeof s !== 'string') return null; const [y, m, d] = s.slice(0, 10).split('-').map(Number); if (!y || !m || !d) return null; return new Date(y, m - 1, d, 12); }
+function hoje() { const d = new Date(); d.setHours(12, 0, 0, 0); return d; }
+const hojeISO = () => iso(hoje());
+function brToISO(s) { if (!s) return null; const m = String(s).match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; }
+function fmtD(s) { const d = parseISO(s); return d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : '-'; }
+function fmtDc(s) { const d = parseISO(s); return d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` : '-'; }
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function fmtDs(s) { const d = parseISO(s); return d ? `${DIAS[d.getDay()]}, ${fmtDc(s)}` : '-'; }
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function fmtMes(ym) { const [y, m] = String(ym).split('-').map(Number); return m ? `${MESES[m - 1]}/${String(y).slice(2)}` : ym; }
+function diasEntre(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 864e5); }
+
+function fmtBRL(v) { if (state.privacyMode) return 'R$ •••••'; return num(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+function fmtBRL0(v) { if (state.privacyMode) return 'R$ •••'; return num(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); }
+function fmtPreco(v) { return num(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+function fmtPct(v, sign = false) { const n = num(v); return (sign && n > 0 ? '+' : '') + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; }
+function fmtPct1(v) { return num(v).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'; }
+function fmtQtd(v) { return num(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); }
+
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 2800); }
+
+// =====================================================================
+// CALENDÁRIO B3 (feriados calculados)
+// =====================================================================
+function pascoa(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mo - 1, da, 12);
+}
+const _fer = {};
+function feriados(y) {
+  if (_fer[y]) return _fer[y];
+  const s = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-24', '12-25', '12-31'].map(md => `${y}-${md}`));
+  const p = pascoa(y);
+  [-48, -47, -2, 60].forEach(k => { const d = new Date(p); d.setDate(d.getDate() + k); s.add(iso(d)); });
+  return (_fer[y] = s);
+}
+function addDias(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function isDU(d) { const w = d.getDay(); return w !== 0 && w !== 6 && !feriados(d.getFullYear()).has(iso(d)); }
+function duAntOuIgual(d) { let x = new Date(d); while (!isDU(x)) x = addDias(x, -1); return x; }
+function duPostOuIgual(d) { let x = new Date(d); while (!isDU(x)) x = addDias(x, 1); return x; }
+function addDU(d, n) { let x = new Date(d); for (let i = 0; i < n; i++) x = duPostOuIgual(addDias(x, 1)); return x; }
+function ultimoDU(y, m) { return duAntOuIgual(new Date(y, m + 1, 0, 12)); }
+function nDU(y, m, n) { let x = duPostOuIgual(new Date(y, m, 1, 12)); for (let i = 1; i < n; i++) x = duPostOuIgual(addDias(x, 1)); return x; }
+
+function dataComRegra(a, y, m) {
+  const r = a.regraCom || {};
+  if (r.tipo === 'ultimoDU') return ultimoDU(y, m);
+  if (r.tipo === 'dia') { const last = new Date(y, m + 1, 0).getDate(); return duAntOuIgual(new Date(y, m, Math.min(num(r.dia) || 15, last), 12)); }
+  if (r.tipo === 'nDU') return nDU(y, m, Math.max(1, num(r.n) || 1));
+  return null;
+}
+function pgtoRegra(a, dc) {
+  const r = a.regraPgto || {};
+  if (r.tipo === 'du') { const b = new Date(dc.getFullYear(), dc.getMonth() + num(r.meses), 1, 12); return nDU(b.getFullYear(), b.getMonth(), Math.max(1, num(r.n) || 1)); }
+  if (r.tipo === 'duApos') return addDU(dc, Math.max(1, num(r.n) || 1));
+  return null;
+}
+function proximoAporteISO(aPartirDe) {
+  const dia = Math.min(28, Math.max(1, num(state.aporte.dia) || 10));
+  const base = parseISO(aPartirDe || hojeISO());
+  for (let k = 0; k < 3; k++) {
+    const d = duPostOuIgual(new Date(base.getFullYear(), base.getMonth() + k, dia, 12));
+    if (iso(d) >= iso(base)) return iso(d);
+  }
+  return iso(base);
+}
+function aportesFuturos(n) {
+  const out = []; let ref = hojeISO();
+  for (let i = 0; i < n; i++) { const d = proximoAporteISO(ref); out.push(d); ref = iso(addDias(parseISO(d), 1)); }
+  return out;
+}
+
+// =====================================================================
+// ESTADO
+// =====================================================================
+const PROFILES = {
+  conservador: { label: 'Conservador', desc: 'Preservação e renda previsível: 15% ações, 35% FIIs/Infra, 50% renda fixa.', metas: { acoes: 15, fiis: 35, rf: 50 } },
+  moderado: { label: 'Moderado', desc: 'Equilíbrio: 35% ações, 45% FIIs/Infra, 20% renda fixa.', metas: { acoes: 35, fiis: 45, rf: 20 } },
+  arrojado: { label: 'Arrojado', desc: 'Crescimento: 50% ações, 40% FIIs/Infra, 10% renda fixa.', metas: { acoes: 50, fiis: 40, rf: 10 } }
+};
+
+const RADAR_PADRAO = [
+  { ticker: 'HGLG11', nome: 'Pátria Logística', classe: 'FII/Fiagro', exposicao: 'Imóveis logísticos', cotacao: 146.30, dy12m: 8.46, ultimoDiv: 1.17, pvp: 0.89, regraCom: { tipo: 'ultimoDU' }, regraPgto: { tipo: 'du', meses: 1, n: 10 }, nota: 'Galpões logísticos: renda de aluguel, não de crédito.' },
+  { ticker: 'BTLG11', nome: 'BTG Pactual Logística', classe: 'FII/Fiagro', exposicao: 'Imóveis logísticos', cotacao: 97.80, dy12m: 9.88, ultimoDiv: 0.81, pvp: 0.92, regraCom: { tipo: 'dia', dia: 15 }, regraPgto: { tipo: 'duApos', n: 7 }, nota: 'Galpões de alto padrão com vacância baixa.' },
+  { ticker: 'BBSE3', nome: 'BB Seguridade', classe: 'Ação', exposicao: 'Seguros', cotacao: 37.34, dy12m: 12.29, ultimoDiv: 1.9833, pvp: null, nota: 'Seguros: renda fora de bancos e commodities.' },
+  { ticker: 'TAEE11', nome: 'Taesa', classe: 'Ação', exposicao: 'Energia', cotacao: 41.29, dy12m: 7.57, ultimoDiv: 0.60, pvp: null, nota: 'Transmissão de energia com receita corrigida pela inflação.' },
+  { ticker: 'PETR4', nome: 'Petrobras PN', classe: 'Ação', exposicao: 'Petróleo', cotacao: 42.14, dy12m: 8.04, ultimoDiv: 0.67, pvp: null, nota: 'Dividendos altos, mas ligados ao petróleo e a decisões do governo.' },
+  { ticker: 'TESOURO-SELIC', nome: 'Tesouro Selic 2031', classe: 'Renda Fixa', exposicao: 'Títulos públicos', cotacao: 1, rf: { indexador: 'SELIC', taxa: 0.11 }, nota: 'Reserva e caixa de oportunidade, liquidez diária.' },
+  { ticker: 'TESOURO-IPCA', nome: 'Tesouro IPCA+ 2037 c/ juros', classe: 'Renda Fixa', exposicao: 'Títulos públicos', cotacao: 1, rf: { indexador: 'IPCA', taxa: 7.27 }, nota: 'Trava juro real de longo prazo, cupom semestral.' }
+];
+
+function novoEstado() {
+  return {
+    version: 2,
+    assets: [], trades: [], proventos: [], radar: JSON.parse(JSON.stringify(RADAR_PADRAO)),
+    perfil: 'moderado', metas: { acoes: 35, fiis: 45, rf: 20 },
+    aporte: { dia: 10, valor: 2000, limiteAtivo: 20, limiteExposicao: 40 },
+    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 },
+    macro: { selic: 13.75, cdi: 13.65, ipca: 4.63, selicData: null, cdiData: null, ipcaData: null, em: null },
+    brapiToken: '', autoRefresh: true, lastRefresh: null, refreshInfo: '', divDia: null, planoDividendos: null,
+    lastBackup: null, privacyMode: false, theme: 'dark', desde: hojeISO()
+  };
+}
+
+function normalizarAtivo(a) {
+  const t = String(a.ticker || '').trim().toUpperCase();
+  return {
+    ticker: t, nome: a.nome || t, classe: CLASSES.includes(a.classe) ? a.classe : 'Ação', setor: a.setor || '', exposicao: a.exposicao || a.setor || 'Outros',
+    cotacao: num(a.cotacao), cotacaoEm: a.cotacaoEm || null, dy12m: num(a.dy12m), ultimoDiv: num(a.ultimoDiv), pvp: a.pvp == null || a.pvp === '' ? null : num(a.pvp),
+    freq: a.freq || '', regraCom: a.regraCom || { tipo: 'manual' }, regraPgto: a.regraPgto || { tipo: 'manual' },
+    ultimo: a.ultimo || null, rf: a.rf || null, nota: a.nota || ''
+  };
+}
+
+function migrar(p) {
+  if (!p || typeof p !== 'object') throw new Error('Arquivo inválido');
+  const base = novoEstado();
+  if (p.version === 2) {
+    return {
+      ...base, ...p,
+      assets: (p.assets || []).map(normalizarAtivo).filter(a => a.ticker),
+      trades: (p.trades || []).filter(t => t && t.ticker).map(t => ({ ...t, ticker: String(t.ticker).toUpperCase(), qtd: num(t.qtd), preco: num(t.preco), taxas: num(t.taxas) })),
+      proventos: Array.isArray(p.proventos) ? p.proventos : [],
+      radar: Array.isArray(p.radar) ? p.radar.map(normalizarAtivo) : base.radar,
+      metas: { ...base.metas, ...(p.metas || {}) }, aporte: { ...base.aporte, ...(p.aporte || {}) },
+      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }
+    };
+  }
+  if (Array.isArray(p.assets)) { // formato v1 (backup do app antigo)
+    const st = base;
+    p.assets.forEach(a => {
+      const at = normalizarAtivo({ ...a, ultimo: { dataCom: brToISO(a.dataCom), dataPgto: brToISO(a.dataPgto), porCota: num(a.ultimoDiv) } });
+      if (!at.ticker || st.assets.some(x => x.ticker === at.ticker)) return;
+      st.assets.push(at);
+      if (num(a.qtd) > 0) {
+        const rf = at.classe === 'Renda Fixa';
+        st.trades.push({ id: 'ini_' + at.ticker, ticker: at.ticker, tipo: 'C', data: '2000-01-01', qtd: rf ? num(a.qtd) * num(a.pm) : num(a.qtd), preco: rf ? 1 : num(a.pm), taxas: 0, inicial: true });
+      }
+    });
+    (p.dividendLog || []).forEach(d => st.proventos.push({ id: d.id || uid(), ticker: d.ticker, status: 'recebido', valor: num(d.valor), mes: d.mes, dataPgto: null }));
+    if (PROFILES[p.perfil]) st.perfil = p.perfil;
+    st.metas = { ...st.metas, ...(p.metas || {}) };
+    if (num(p.aporteMes) > 0) st.aporte.valor = num(p.aporteMes);
+    if (p.theme) st.theme = p.theme;
+    return st;
+  }
+  throw new Error('Formato não reconhecido');
+}
+
+function loadState() {
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return migrar(JSON.parse(raw)); } catch (e) { /* ignora */ }
+  return novoEstado();
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* armazenamento bloqueado */ } }
+
+let state = loadState();
+let activeTab = 'resumo', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
+const charts = {};
+
+// =====================================================================
+// POSIÇÕES E MÉTRICAS
+// =====================================================================
+function tradesOrdenados() { return [...state.trades].sort((a, b) => (a.data || '').localeCompare(b.data || '') || String(a.id).localeCompare(String(b.id))); }
+
+function posicoes(ate) {
+  const map = {};
+  tradesOrdenados().forEach(t => {
+    if (ate && t.data > ate) return;
+    const p = map[t.ticker] || (map[t.ticker] = { qtd: 0, custo: 0, realizado: 0 });
+    if (t.tipo === 'V') {
+      const pm = p.qtd > 0 ? p.custo / p.qtd : 0; const q = Math.min(num(t.qtd), p.qtd);
+      p.realizado += q * num(t.preco) - num(t.taxas) - q * pm; p.custo -= q * pm; p.qtd = Math.round((p.qtd - q) * 1e6) / 1e6;
+    } else {
+      p.qtd = Math.round((p.qtd + num(t.qtd)) * 1e6) / 1e6; p.custo += num(t.qtd) * num(t.preco) + num(t.taxas);
+    }
+  });
+  Object.values(map).forEach(p => { p.pm = p.qtd > 0 ? p.custo / p.qtd : 0; if (p.qtd <= 0) p.custo = 0; });
+  return map;
+}
+function qtdEm(ticker, dataISO) { const p = posicoes(dataISO)[ticker]; return p ? p.qtd : 0; }
+
+function taxaRFAnual(rf) {
+  const r = rf || {}; const cdi = num(state.macro.cdi) / 100, ipca = num(state.macro.ipca) / 100, tx = num(r.taxa) / 100;
+  if (r.indexador === 'CDI') { const d = Math.pow(1 + cdi, 1 / 252) - 1; return Math.pow(1 + d * (num(r.taxa) || 100) / 100, 252) - 1; }
+  if (r.indexador === 'IPCA') return (1 + ipca) * (1 + tx) - 1;
+  if (r.indexador === 'PRE') return tx;
+  return (1 + cdi) * (1 + tx) - 1; // SELIC
+}
+function fatorRF(rf, dataISO) { const d0 = parseISO(dataISO); if (!d0) return 1; const dias = Math.max(0, (hoje() - d0) / 864e5); return Math.pow(1 + taxaRFAnual(rf), dias / 365); }
+
+function metricas(a, pos) {
+  const p = pos[a.ticker] || { qtd: 0, custo: 0, pm: 0, realizado: 0 };
+  if (a.classe === 'Renda Fixa') {
+    let atual = 0;
+    state.trades.filter(t => t.ticker === a.ticker).forEach(t => {
+      const v = num(t.qtd) * num(t.preco);
+      atual += t.tipo === 'V' ? -v : v * fatorRF(a.rf, t.inicial ? hojeISO() : t.data);
+    });
+    atual = Math.max(0, atual);
+    const custo = p.custo; const taxa = taxaRFAnual(a.rf);
+    return { qtd: p.qtd, pm: 1, valorAtual: atual, custoTotal: custo, lucro: atual - custo, varPct: custo > 0 ? (atual - custo) / custo * 100 : 0, rendaMensal: atual * taxa / 12, taxaAnual: taxa * 100, realizado: p.realizado };
+  }
+  const valorAtual = p.qtd * num(a.cotacao); const custo = p.custo;
+  let renda = 0;
+  if (isFundo(a.classe)) renda = num(a.ultimoDiv) > 0 ? p.qtd * num(a.ultimoDiv) : valorAtual * num(a.dy12m) / 100 / 12;
+  else renda = valorAtual * num(a.dy12m) / 100 / 12;
+  return { qtd: p.qtd, pm: p.pm, valorAtual, custoTotal: custo, lucro: valorAtual - custo, varPct: p.pm > 0 ? (num(a.cotacao) - p.pm) / p.pm * 100 : 0, rendaMensal: renda, realizado: p.realizado };
+}
+
+function resumo() {
+  const pos = posicoes(); const met = {};
+  let total = 0, custo = 0, renda = 0, rendaF = 0;
+  const porClasse = { 'Ação': 0, 'FII/Fiagro': 0, 'FI-Infra': 0, 'Renda Fixa': 0 }; const porExp = {};
+  state.assets.forEach(a => {
+    const m = metricas(a, pos); met[a.ticker] = m;
+    total += m.valorAtual; custo += m.custoTotal; renda += m.rendaMensal; if (isFundo(a.classe)) rendaF += m.rendaMensal;
+    porClasse[a.classe] = (porClasse[a.classe] || 0) + m.valorAtual;
+    if (m.valorAtual > 0) porExp[a.exposicao || 'Outros'] = (porExp[a.exposicao || 'Outros'] || 0) + m.valorAtual;
+  });
+  const pct = v => total > 0 ? v / total * 100 : 0;
+  const pesoExp = {}; Object.keys(porExp).forEach(k => pesoExp[k] = pct(porExp[k]));
+  return {
+    pos, met, totalAtual: total, totalCusto: custo, lucro: total - custo, varPct: custo > 0 ? (total - custo) / custo * 100 : 0,
+    renda, rendaF, yoc: custo > 0 ? renda * 12 / custo * 100 : 0, dy: total > 0 ? renda * 12 / total * 100 : 0,
+    porClasse, porExp, pesoExp, pctAcoes: pct(porClasse['Ação']), pctFiis: pct(porClasse['FII/Fiagro'] + porClasse['FI-Infra']), pctRF: pct(porClasse['Renda Fixa']),
+    peso: t => pct((met[t] || {}).valorAtual || 0)
+  };
+}
+
+// =====================================================================
+// EVENTOS (DATA-COM / PAGAMENTO)
+// =====================================================================
+function ym(s) { return String(s || '').slice(0, 7); }
+function recebidoExiste(ticker, pgtoISO) { return state.proventos.some(p => p.status === 'recebido' && p.ticker === ticker && (ym(p.dataPgto) === ym(pgtoISO) || p.mes === ym(pgtoISO))); }
+
+function eventos(deISO, ateISO) {
+  const out = []; const hj = hojeISO(); const posAtual = posicoes();
+  const anunciados = state.proventos.filter(p => p.status === 'anunciado');
+  anunciados.forEach(p => {
+    const ref = p.dataPgto || p.dataCom;
+    if (!ref) return;
+    if (!((p.dataCom && p.dataCom >= deISO && p.dataCom <= ateISO) || (p.dataPgto && p.dataPgto >= deISO && p.dataPgto <= ateISO))) return;
+    const asset = state.assets.find(a => a.ticker === p.ticker); if (!asset) return;
+    const q = p.dataCom && p.dataCom <= hj ? qtdEm(p.ticker, p.dataCom) : (posAtual[p.ticker] || {}).qtd || 0;
+    if (q <= 0) return;
+    out.push({ ticker: p.ticker, dataCom: p.dataCom, dataEx: p.dataCom ? iso(addDU(parseISO(p.dataCom), 1)) : null, dataPgto: p.dataPgto, porCota: num(p.porCota), qtd: q, valor: q * num(p.porCota), fonte: p.fonte === 'api' ? 'api' : 'anunciado', label: p.label || '', id: p.id });
+  });
+  const de = parseISO(deISO), ate = parseISO(ateISO);
+  state.assets.forEach(a => {
+    if (a.classe === 'Renda Fixa' || !a.regraCom || a.regraCom.tipo === 'manual') return;
+    for (let y = de.getFullYear(), m = de.getMonth() - 2; new Date(y, m, 1) <= ate; m++) {
+      const dc = dataComRegra(a, y, m); if (!dc) continue;
+      const dcISO = iso(dc);
+      if (anunciados.some(p => p.ticker === a.ticker && ym(p.dataCom) === ym(dcISO))) continue;
+      const pg = pgtoRegra(a, dc); const pgISO = pg ? iso(pg) : null;
+      const dentro = (dcISO >= deISO && dcISO <= ateISO) || (pgISO && pgISO >= deISO && pgISO <= ateISO);
+      if (!dentro) continue;
+      const q = dcISO <= hj ? qtdEm(a.ticker, dcISO) : (posAtual[a.ticker] || {}).qtd || 0;
+      if (q <= 0) continue;
+      out.push({ ticker: a.ticker, dataCom: dcISO, dataEx: iso(addDU(dc, 1)), dataPgto: pgISO, porCota: num(a.ultimoDiv), qtd: q, valor: q * num(a.ultimoDiv), fonte: 'regra' });
+    }
+  });
+  return out;
+}
+
+function pendentesConfirmar() {
+  const hj = hojeISO(); let de = iso(addDias(hoje(), -45)); if (state.desde && state.desde > de) de = state.desde;
+  return eventos(de, hj).filter(e => e.dataPgto && e.dataPgto >= de && e.dataPgto <= hj && !recebidoExiste(e.ticker, e.dataPgto)).sort((a, b) => a.dataPgto.localeCompare(b.dataPgto));
+}
+
+function linhaDoTempo(dias) {
+  const hj = hojeISO(); const ate = iso(addDias(hoje(), dias)); const itens = [];
+  aportesFuturos(4).filter(d => d <= ate).forEach(d => itens.push({ data: d, tipo: 'aporte' }));
+  eventos(hj, ate).forEach(e => {
+    if (e.dataCom && e.dataCom >= hj && e.dataCom <= ate) itens.push({ data: e.dataCom, tipo: 'com', e });
+    if (e.dataPgto && e.dataPgto >= hj && e.dataPgto <= ate) itens.push({ data: e.dataPgto, tipo: 'pgto', e });
+  });
+  const ordem = { aporte: 0, com: 1, pgto: 2 };
+  itens.sort((a, b) => a.data.localeCompare(b.data) || ordem[a.tipo] - ordem[b.tipo] || (a.e?.ticker || '').localeCompare(b.e?.ticker || ''));
+  return itens;
+}
+
+// =====================================================================
+// ATUALIZAÇÃO AO VIVO (brapi + Banco Central)
+// =====================================================================
+async function fetchJSON(url, ms = 12000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); return r; } finally { clearTimeout(t); }
+}
+async function pool(itens, n, fn) { const fila = [...itens]; const workers = Array.from({ length: Math.min(n, fila.length) }, async () => { while (fila.length) { await fn(fila.shift()); } }); await Promise.all(workers); }
+
+async function serieBCB(cod) {
+  const r = await fetchJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cod}/dados/ultimos/1?formato=json`);
+  if (!r.ok) throw new Error('BCB ' + r.status);
+  const j = await r.json(); const it = j[j.length - 1];
+  return { valor: Number(String(it.valor).replace(',', '.')), data: brToISO(it.data) };
+}
+
+function aplicarDividendos(ticker, cash) {
+  if (!Array.isArray(cash)) return 0;
+  const hj = hoje(); const lim0 = iso(addDias(hj, -120)), lim1 = iso(addDias(hj, 120)), ano = iso(addDias(hj, -365));
+  let n = 0, soma12 = 0, ultimo = null;
+  cash.forEach(c => {
+    const dc = c.lastDatePrior ? String(c.lastDatePrior).slice(0, 10) : null; const pg = c.paymentDate ? String(c.paymentDate).slice(0, 10) : null; const rate = num(c.rate);
+    if (!dc || rate <= 0) return;
+    if (dc >= ano && dc <= hojeISO()) { soma12 += rate; if (!ultimo || dc > ultimo.dc) ultimo = { dc, pg, rate }; }
+    if (dc < lim0 || dc > lim1) return;
+    const id = `api_${ticker}_${dc}_${(c.label || 'D').replace(/\W/g, '')}_${rate}`;
+    const ex = state.proventos.find(p => p.id === id);
+    const reg = { id, ticker, status: 'anunciado', fonte: 'api', dataCom: dc, dataPgto: pg, porCota: rate, label: c.label || '' };
+    if (ex) Object.assign(ex, reg); else { state.proventos.push(reg); n++; }
+  });
+  const a = state.assets.find(x => x.ticker === ticker);
+  if (a && a.classe === 'Ação' && a.cotacao > 0 && soma12 > 0) a.dy12m = round2(soma12 / a.cotacao * 100);
+  if (a && ultimo) a.ultimo = { dataCom: ultimo.dc, dataPgto: ultimo.pg, porCota: ultimo.rate };
+  return n;
+}
+
+async function cotar(ticker, token, comDiv, tentativa = 0) {
+  const teste = TEST_TICKERS.includes(ticker);
+  const qs = [];
+  if (token && !teste) qs.push('token=' + encodeURIComponent(token));
+  if (comDiv) qs.push('dividends=true');
+  const r = await fetchJSON(`https://brapi.dev/api/quote/${encodeURIComponent(ticker)}${qs.length ? '?' + qs.join('&') : ''}`);
+  if ((r.status === 403 || r.status === 402) && comDiv) { if (!teste) state.planoDividendos = false; return cotar(ticker, token, false, tentativa); }
+  if (r.status === 429 && tentativa < 2) { await new Promise(ok => setTimeout(ok, 3500 * (tentativa + 1))); return cotar(ticker, token, comDiv, tentativa + 1); }
+  if (r.status === 401) throw new Error('token');
+  if (r.status === 429) throw new Error('limite');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(); const q = j && j.results && j.results[0];
+  if (!q || !num(q.regularMarketPrice)) throw new Error('sem cotação');
+  if (comDiv && q.dividendsData && !teste) state.planoDividendos = true;
+  return q;
+}
+
+async function atualizarDados(manual = false) {
+  if (refreshing) return; refreshing = true; setRefreshUI(true);
+  const info = { macro: false, ok: 0, total: 0, falhas: [], semToken: [], novosProv: 0, erroToken: false };
+  try {
+    try {
+      const [s, c, i] = await Promise.all([serieBCB(432), serieBCB(4389), serieBCB(13522)]);
+      state.macro = { selic: s.valor, cdi: c.valor, ipca: i.valor, selicData: s.data, cdiData: c.data, ipcaData: i.data, em: Date.now() };
+      info.macro = true;
+    } catch (e) { /* mantém último valor */ }
+
+    const token = (state.brapiToken || '').trim();
+    const mapa = new Map();
+    state.assets.filter(a => a.classe !== 'Renda Fixa').forEach(a => mapa.set(a.ticker, a));
+    state.radar.filter(r => r.classe !== 'Renda Fixa' && !mapa.has(r.ticker)).forEach(r => mapa.set(r.ticker, r));
+    const tickers = [...mapa.keys()];
+    const diaDiv = state.divDia !== hojeISO();
+    await pool(tickers, 3, async t => {
+      const teste = TEST_TICKERS.includes(t);
+      if (!token && !teste) { info.semToken.push(t); return; }
+      info.total++;
+      const naCarteira = state.assets.some(a => a.ticker === t);
+      const comDiv = naCarteira && diaDiv && (teste || state.planoDividendos !== false);
+      try {
+        const q = await cotar(t, token, comDiv);
+        const preco = round2(num(q.regularMarketPrice)); const quando = q.regularMarketTime || new Date().toISOString();
+        [state.assets.find(a => a.ticker === t), state.radar.find(r => r.ticker === t)].forEach(o => { if (o) { o.cotacao = preco; o.cotacaoEm = quando; if (!o.nome || o.nome === t) o.nome = q.longName || q.shortName || t; } });
+        if (q.dividendsData) info.novosProv += aplicarDividendos(t, q.dividendsData.cashDividends);
+        info.ok++;
+      } catch (e) { if (e.message === 'token') info.erroToken = true; info.falhas.push(t); }
+    });
+    if (diaDiv && info.ok > 0) state.divDia = hojeISO();
+    state.lastRefresh = Date.now();
+    const partes = [];
+    partes.push(info.total ? `${info.ok}/${info.total} cotações` : 'sem cotações');
+    if (info.semToken.length) partes.push(`${info.semToken.length} sem token`);
+    if (!info.macro) partes.push('BCB indisponível');
+    if (info.erroToken) partes.push('token inválido');
+    state.refreshInfo = partes.join(' • ');
+    saveState(); renderAll();
+    if (manual) toast(info.erroToken ? 'Token da brapi inválido. Confira nas configurações.' : `Atualizado: ${state.refreshInfo}${info.novosProv ? ` • ${info.novosProv} proventos anunciados` : ''}`);
+  } finally { refreshing = false; setRefreshUI(false); }
+}
+function setRefreshUI(on) { const i = $('refresh-icon'); if (i) i.classList.toggle('spin', on); const p = $('ptr-icon'); if (p) p.classList.toggle('spin', on); if (!on) { const el = $('ptr'); el.style.opacity = 0; el.style.transform = 'translate(-50%,0)'; } }
+function precisaAtualizar() { return !state.lastRefresh || Date.now() - state.lastRefresh > 30 * 60 * 1000; }
+
+// =====================================================================
+// RENDER GERAL
+// =====================================================================
+function renderAll() {
+  document.documentElement.classList.toggle('dark', state.theme === 'dark');
+  const s = resumo();
+  renderTabs();
+  renderHeader();
+  renderResumo(s); renderCarteira(s); renderAgenda(s); renderDecisao(s); renderFuturo(s);
+  if (window.lucide) lucide.createIcons();
+}
+function renderTabs() {
+  ['resumo', 'carteira', 'agenda', 'decisao', 'futuro'].forEach(t => $('view-' + t).classList.toggle('hidden', t !== activeTab));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.className = 'tab-btn flex flex-col items-center py-1 rounded-xl ' + (b.dataset.tab === activeTab ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-500 dark:text-zinc-400'); });
+}
+function tempoRel(ms) { if (!ms) return 'nunca'; const m = Math.round((Date.now() - ms) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; return `há ${Math.round(h / 24)} d`; }
+function renderHeader() { $('header-status').textContent = state.lastRefresh ? `Atualizado ${tempoRel(state.lastRefresh)} • ${state.refreshInfo || ''}` : (state.brapiToken ? 'Puxe a tela para atualizar' : 'Sem dados ao vivo ainda'); }
+
+function badgeCor(tipo) { return tipo === 'warn' ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300' : tipo === 'bad' ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300' : tipo === 'good' ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-sky-500/10 border-sky-500/25 text-sky-700 dark:text-sky-300'; }
+
+// ---------------- RESUMO ----------------
+function renderResumo(s) {
+  const vazio = state.assets.length === 0;
+  $('onboarding').innerHTML = vazio ? `
+    <div class="card space-y-3 border-violet-500/40">
+      <h3 class="text-base font-bold">Bem-vindo à v2</h3>
+      <p class="sub leading-relaxed">Sua carteira não vem dentro do app (o código é público). Importe o arquivo <strong>carteirapro-importar.json</strong> ou o backup do app antigo. Os dados ficam só neste aparelho.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="btn-pri cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
+        <button type="button" id="onb-novo" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Começar do zero</button>
+      </div>
+    </div>` : '';
+  const ban = [];
+  if (!state.brapiToken) ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('info')} text-xs leading-relaxed" data-open="modal-config"><strong>Cotações ao vivo:</strong> cole seu token gratuito da brapi.dev nas configurações. Sem ele, só PETR4, VALE3, ITUB4 e MGLU3 atualizam.</button>`);
+  $('resumo-banner').innerHTML = ban.join('');
+
+  $('kpi-total').textContent = fmtBRL(s.totalAtual);
+  $('kpi-custo').textContent = fmtBRL(s.totalCusto);
+  $('kpi-renda').innerHTML = `${fmtBRL(s.renda)}<span class="text-xs font-normal text-violet-200">/mês</span>`;
+  $('kpi-yoc').textContent = fmtPct(s.yoc);
+  const pos = s.lucro >= 0; const b = $('kpi-resultado');
+  b.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold ${pos ? 'bg-emerald-500/25 text-emerald-200' : 'bg-rose-500/25 text-rose-200'}`;
+  b.textContent = `${pos ? '▲' : '▼'} ${fmtBRL(Math.abs(s.lucro))} (${fmtPct(s.varPct, true)})`;
+  const mc = state.macro;
+  $('m-selic').textContent = fmtPct(mc.selic) + ' a.a.'; $('m-selic-d').textContent = mc.selicData ? 'Copom • BCB' : 'referência';
+  $('m-cdi').textContent = fmtPct(mc.cdi) + ' a.a.'; $('m-cdi-d').textContent = mc.cdiData ? 'BCB ' + fmtDc(mc.cdiData) : 'referência';
+  $('m-ipca').textContent = fmtPct(mc.ipca); $('m-ipca-d').textContent = mc.ipcaData ? 'até ' + fmtMes(ym(mc.ipcaData)) : 'referência';
+
+  // Próximo aporte
+  const prox = proximoAporteISO(); const falta = diasEntre(hojeISO(), prox);
+  const depois = proximoAporteISO(iso(addDias(parseISO(prox), 1)));
+  const coms = eventos(prox, depois).filter(e => e.dataCom && e.dataCom >= prox && e.dataCom < depois);
+  const lista = [...new Map(coms.map(e => [e.ticker, e])).values()].sort((a, b) => a.dataCom.localeCompare(b.dataCom)).map(e => `${esc(e.ticker)} (${fmtDc(e.dataCom)})`).join(', ');
+  $('card-proximo-aporte').innerHTML = vazio ? '' : `
+    <button type="button" data-goto="decisao" class="qa w-full text-left card p-4 flex items-center gap-3.5 hover:border-violet-500">
+      <div class="w-14 shrink-0 text-center rounded-2xl bg-violet-600 text-white py-2"><p class="text-[10px] uppercase font-semibold">${DIAS[parseISO(prox).getDay()]}</p><p class="text-xl font-bold leading-none">${parseISO(prox).getDate()}</p><p class="text-[10px]">${MESES[parseISO(prox).getMonth()]}</p></div>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-bold">Próximo aporte: ${falta === 0 ? 'hoje' : falta === 1 ? 'amanhã' : `em ${falta} dias`}</p>
+        <p class="sub truncate">Planejado ${fmtBRL0(state.aporte.valor)}${lista ? ` • entra na Data-Com de ${lista}` : ''}</p>
+      </div>
+      <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
+    </button>`;
+
+  // Diagnóstico
+  $('diag-perfil').textContent = PROFILES[state.perfil].label;
+  const d = []; const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
+  if (!vazio) {
+    const pesos = state.assets.map(a => ({ a, p: s.peso(a.ticker), m: s.met[a.ticker] })).sort((x, y) => y.p - x.p);
+    pesos.filter(x => x.p > lim).forEach(x => {
+      const pmTxt = x.a.classe === 'Renda Fixa' ? '' : x.m.varPct < 0 ? ' Está abaixo do seu PM, mas comprar mais aumentaria a concentração.' : ' Está acima do seu PM.';
+      d.push({ t: 'warn', h: `<strong>${esc(x.a.ticker)} pesa ${fmtPct1(x.p)} da carteira</strong> (limite ${lim}%).${pmTxt} Os próximos aportes vão para outros ativos.` });
+    });
+    Object.entries(s.pesoExp).filter(([, p]) => p > limE).forEach(([k, p]) => {
+      const quem = state.assets.filter(a => (a.exposicao || 'Outros') === k && s.met[a.ticker].valorAtual > 0).map(a => esc(a.ticker)).join(', ');
+      d.push({ t: 'warn', h: `<strong>${fmtPct1(p)} em ${esc(k)}</strong> (${quem}). Ativos diferentes, mesmo risco. Limite configurado: ${limE}%.` });
+    });
+    if (s.pctRF < state.metas.rf - 5) d.push({ t: 'info', h: `<strong>Renda fixa em ${fmtPct1(s.pctRF)}</strong> contra meta de ${state.metas.rf}%. Com o CDI a ${fmtPct(state.macro.cdi)} a.a., o plano de aporte prioriza essa classe.` });
+    const c = state.caixa; const alvo = num(c.gastos) * num(c.meses);
+    if (num(c.gastos) <= 0) d.push({ t: 'info', h: `<strong>Fluxo de caixa vazio.</strong> Preencha renda e gastos na aba Aporte para o app sugerir quanto investir e checar sua reserva.` });
+    else if (num(c.reserva) < alvo) d.push({ t: 'bad', h: `<strong>Reserva de emergência em ${fmtBRL0(c.reserva)}</strong> de ${fmtBRL0(alvo)} (${c.meses} meses de gasto). Ela vem antes de renda variável.` });
+    const abaixo = state.assets.filter(a => a.classe !== 'Renda Fixa' && s.met[a.ticker].qtd > 0 && s.met[a.ticker].varPct < -1 && s.peso(a.ticker) < lim && (s.pesoExp[a.exposicao] || 0) < limE);
+    if (abaixo.length) d.push({ t: 'good', h: `<strong>Abaixo do seu PM e dentro dos limites:</strong> ${abaixo.map(a => esc(a.ticker)).join(', ')}. Bons candidatos para baixar custo.` });
+    if (state.lastRefresh && Date.now() - state.lastRefresh > 3 * 864e5) d.push({ t: 'info', h: `<strong>Cotações de ${tempoRel(state.lastRefresh)}.</strong> Puxe a tela para baixo para atualizar.` });
+    if (!state.lastBackup || Date.now() - state.lastBackup > 30 * 864e5) d.push({ t: 'info', h: `<strong>Backup ${state.lastBackup ? 'de ' + tempoRel(state.lastBackup) : 'nunca feito'}.</strong> Os dados vivem só neste aparelho. Exporte em Configurações.` });
+  }
+  $('diag-lista').innerHTML = d.length ? d.map(x => `<div class="p-3 rounded-2xl border ${badgeCor(x.t)} leading-relaxed">${x.h}</div>`).join('') : '<p class="sub">Nada a apontar.</p>';
+
+  // Alocação
+  const labels = ['Ações', 'FIIs / Fiagro', 'FI-Infra', 'Renda Fixa'];
+  const vals = [s.porClasse['Ação'], s.porClasse['FII/Fiagro'], s.porClasse['FI-Infra'], s.porClasse['Renda Fixa']];
+  const cores = ['#8b5cf6', '#10b981', '#0ea5e9', '#f59e0b'];
+  const metasCl = [state.metas.acoes, null, null, state.metas.rf];
+  if (charts.aloc) charts.aloc.destroy();
+  charts.aloc = new Chart($('chart-alocacao'), { type: 'doughnut', data: { labels, datasets: [{ data: vals, backgroundColor: cores, borderWidth: 0, hoverOffset: 6 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtBRL(c.raw)} (${(s.totalAtual > 0 ? c.raw / s.totalAtual * 100 : 0).toFixed(1)}%)` } } } } });
+  $('alocacao-legenda').innerHTML = labels.map((l, i) => `
+    <div class="flex items-center justify-between p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900">
+      <span class="flex items-center gap-1.5 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${cores[i]}"></span><span class="truncate">${l}</span></span>
+      <strong>${(s.totalAtual > 0 ? vals[i] / s.totalAtual * 100 : 0).toFixed(1)}%${metasCl[i] != null ? `<span class="font-normal text-zinc-500"> / ${metasCl[i]}%</span>` : ''}</strong>
+    </div>`).join('') + `<div class="col-span-2 text-[11px] text-zinc-500">Meta FIIs + FI-Infra: ${state.metas.fiis}% (atual ${fmtPct1(s.pctFiis)})</div>`;
+
+  // Exposição
+  $('lbl-lim-exp').textContent = state.aporte.limiteExposicao + '%';
+  const exps = Object.entries(s.pesoExp).sort((a, b) => b[1] - a[1]);
+  $('exposicao-lista').innerHTML = exps.length ? exps.map(([k, p]) => {
+    const cor = p > limE ? 'bg-rose-500' : p > limE * 0.75 ? 'bg-amber-500' : 'bg-violet-500';
+    return `<div><div class="flex justify-between mb-1"><span class="truncate">${esc(k)}</span><strong>${fmtPct1(p)}</strong></div>
+      <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${cor}" style="width:${Math.min(100, p).toFixed(1)}%"></div></div></div>`;
+  }).join('') : '<p class="sub">Sem posições.</p>';
+
+  // Próximos 30 dias
+  $('resumo-proximos').innerHTML = itensTimelineHTML(linhaDoTempo(30).slice(0, 8), true) || '<p class="sub">Nada nos próximos 30 dias.</p>';
+}
+
+function itensTimelineHTML(itens, compacto) {
+  return itens.map(it => {
+    if (it.tipo === 'aporte') return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-violet-500/10 border border-violet-500/25 text-xs"><div class="flex items-center gap-2"><span class="chip bg-violet-600 text-white">Aporte</span><strong>${fmtDs(it.data)}</strong></div><strong class="text-violet-500">${fmtBRL0(state.aporte.valor)}</strong></div>`;
+    const e = it.e; const est = e.fonte === 'regra';
+    const chip = it.tipo === 'com' ? '<span class="chip bg-amber-500/15 text-amber-600 dark:text-amber-400">Data-Com</span>' : '<span class="chip bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Pagamento</span>';
+    const det = it.tipo === 'com' ? `Ex: ${fmtDc(e.dataEx)}${e.dataPgto ? ` • paga ${fmtDc(e.dataPgto)}` : ''}` : `Com: ${fmtDc(e.dataCom)}`;
+    return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
+      <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap">${chip}<strong>${esc(e.ticker)}</strong>${e.label ? `<span class="text-zinc-500">${esc(e.label)}</span>` : ''}</div>
+      <p class="text-[11px] text-zinc-500 mt-0.5">${compacto ? fmtDs(it.data) + ' • ' : ''}${det} • ${est ? 'estimado' : 'anunciado'}</p></div>
+      <div class="text-right shrink-0"><p class="font-bold ${it.tipo === 'pgto' ? 'text-emerald-500' : ''}">${fmtBRL(e.valor)}</p><p class="text-[10px] text-zinc-500">${fmtQtd(e.qtd)} × ${e.porCota.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</p></div>
+    </div>`;
+  }).join('');
+}
+
+// ---------------- CARTEIRA ----------------
+function renderCarteira(s) {
+  const ativos = state.assets.filter(a => s.met[a.ticker].qtd > 0 || a.classe === 'Renda Fixa' && s.met[a.ticker].valorAtual > 0);
+  $('carteira-count').textContent = `${ativos.length} com posição • ${state.assets.length} cadastrados`;
+  const filtros = ['Todos', ...CLASSES];
+  $('filtros').innerHTML = filtros.map(f => `<button type="button" data-filtro="${f}" class="filtro px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${f === filtroClasse ? 'bg-violet-600 text-white' : 'bg-zinc-200/80 dark:bg-ioscard text-zinc-600 dark:text-zinc-300'}">${f === 'Todos' ? 'Todos' : f === 'Ação' ? 'Ações' : f}</button>`).join('');
+  const q = busca.trim().toLowerCase();
+  const lista = state.assets.filter(a => (filtroClasse === 'Todos' || a.classe === filtroClasse) && (!q || [a.ticker, a.nome, a.setor, a.exposicao].some(v => String(v || '').toLowerCase().includes(q))))
+    .sort((a, b) => s.met[b.ticker].valorAtual - s.met[a.ticker].valorAtual);
+  $('lista-ativos').innerHTML = lista.length ? lista.map(a => {
+    const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const rf = a.classe === 'Renda Fixa';
+    const vb = m.varPct >= 0 ? 'text-emerald-500 bg-emerald-500/10' : 'text-rose-500 bg-rose-500/10';
+    const tag = rf ? `<span class="chip bg-amber-500/15 text-amber-500">${esc(rotuloRF(a.rf))}</span>` : m.qtd <= 0 ? '<span class="chip bg-zinc-500/15 text-zinc-500">Zerado</span>' : m.varPct < 0 ? '<span class="chip bg-amber-500/15 text-amber-500">Abaixo do PM</span>' : '<span class="chip bg-emerald-500/15 text-emerald-500">Acima do PM</span>';
+    const idade = a.cotacaoEm ? `<span class="text-[10px] text-zinc-500">cot. ${tempoRel(new Date(a.cotacaoEm).getTime())}</span>` : '<span class="text-[10px] text-zinc-500">cot. manual</span>';
+    return `<div class="card p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-base font-bold">${esc(a.ticker)}</span><span class="chip bg-violet-500/15 text-violet-500">${esc(a.classe)}</span>${tag}</div>
+        <p class="sub truncate mt-0.5">${esc(a.nome)} • ${esc(a.exposicao)}</p></div>
+        <div class="text-right shrink-0"><p class="text-base font-bold">${fmtBRL(m.valorAtual)}</p><span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full ${vb}">${fmtPct(m.varPct, true)}</span></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 p-2.5 tile text-xs">
+        ${rf ? `<div><span class="text-[10px] text-zinc-500 block">Aplicado</span><strong>${fmtBRL(m.custoTotal)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Taxa est.</span><strong>${fmtPct(m.taxaAnual)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Peso</span><strong>${peso.toFixed(1)}%</strong></div>`
+        : `<div><span class="text-[10px] text-zinc-500 block">Qtd / peso</span><strong>${fmtQtd(m.qtd)}</strong> <span class="text-[10px] text-zinc-500">(${peso.toFixed(1)}%)</span></div><div><span class="text-[10px] text-zinc-500 block">Preço médio</span><strong>${fmtBRL(m.pm)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Cotação</span><strong>${fmtPreco(a.cotacao)}</strong> ${idade}</div>`}
+      </div>
+      <div class="flex items-center justify-between text-xs text-zinc-500">
+        <span>${rf ? 'Bruto de IR, estimado' : `DY 12M: <strong class="text-zinc-900 dark:text-zinc-100">${fmtPct(a.dy12m)}</strong>${a.pvp ? ` • P/VP ${a.pvp.toFixed(2)}` : ''}`}</span>
+        <span>Renda: <strong class="text-emerald-500">${fmtBRL(m.rendaMensal)}/mês</strong></span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-trade="${esc(a.ticker)}" class="btn-pri">Comprar / vender</button>
+        <button type="button" data-editar="${esc(a.ticker)}" class="btn">Editar e histórico</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="col-span-full p-8 text-center card text-sm text-zinc-500">Nenhum ativo neste filtro.</div>`;
+
+  const tr = [...tradesOrdenados()].reverse();
+  $('lista-trades').innerHTML = tr.length ? tr.map(t => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs">
+      <div class="min-w-0"><span class="chip ${t.tipo === 'V' ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${t.tipo === 'V' ? 'Venda' : 'Compra'}</span>
+      <strong class="ml-1">${esc(t.ticker)}</strong> <span class="text-zinc-500">${t.inicial ? 'posição inicial' : fmtD(t.data)}</span></div>
+      <div class="flex items-center gap-2.5 shrink-0"><span>${fmtQtd(t.qtd)} × ${fmtPreco(t.preco)}</span>
+      <button type="button" data-del-trade="${esc(t.id)}" class="text-rose-500 p-1" title="Apagar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
+    </div>`).join('') : '<p class="sub py-4 text-center">Nenhuma movimentação.</p>';
+}
+function rotuloRF(rf) { const r = rf || {}; const t = num(r.taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); return r.indexador === 'CDI' ? `${t}% do CDI` : r.indexador === 'IPCA' ? `IPCA + ${t}%` : r.indexador === 'PRE' ? `Pré ${t}%` : `Selic + ${t}%`; }
+
+// ---------------- AGENDA ----------------
+function renderAgenda(s) {
+  $('ag-kpi-fii').textContent = fmtBRL(s.rendaF);
+  $('ag-kpi-ano').textContent = fmtBRL(s.renda * 12);
+  const ate30 = iso(addDias(hoje(), 30));
+  const prox = eventos(hojeISO(), ate30).filter(e => e.dataPgto && e.dataPgto >= hojeISO() && e.dataPgto <= ate30);
+  $('ag-kpi-30').textContent = fmtBRL(prox.reduce((a, e) => a + e.valor, 0));
+  const ano = String(hoje().getFullYear());
+  $('ag-kpi-rec').textContent = fmtBRL(state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || p.mes || '').startsWith(ano)).reduce((a, p) => a + num(p.valor), 0));
+
+  const pend = pendentesConfirmar();
+  $('ag-pendentes').innerHTML = pend.length ? `
+    <div class="card space-y-3 border-emerald-500/40">
+      <div><h3 class="h3">Confirme o que caiu na conta</h3><p class="sub">Pagamentos previstos que já passaram. Confirme para alimentar o histórico real.</p></div>
+      ${pend.map(e => `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
+        <div><strong>${esc(e.ticker)}</strong> <span class="text-zinc-500">pago ${fmtDc(e.dataPgto)} • ${e.fonte === 'regra' ? 'estimado' : 'anunciado'}</span></div>
+        <div class="flex items-center gap-2"><strong class="text-emerald-500">${fmtBRL(e.valor)}</strong>
+        <button type="button" class="btn-ok px-3 py-1.5" data-confirmar="${esc(e.ticker)}|${e.dataPgto}|${e.valor.toFixed(2)}">Recebi</button></div></div>`).join('')}
+    </div>` : '';
+
+  const itens = linhaDoTempo(90);
+  if (!itens.length) { $('ag-timeline').innerHTML = '<p class="sub">Sem eventos. Defina regras de data nos ativos (Carteira → Editar) ou lance anúncios.</p>'; }
+  else {
+    const grupos = {}; itens.forEach(i => (grupos[ym(i.data)] = grupos[ym(i.data)] || []).push(i));
+    $('ag-timeline').innerHTML = Object.entries(grupos).map(([m, its]) => {
+      const tot = its.filter(i => i.tipo === 'pgto').reduce((a, i) => a + i.e.valor, 0);
+      const porDia = {}; its.forEach(i => (porDia[i.data] = porDia[i.data] || []).push(i));
+      return `<div class="space-y-2"><div class="flex items-center justify-between text-xs font-bold pt-1"><span class="uppercase tracking-wide text-zinc-500">${fmtMes(m)}</span><span class="text-emerald-500">${fmtBRL(tot)} a receber</span></div>
+        ${Object.entries(porDia).map(([d, li]) => `<div class="flex gap-3"><div class="w-11 shrink-0 text-center pt-2"><p class="text-[10px] uppercase text-zinc-500">${DIAS[parseISO(d).getDay()]}</p><p class="text-lg font-bold leading-none">${parseISO(d).getDate()}</p></div><div class="flex-1 space-y-1.5 min-w-0">${itensTimelineHTML(li, false)}</div></div>`).join('')}
+      </div>`;
+    }).join('');
+  }
+
+  // Gráfico recebidos
+  const porMes = {};
+  state.proventos.filter(p => p.status === 'recebido').forEach(p => { const k = p.mes || ym(p.dataPgto); if (k) porMes[k] = (porMes[k] || 0) + num(p.valor); });
+  const meses = Object.keys(porMes).sort().slice(-18);
+  if (charts.div) charts.div.destroy();
+  charts.div = new Chart($('chart-dividendos'), { type: 'bar', data: { labels: meses.length ? meses.map(fmtMes) : ['Sem dados'], datasets: [{ data: meses.length ? meses.map(m => porMes[m]) : [0], backgroundColor: '#10b981', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL(c.raw) } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' } }, x: { grid: { display: false } } } } });
+
+  const hist = state.proventos.filter(p => p.status === 'recebido' || (p.status === 'anunciado' && p.fonte !== 'api'))
+    .sort((a, b) => (b.dataPgto || b.mes || '').localeCompare(a.dataPgto || a.mes || ''));
+  $('historico-prov').innerHTML = hist.length ? hist.map(p => `
+    <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs">
+      <div><span class="chip ${p.status === 'recebido' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${p.status === 'recebido' ? 'Recebido' : 'Anúncio'}</span>
+      <strong class="ml-1">${esc(p.ticker)}</strong> <span class="text-zinc-500">${p.status === 'recebido' ? (p.dataPgto ? fmtD(p.dataPgto) : fmtMes(p.mes)) : `com ${fmtDc(p.dataCom)} • pg ${fmtDc(p.dataPgto)}`}</span></div>
+      <div class="flex items-center gap-2.5"><strong class="${p.status === 'recebido' ? 'text-emerald-500' : ''}">${p.status === 'recebido' ? fmtBRL(p.valor) : 'R$ ' + num(p.porCota).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) + '/cota'}</strong>
+      <button type="button" data-del-prov="${esc(p.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
+    </div>`).join('') : '<p class="sub py-6 text-center">Nada lançado ainda.</p>';
+}
+
+// ---------------- DECISÃO ----------------
+function infoAtivo(t) { return state.assets.find(a => a.ticker === t) || state.radar.find(r => r.ticker === t); }
+
+function candidatos(chave, s) {
+  const classes = chave === 'acoes' ? ['Ação'] : chave === 'fiis' ? ['FII/Fiagro', 'FI-Infra'] : ['Renda Fixa'];
+  const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
+  const ok = [], bloq = [];
+  state.assets.filter(a => classes.includes(a.classe)).forEach(a => {
+    const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const pe = s.pesoExp[a.exposicao] || 0;
+    if (peso >= lim) return bloq.push(`${a.ticker} (${fmtPct1(peso)} da carteira)`);
+    if (pe >= limE) return bloq.push(`${a.ticker} (${a.exposicao} já em ${fmtPct1(pe)})`);
+    if (a.classe !== 'Renda Fixa' && !(num(a.cotacao) > 0)) return;
+    const desc = a.classe !== 'Renda Fixa' && m.pm > 0 ? (m.pm - a.cotacao) / m.pm * 100 : 0;
+    const score = a.classe === 'Renda Fixa' ? taxaRFAnual(a.rf) * 100 + 2 : desc * 1.5 + num(a.dy12m) + (a.pvp ? (1 - a.pvp) * 30 : 0) - peso * 0.3;
+    ok.push({ a, origem: 'carteira', score, desc, peso, pe });
+  });
+  state.radar.filter(r => classes.includes(r.classe) && !state.assets.some(a => a.ticker === r.ticker)).forEach(r => {
+    const pe = s.pesoExp[r.exposicao] || 0;
+    if (pe >= limE) return bloq.push(`${r.ticker} (${r.exposicao} já em ${fmtPct1(pe)})`);
+    if (r.classe !== 'Renda Fixa' && !(num(r.cotacao) > 0)) return;
+    const score = r.classe === 'Renda Fixa' ? taxaRFAnual(r.rf) * 100 + (r.rf && r.rf.indexador === 'SELIC' ? 1 : 0) : num(r.dy12m) + (r.pvp ? (1 - r.pvp) * 30 : 0) + (pe < 10 ? 6 : 0);
+    ok.push({ a: r, origem: 'radar', score, desc: 0, peso: 0, pe });
+  });
+  ok.sort((x, y) => y.score - x.score);
+  return { ok, bloq };
+}
+
+function montarRec(c, valor, s, chave) {
+  const a = c.a; const rf = a.classe === 'Renda Fixa';
+  const preco = rf ? 1 : num(a.cotacao);
+  const cotas = rf ? round2(valor) : Math.floor(valor / preco);
+  if (cotas < (rf ? 50 : 1)) return null;
+  const total = rf ? cotas : cotas * preco;
+  const m = s.met[a.ticker];
+  let novoPM = null, motivo = '', renda = 0;
+  if (rf) {
+    const tx = taxaRFAnual(a.rf) * 100; renda = total * tx / 100 / 12;
+    motivo = `Renda fixa em ${fmtPct1(s.pctRF)} contra meta de ${state.metas.rf}%. ${esc(rotuloRF(a.rf))} rende cerca de ${fmtPct1(tx)} a.a. bruto. ${esc(a.nota || '')}`;
+  } else {
+    renda = isFundo(a.classe) && num(a.ultimoDiv) > 0 ? cotas * num(a.ultimoDiv) : total * num(a.dy12m) / 100 / 12;
+    if (c.origem === 'carteira' && m && m.qtd > 0) {
+      novoPM = (m.custoTotal + total) / (m.qtd + cotas);
+      motivo = c.desc > 1
+        ? `Cotação ${fmtPreco(preco)} está ${fmtPct1(c.desc)} abaixo do seu PM (${fmtBRL(m.pm)}). Comprando ${cotas}, o PM cai para ${fmtBRL(novoPM)}.`
+        : `Peso atual ${fmtPct1(c.peso)}, dentro do limite de ${state.aporte.limiteAtivo}%. DY ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${a.pvp.toFixed(2)}` : ''}.`;
+    } else {
+      motivo = `${esc(a.nota || '')} Hoje você tem ${fmtPct1(c.pe)} em ${esc(a.exposicao)}. DY ref. ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${a.pvp.toFixed(2)}` : ''}.`;
+    }
+  }
+  return { ticker: a.ticker, nome: a.nome, classe: a.classe, origem: c.origem, cotas, preco, total, novoPM, renda, motivo, chave };
+}
+
+function planoAporte(s, valor) {
+  const tot = s.totalAtual + valor;
+  const atual = { acoes: s.porClasse['Ação'], fiis: s.porClasse['FII/Fiagro'] + s.porClasse['FI-Infra'], rf: s.porClasse['Renda Fixa'] };
+  const def = {}; let soma = 0;
+  ['acoes', 'fiis', 'rf'].forEach(k => { def[k] = Math.max(0, state.metas[k] / 100 * tot - atual[k]); soma += def[k]; });
+  const alloc = {};
+  ['acoes', 'fiis', 'rf'].forEach(k => alloc[k] = soma > 0 ? valor * def[k] / soma : valor * state.metas[k] / 100);
+  const recs = []; const bloqueados = [];
+  ['rf', 'fiis', 'acoes'].forEach(k => {
+    if (alloc[k] < 50) return;
+    const { ok, bloq } = candidatos(k, s); bloqueados.push(...bloq);
+    if (!ok.length) return;
+    const escolhidos = [];
+    if (k !== 'rf' && alloc[k] >= 600 && ok.length > 1) {
+      const first = ok[0]; escolhidos.push([first, alloc[k] * 0.55]);
+      const seg = ok.find(c => c !== first && c.a.exposicao !== first.a.exposicao) || ok[1];
+      escolhidos.push([seg, alloc[k] * 0.45]);
+    } else escolhidos.push([ok[0], alloc[k]]);
+    escolhidos.forEach(([c, v]) => {
+      let r = montarRec(c, v, s, k);
+      if (!r) { const alt = ok.find(x => x !== c && num(x.a.cotacao) > 0 && num(x.a.cotacao) <= v); if (alt) r = montarRec(alt, v, s, k); }
+      if (r && !recs.some(x => x.ticker === r.ticker)) recs.push(r);
+    });
+  });
+  const usado = recs.reduce((a, r) => a + r.total, 0);
+  return { alloc, recs, sobra: Math.max(0, valor - usado), bloqueados: [...new Set(bloqueados)] };
+}
+
+function renderDecisao(s) {
+  const c = state.caixa;
+  ['renda', 'gastos', 'reserva', 'meses'].forEach(k => { const el = $('fc-' + k); if (document.activeElement !== el) el.value = c[k] || ''; });
+  const sobra = num(c.renda) - num(c.gastos); const alvo = num(c.gastos) * num(c.meses); const falta = Math.max(0, alvo - num(c.reserva));
+  const paraReserva = falta > 0 ? Math.min(falta, Math.max(0, sobra) * 0.5) : 0;
+  const sugerido = Math.max(0, sobra - paraReserva);
+  const st = $('fc-status');
+  if (num(c.renda) <= 0) { st.className = 'chip bg-zinc-500/15 text-zinc-500'; st.textContent = 'preencha'; $('fc-resultado').innerHTML = 'Informe renda e gastos para o app calcular a sobra mensal e quanto vai para reserva antes do aporte.'; }
+  else {
+    st.className = 'chip ' + (sobra > 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'); st.textContent = sobra > 0 ? `sobra ${fmtPct1(sobra / num(c.renda) * 100)}` : 'no vermelho';
+    $('fc-resultado').innerHTML = `Sobra do mês: <strong>${fmtBRL(sobra)}</strong>. ` + (falta > 0 ? `Faltam ${fmtBRL(falta)} para a reserva de ${c.meses} meses; metade da sobra vai para ela (<strong>${fmtBRL(paraReserva)}</strong>). ` : 'Reserva completa. ') + `Aporte sugerido: <strong class="text-emerald-500">${fmtBRL(sugerido)}</strong>.`;
+  }
+  $('btn-usar-sobra').dataset.valor = Math.round(sugerido);
+
+  const inp = $('input-aporte'); if (document.activeElement !== inp) inp.value = state.aporte.valor;
+  ['acoes', 'fiis', 'rf'].forEach(k => { $('range-meta-' + k).value = state.metas[k]; $('lbl-meta-' + k).textContent = state.metas[k] + '%'; });
+  const soma = state.metas.acoes + state.metas.fiis + state.metas.rf;
+  $('meta-soma').textContent = `Total: ${soma}%`; $('meta-soma').className = soma === 100 ? 'font-bold text-emerald-500' : 'font-bold text-amber-500';
+  document.querySelectorAll('.perfil-btn').forEach(b => { b.className = 'perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold transition ' + (b.dataset.perfil === state.perfil ? 'border-violet-500 bg-violet-600 text-white' : 'border-zinc-200 dark:border-iosborder bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300'); });
+  $('perfil-desc').textContent = PROFILES[state.perfil].desc;
+
+  const prox = proximoAporteISO();
+  $('plano-titulo').textContent = `Plano para ${fmtDs(prox)}`;
+  const valor = Math.max(50, num(state.aporte.valor));
+  const plano = planoAporte(s, valor);
+  $('plano-sub').textContent = `${fmtBRL(valor)} divididos pelo que falta para cada classe chegar à meta, sem passar de ${state.aporte.limiteAtivo}% por ativo e ${state.aporte.limiteExposicao}% por exposição.`;
+  const nomes = { acoes: 'Ações', fiis: 'FIIs/Infra', rf: 'Renda Fixa' };
+  $('plano-classes').innerHTML = ['acoes', 'fiis', 'rf'].map(k => `<div class="tile p-2.5"><span class="text-[10px] text-zinc-500 block">${nomes[k]}</span><strong>${fmtBRL0(plano.alloc[k])}</strong></div>`).join('');
+  $('plano-cards').innerHTML = plano.recs.length ? plano.recs.map(r => `
+    <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-iosborder space-y-2.5">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div><div class="flex items-center gap-2"><span class="text-sm font-bold">${esc(r.ticker)}</span><span class="chip ${r.origem === 'radar' ? 'bg-sky-500/15 text-sky-500' : 'bg-emerald-500/15 text-emerald-500'}">${r.origem === 'radar' ? 'Diversificar' : 'Reforçar'}</span></div>
+        <p class="text-xs text-zinc-500">${esc(r.nome)} • ${esc(r.classe)}</p></div>
+        <div class="text-right"><p class="text-sm font-bold text-violet-500">${fmtBRL(r.total)}</p><p class="text-[11px] text-emerald-500 font-semibold">+${fmtBRL(r.renda)}/mês</p></div>
+      </div>
+      <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${r.motivo}</p>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span class="text-[11px] text-zinc-500">${r.classe === 'Renda Fixa' ? 'Aplicação direta' : `${r.cotas} un × ${fmtPreco(r.preco)}`}${r.novoPM ? ` • novo PM ${fmtBRL(r.novoPM)}` : ''}</span>
+        <button type="button" data-registrar="${esc(r.ticker)}|${r.cotas}|${r.preco}" class="btn-pri px-3 py-1.5">Registrar compra</button>
+      </div>
+    </div>`).join('') + (plano.sobra >= 1 ? `<p class="text-[11px] text-zinc-500">Sobra por arredondamento de cotas: ${fmtBRL(plano.sobra)} (fica em caixa ou vai para o Tesouro Selic).</p>` : '')
+    : '<p class="sub">Sem candidatos. Confira as metas, os limites e se os ativos têm cotação.</p>';
+  $('plano-bloqueados').innerHTML = plano.bloqueados.length ? `<strong>Fora deste aporte pelos limites:</strong> ${plano.bloqueados.map(esc).join(' • ')}` : '';
+
+  $('termometro').innerHTML = state.assets.filter(a => a.classe !== 'Renda Fixa' && s.met[a.ticker].qtd > 0).map(a => {
+    const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const pe = s.pesoExp[a.exposicao] || 0;
+    let v, b;
+    if (peso > state.aporte.limiteAtivo) { v = `Concentrado (${peso.toFixed(1)}%), aguardar`; b = 'bg-rose-500/15 text-rose-500'; }
+    else if (pe > state.aporte.limiteExposicao) { v = `${a.exposicao} acima do limite`; b = 'bg-rose-500/15 text-rose-500'; }
+    else if (m.varPct < -1) { v = 'Abaixo do PM, baixa custo'; b = 'bg-emerald-500/15 text-emerald-500'; }
+    else if (m.varPct <= 5) { v = 'Perto do PM, neutro'; b = 'bg-sky-500/15 text-sky-500'; }
+    else { v = 'Acima do PM'; b = 'bg-amber-500/15 text-amber-500'; }
+    return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 tile text-xs"><div><strong>${esc(a.ticker)}</strong><span class="text-zinc-500 ml-1.5">PM ${fmtBRL(m.pm)} → ${fmtPreco(a.cotacao)} (${fmtPct(m.varPct, true)})</span></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${b}">${esc(v)}</span></div>`;
+  }).join('') || '<p class="sub">Sem posições em renda variável.</p>';
+
+  $('radar-lista').innerHTML = state.radar.map(r => {
+    const tem = state.assets.some(a => a.ticker === r.ticker); const rf = r.classe === 'Renda Fixa';
+    return `<div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-iosborder flex flex-col justify-between gap-3">
+      <div class="space-y-1.5"><div class="flex items-start justify-between gap-2">
+        <div><span class="font-bold text-sm">${esc(r.ticker)}</span><span class="chip ml-1.5 bg-violet-500/15 text-violet-400">${esc(r.classe)}</span>${tem ? '<span class="chip ml-1 bg-emerald-500/15 text-emerald-500">na carteira</span>' : ''}<p class="text-xs text-zinc-500">${esc(r.nome)} • ${esc(r.exposicao)}</p></div>
+        <div class="text-right">${rf ? `<p class="text-sm font-bold">${esc(rotuloRF(r.rf))}</p><p class="text-[11px] text-emerald-500 font-semibold">≈ ${fmtPct1(taxaRFAnual(r.rf) * 100)} a.a.</p>` : `<p class="text-sm font-bold">${fmtPreco(r.cotacao)}</p><p class="text-[11px] font-semibold text-emerald-500">DY ${fmtPct(r.dy12m)}</p>`}</div>
+      </div><p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${esc(r.nota)}</p></div>
+      <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-2 border-t border-zinc-200 dark:border-iosborder">
+        <span>${r.pvp ? `P/VP <strong>${r.pvp.toFixed(2)}</strong> • ` : ''}${r.cotacaoEm ? 'cot. ' + tempoRel(new Date(r.cotacaoEm).getTime()) : rf ? 'taxa pelo CDI/IPCA atual' : 'cot. de referência'}</span>
+        <button type="button" data-radar-edit="${esc(r.ticker)}" class="btn px-3 py-1.5">Editar</button>
+      </div></div>`;
+  }).join('');
+}
+
+// ---------------- FUTURO ----------------
+function simular({ inicial, aporte, anos, taxa, dy, reinvestir, cresc, ipca, real, meta }) {
+  const tm = Math.pow(1 + taxa / 100, 1 / 12) - 1, td = dy / 100 / 12, tc = Math.max(0, tm - td), infl = Math.pow(1 + ipca / 100, 1 / 12);
+  let saldo = inicial, aportado = inicial, ap = aporte, mesMeta = null, defl = 1;
+  const pat = [inicial], apo = [inicial], ren = [inicial * td], lab = ['Hoje'];
+  if (inicial * td >= meta) mesMeta = 0;
+  for (let m = 1; m <= anos * 12; m++) {
+    const div = saldo * td; saldo = saldo + saldo * tc + ap + (reinvestir ? div : 0); aportado += ap;
+    defl = real ? Math.pow(infl, m) : 1;
+    if (mesMeta === null && saldo * td / defl >= meta) mesMeta = m;
+    if (m % 12 === 0) { lab.push(`${m / 12}a`); pat.push(Math.round(saldo / defl)); apo.push(Math.round(aportado / defl)); ren.push(Math.round(saldo * td / defl)); ap = ap * (1 + cresc / 100); }
+  }
+  return { lab, pat, apo, ren, mesMeta, saldo: saldo / defl, aportado: aportado / defl, renda: saldo * td / defl };
+}
+function renderFuturo(s) {
+  const sa = $('sim-aporte'); if (!sa.dataset.init) { sa.value = Math.min(15000, Math.max(200, num(state.aporte.valor))); sa.dataset.init = 1; $('sim-ipca').value = Math.min(10, Math.max(2, Math.round(num(state.macro.ipca) * 4) / 4)); }
+  const p = { inicial: s.totalAtual, aporte: num(sa.value), anos: num($('sim-anos').value), taxa: num($('sim-taxa').value), meta: num($('sim-meta').value), cresc: num($('sim-cresc').value), ipca: num($('sim-ipca').value), real: $('sim-real').checked, reinvestir: $('sim-reinvestir').checked, dy: Math.max(6, Math.min(14, s.dy || 10)) };
+  $('lbl-sim-aporte').textContent = fmtBRL0(p.aporte); $('lbl-sim-anos').textContent = `${p.anos} ${p.anos === 1 ? 'ano' : 'anos'}`;
+  $('lbl-sim-taxa').textContent = fmtPct1(p.taxa) + ' a.a.'; $('lbl-sim-meta').textContent = fmtBRL0(p.meta) + '/mês';
+  $('lbl-sim-cresc').textContent = fmtPct1(p.cresc); $('lbl-sim-ipca').textContent = fmtPct(p.ipca) + ' a.a.';
+  const base = simular(p), pess = simular({ ...p, taxa: p.taxa - 2.5 }), oti = simular({ ...p, taxa: p.taxa + 2.5 });
+  const quando = r => r.mesMeta === null ? 'não atinge' : r.mesMeta === 0 ? 'já atingida' : `${Math.floor(r.mesMeta / 12)}a ${r.mesMeta % 12}m`;
+  $('sim-cenarios').innerHTML = [['Pessimista', pess, p.taxa - 2.5, 'text-rose-500'], ['Base', base, p.taxa, 'text-violet-500'], ['Otimista', oti, p.taxa + 2.5, 'text-emerald-500']].map(([n, r, t, c]) => `
+    <div class="tile p-3"><p class="text-[10px] text-zinc-500">${n} (${fmtPct1(t)})</p><p class="font-bold ${c}">Meta: ${quando(r)}</p><p class="text-[11px] text-zinc-500">${fmtBRL0(r.renda)}/mês</p></div>`).join('');
+  $('sim-kpi-pat').textContent = fmtBRL(base.saldo); $('sim-kpi-juros').textContent = `+ ${fmtBRL(Math.max(0, base.saldo - base.aportado))} de rendimentos`;
+  $('sim-kpi-renda').textContent = fmtBRL(base.renda) + '/mês'; $('sim-kpi-dy').textContent = `DY médio usado: ${fmtPct1(p.dy)} a.a.${p.real ? ' • em reais de hoje' : ''}`;
+  $('sim-kpi-aport').textContent = fmtBRL(base.aportado);
+  $('sim-unid').textContent = p.real ? `Valores em reais de hoje (inflação de ${fmtPct(p.ipca)} a.a.)` : 'Valores nominais';
+  if (charts.pp) charts.pp.destroy();
+  charts.pp = new Chart($('chart-proj-pat'), { type: 'line', data: { labels: base.lab, datasets: [
+    { label: 'Otimista', data: oti.pat, borderColor: '#10b981', borderDash: [4, 4], pointRadius: 0, fill: false, tension: .3 },
+    { label: 'Base', data: base.pat, borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.18)', fill: true, tension: .3, pointRadius: 0 },
+    { label: 'Pessimista', data: pess.pat, borderColor: '#f43f5e', borderDash: [4, 4], pointRadius: 0, fill: false, tension: .3 },
+    { label: 'Aportado', data: base.apo, borderColor: '#71717a', borderDash: [2, 4], pointRadius: 0, fill: false }
+  ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtBRL0(c.raw)}` } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : (v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : (v / 1e3).toFixed(0) + 'k') } }, x: { grid: { display: false } } } } });
+  if (charts.pr) charts.pr.destroy();
+  charts.pr = new Chart($('chart-proj-renda'), { type: 'bar', data: { labels: base.lab, datasets: [{ data: base.ren, backgroundColor: base.ren.map(v => v >= p.meta ? '#10b981' : '#8b5cf6'), borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL0(c.raw) + '/mês' } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' } }, x: { grid: { display: false } } } } });
+
+  const fundos = state.assets.filter(a => isFundo(a.classe) && num(a.ultimoDiv) > 0 && s.met[a.ticker].qtd > 0 && num(a.cotacao) > 0);
+  $('magic').innerHTML = fundos.length ? fundos.map(f => {
+    const mg = Math.ceil(f.cotacao / f.ultimoDiv); const q = s.met[f.ticker].qtd; const pct = Math.min(100, q / mg * 100); const falta = Math.max(0, mg - q);
+    return `<div class="p-3.5 tile space-y-2 text-xs"><div class="flex items-center justify-between"><strong class="text-sm">${esc(f.ticker)}</strong><span class="font-semibold ${falta ? 'text-violet-400' : 'text-emerald-500'}">${falta ? `Faltam ${fmtQtd(falta)} cotas (${fmtBRL0(falta * f.cotacao)})` : 'Bola de neve ativa'}</span></div>
+      <div class="w-full h-2 rounded-full bg-zinc-300 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${falta ? 'bg-violet-500' : 'bg-emerald-500'}" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="flex justify-between text-[11px] text-zinc-500"><span>Você tem ${fmtQtd(q)}</span><span>Número mágico: ${mg}</span></div></div>`;
+  }).join('') : '<p class="sub">Cadastre FIIs/FI-Infra com o último provento por cota.</p>';
+}
+
+// =====================================================================
+// MODAIS
+// =====================================================================
+function abrir(id) { $(id).classList.remove('hidden'); if (window.lucide) lucide.createIcons(); }
+function fechar(id) { $(id).classList.add('hidden'); }
+function modalAberto() { return [...document.querySelectorAll('.sheet')].some(m => !m.classList.contains('hidden')); }
+
+function preencherDatalists() {
+  const exps = new Set(['Bancos', 'Seguros', 'Mineração', 'Petróleo', 'Energia', 'Crédito privado', 'Imóveis logísticos', 'Shoppings', 'Lajes corporativas', 'Agronegócio', 'Títulos públicos', 'Outros']);
+  state.assets.concat(state.radar).forEach(a => a.exposicao && exps.add(a.exposicao));
+  $('lista-exp').innerHTML = [...exps].map(e => `<option value="${esc(e)}">`).join('');
+  const tks = new Set(state.assets.map(a => a.ticker).concat(state.radar.map(r => r.ticker)));
+  $('lista-tickers').innerHTML = [...tks].map(t => `<option value="${esc(t)}">`).join('');
+}
+
+function toggleBlocosAtivo() {
+  const rf = $('at-classe').value === 'Renda Fixa';
+  $('at-bloco-rv').classList.toggle('hidden', rf); $('at-bloco-rf').classList.toggle('hidden', !rf);
+  $('at-ini-preco-box').classList.toggle('hidden', rf); $('at-ini-qtd-lbl').textContent = rf ? 'Valor aplicado (R$)' : 'Quantidade';
+  const idx = $('at-rf-idx').value; $('at-rf-taxa-lbl').textContent = idx === 'CDI' ? '% do CDI' : idx === 'SELIC' ? 'Spread a.a. (%)' : 'Taxa a.a. (%)';
+}
+function abrirAtivo(ticker) {
+  preencherDatalists();
+  const a = ticker ? state.assets.find(x => x.ticker === ticker) : null;
+  $('ativo-titulo').textContent = a ? `Editar ${a.ticker}` : 'Novo ativo';
+  $('at-orig').value = a ? a.ticker : '';
+  $('at-ticker').value = a ? a.ticker : ''; $('at-classe').value = a ? a.classe : 'Ação'; $('at-nome').value = a ? a.nome : ''; $('at-setor').value = a ? a.setor : ''; $('at-exp').value = a ? a.exposicao : '';
+  $('at-cot').value = a ? a.cotacao || '' : ''; $('at-dy').value = a ? a.dy12m || '' : ''; $('at-pvp').value = a && a.pvp ? a.pvp : ''; $('at-div').value = a ? a.ultimoDiv || '' : ''; $('at-freq').value = a ? a.freq : '';
+  const rc = (a && a.regraCom) || { tipo: 'manual' }, rp = (a && a.regraPgto) || { tipo: 'manual' };
+  $('at-rc-tipo').value = rc.tipo; $('at-rc-n').value = rc.dia || rc.n || ''; $('at-rp-tipo').value = rp.tipo; $('at-rp-n').value = rp.n || ''; $('at-rp-m').value = rp.meses ?? '';
+  const rf = (a && a.rf) || { indexador: 'SELIC', taxa: 0.11 };
+  $('at-rf-idx').value = rf.indexador; $('at-rf-taxa').value = rf.taxa; $('at-rf-venc').value = rf.vencimento || '';
+  $('at-bloco-inicial').classList.toggle('hidden', !!a);
+  $('at-ini-data').value = hojeISO(); $('at-ini-qtd').value = ''; $('at-ini-preco').value = '';
+  $('btn-at-excluir').classList.toggle('hidden', !a); $('btn-at-excluir').dataset.armed = '';  $('btn-at-excluir').textContent = 'Excluir ativo';
+  const h = $('at-hist');
+  if (a) {
+    const ts = tradesOrdenados().filter(t => t.ticker === a.ticker).reverse();
+    h.innerHTML = `<p class="font-semibold">Movimentações de ${esc(a.ticker)}</p>` + (ts.length ? ts.map(t => `<div class="flex justify-between p-2 rounded-xl tile"><span>${t.tipo === 'V' ? 'Venda' : 'Compra'} • ${t.inicial ? 'posição inicial' : fmtD(t.data)}</span><span>${fmtQtd(t.qtd)} × ${fmtPreco(t.preco)}</span></div>`).join('') : '<p class="sub">Nenhuma.</p>');
+    h.classList.remove('hidden');
+  } else h.classList.add('hidden');
+  toggleBlocosAtivo(); abrir('modal-ativo');
+}
+function salvarAtivo(e) {
+  e.preventDefault();
+  const orig = $('at-orig').value; const t = $('at-ticker').value.trim().toUpperCase();
+  if (!t) return;
+  if (t !== orig && state.assets.some(a => a.ticker === t)) { toast(`${t} já existe.`); return; }
+  const classe = $('at-classe').value; const rf = classe === 'Renda Fixa';
+  const rcT = $('at-rc-tipo').value, rpT = $('at-rp-tipo').value;
+  const doRadar = state.radar.find(r => r.ticker === t);
+  const dados = normalizarAtivo({
+    ...(orig ? state.assets.find(a => a.ticker === orig) : {}),
+    ticker: t, classe, nome: $('at-nome').value.trim() || (doRadar && doRadar.nome) || t, setor: $('at-setor').value.trim(), exposicao: $('at-exp').value.trim() || (doRadar && doRadar.exposicao) || 'Outros',
+    cotacao: rf ? 1 : num($('at-cot').value) || (doRadar ? doRadar.cotacao : 0), dy12m: num($('at-dy').value), pvp: $('at-pvp').value === '' ? null : num($('at-pvp').value), ultimoDiv: num($('at-div').value), freq: $('at-freq').value.trim(),
+    regraCom: rcT === 'manual' || rcT === 'ultimoDU' ? { tipo: rcT } : rcT === 'dia' ? { tipo: 'dia', dia: num($('at-rc-n').value) || 15 } : { tipo: 'nDU', n: num($('at-rc-n').value) || 1 },
+    regraPgto: rpT === 'manual' ? { tipo: 'manual' } : rpT === 'du' ? { tipo: 'du', n: num($('at-rp-n').value) || 1, meses: num($('at-rp-m').value) } : { tipo: 'duApos', n: num($('at-rp-n').value) || 1 },
+    rf: rf ? { indexador: $('at-rf-idx').value, taxa: num($('at-rf-taxa').value), vencimento: $('at-rf-venc').value || null } : null
+  });
+  if (orig) {
+    state.assets = state.assets.map(a => a.ticker === orig ? dados : a);
+    if (t !== orig) { state.trades.forEach(x => { if (x.ticker === orig) x.ticker = t; }); state.proventos.forEach(x => { if (x.ticker === orig) x.ticker = t; }); }
+  } else {
+    state.assets.push(dados);
+    const q = num($('at-ini-qtd').value), pr = rf ? 1 : num($('at-ini-preco').value);
+    if (q > 0 && pr > 0) state.trades.push({ id: uid(), ticker: t, tipo: 'C', data: $('at-ini-data').value || hojeISO(), qtd: q, preco: pr, taxas: 0 });
+  }
+  saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} salvo.`);
+}
+
+function abrirTrade(ticker, qtd, preco, tipo = 'C') {
+  preencherDatalists(); tradeTipo = tipo;
+  $('tr-ticker').value = ticker || ''; $('tr-data').value = hojeISO(); $('tr-qtd').value = qtd || ''; $('tr-taxas').value = '';
+  const a = ticker && infoAtivo(ticker);
+  $('tr-preco').value = preco || (a && a.classe !== 'Renda Fixa' ? a.cotacao : '') || '';
+  atualizarTradeUI(); abrir('modal-trade');
+}
+function atualizarTradeUI() {
+  document.querySelectorAll('.tipo-btn').forEach(b => b.className = 'tipo-btn py-2 rounded-xl font-semibold ' + (b.dataset.tipo === tradeTipo ? (tradeTipo === 'C' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white') : 'text-zinc-500'));
+  const t = $('tr-ticker').value.trim().toUpperCase(); const a = infoAtivo(t); const rf = a && a.classe === 'Renda Fixa';
+  $('tr-preco-box').classList.toggle('hidden', !!rf); $('tr-qtd-lbl').textContent = rf ? 'Valor (R$)' : 'Quantidade';
+  const q = num($('tr-qtd').value), p = rf ? 1 : num($('tr-preco').value), tx = num($('tr-taxas').value);
+  const pos = posicoes()[t] || { qtd: 0, custo: 0, pm: 0 };
+  let h = '';
+  if (!t) h = 'Escolha o ativo.';
+  else if (!a) h = `<strong>${esc(t)}</strong> não está cadastrado. Ao confirmar, ele é criado como ${esc(t.endsWith('11') ? 'FII' : 'ação')}; ajuste os detalhes depois em Editar.`;
+  else if (tradeTipo === 'C') {
+    const nq = pos.qtd + q; const npm = nq > 0 ? (pos.custo + q * p + tx) / nq : 0;
+    h = `Total: <strong>${fmtBRL(q * p + tx)}</strong>` + (rf ? '' : `<br>PM ${fmtBRL(pos.pm)} → <strong class="text-emerald-500">${fmtBRL(npm)}</strong> (${fmtQtd(nq)} un)`);
+  } else {
+    const res = q * p - tx - Math.min(q, pos.qtd) * pos.pm;
+    h = q > pos.qtd && !rf ? `<span class="text-rose-500">Você tem só ${fmtQtd(pos.qtd)}.</span>` : `Total: <strong>${fmtBRL(q * p - tx)}</strong>` + (rf ? '' : `<br>Resultado da venda: <strong class="${res >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtBRL(res)}</strong> (PM ${fmtBRL(pos.pm)})`);
+  }
+  $('tr-preview').innerHTML = h;
+}
+function salvarTrade(e) {
+  e.preventDefault();
+  const t = $('tr-ticker').value.trim().toUpperCase(); if (!t) return;
+  let a = state.assets.find(x => x.ticker === t);
+  if (!a) {
+    const r = state.radar.find(x => x.ticker === t);
+    a = normalizarAtivo(r ? { ...r } : { ticker: t, classe: t.endsWith('11') ? 'FII/Fiagro' : 'Ação', cotacao: num($('tr-preco').value), exposicao: 'Outros' });
+    state.assets.push(a);
+  }
+  const rf = a.classe === 'Renda Fixa';
+  const q = num($('tr-qtd').value), p = rf ? 1 : num($('tr-preco').value);
+  if (q <= 0 || p <= 0) { toast('Informe quantidade e preço.'); return; }
+  if (tradeTipo === 'V' && !rf && q > (posicoes()[t] || { qtd: 0 }).qtd + 1e-9) { toast('Quantidade maior que a posição.'); return; }
+  state.trades.push({ id: uid(), ticker: t, tipo: tradeTipo, data: $('tr-data').value || hojeISO(), qtd: q, preco: p, taxas: num($('tr-taxas').value) });
+  if (!rf && $('tr-data').value === hojeISO()) a.cotacao = a.cotacaoEm ? a.cotacao : p;
+  saveState(); fechar('modal-trade'); renderAll(); toast(`${tradeTipo === 'C' ? 'Compra' : 'Venda'} de ${t} registrada.`);
+}
+
+function abrirProv(modo, ticker, valor, data) {
+  $('pv-modo').value = modo;
+  $('prov-titulo').textContent = modo === 'anuncio' ? 'Lançar anúncio de provento' : 'Provento recebido';
+  $('pv-ticker').innerHTML = state.assets.filter(a => a.classe !== 'Renda Fixa').map(a => `<option value="${esc(a.ticker)}">${esc(a.ticker)} — ${esc(a.nome)}</option>`).join('');
+  if (ticker) $('pv-ticker').value = ticker;
+  $('pv-bloco-anuncio').classList.toggle('hidden', modo !== 'anuncio'); $('pv-bloco-recebido').classList.toggle('hidden', modo === 'anuncio');
+  $('pv-com').value = ''; $('pv-pgto').value = ''; $('pv-cota').value = '';
+  $('pv-valor').value = valor || ''; $('pv-data').value = data || hojeISO();
+  $('pv-hint').textContent = modo === 'anuncio' ? 'Use quando o fundo ou a empresa divulgar a data e o valor. O anúncio substitui a estimativa do mês na agenda.' : 'Valor líquido que caiu na conta.';
+  abrir('modal-prov');
+}
+function salvarProv(e) {
+  e.preventDefault();
+  const modo = $('pv-modo').value; const t = $('pv-ticker').value; if (!t) return;
+  if (modo === 'anuncio') {
+    const com = $('pv-com').value, pg = $('pv-pgto').value, pc = num($('pv-cota').value);
+    if (!com || pc <= 0) { toast('Informe Data-Com e valor por cota.'); return; }
+    state.proventos.push({ id: uid(), ticker: t, status: 'anunciado', fonte: 'manual', dataCom: com, dataPgto: pg || null, porCota: pc });
+    const a = state.assets.find(x => x.ticker === t); if (a) a.ultimoDiv = pc;
+  } else {
+    const v = num($('pv-valor').value), d = $('pv-data').value || hojeISO();
+    if (v <= 0) { toast('Informe o valor.'); return; }
+    state.proventos.push({ id: uid(), ticker: t, status: 'recebido', valor: v, dataPgto: d, mes: ym(d) });
+  }
+  saveState(); fechar('modal-prov'); renderAll(); toast('Provento salvo.');
+}
+
+function abrirRadar(ticker) {
+  preencherDatalists();
+  const r = ticker ? state.radar.find(x => x.ticker === ticker) : null;
+  $('rd-titulo').textContent = r ? `Radar: ${r.ticker}` : 'Adicionar ao radar';
+  $('rd-orig').value = r ? r.ticker : '';
+  $('rd-ticker').value = r ? r.ticker : ''; $('rd-classe').value = r ? r.classe : 'FII/Fiagro'; $('rd-nome').value = r ? r.nome : ''; $('rd-exp').value = r ? r.exposicao : '';
+  $('rd-dy').value = r ? r.dy12m || '' : ''; $('rd-pvp').value = r && r.pvp ? r.pvp : ''; $('rd-div').value = r ? r.ultimoDiv || '' : ''; $('rd-nota').value = r ? r.nota : '';
+  $('btn-rd-excluir').classList.toggle('hidden', !r);
+  abrir('modal-radar');
+}
+function salvarRadar(e) {
+  e.preventDefault();
+  const orig = $('rd-orig').value; const t = $('rd-ticker').value.trim().toUpperCase(); if (!t) return;
+  const ant = orig ? state.radar.find(r => r.ticker === orig) : null;
+  const classe = $('rd-classe').value;
+  const r = normalizarAtivo({ ...(ant || {}), ticker: t, classe, nome: $('rd-nome').value.trim() || t, exposicao: $('rd-exp').value.trim() || 'Outros', dy12m: num($('rd-dy').value), pvp: $('rd-pvp').value === '' ? null : num($('rd-pvp').value), ultimoDiv: num($('rd-div').value), nota: $('rd-nota').value.trim(), cotacao: ant ? ant.cotacao : classe === 'Renda Fixa' ? 1 : 0, rf: classe === 'Renda Fixa' ? (ant && ant.rf) || { indexador: 'SELIC', taxa: 0.1 } : null });
+  if (ant) state.radar = state.radar.map(x => x.ticker === orig ? r : x); else state.radar.push(r);
+  saveState(); fechar('modal-radar'); renderAll();
+  if (!ant && classe !== 'Renda Fixa') atualizarDados(false);
+}
+
+function abrirConfig() {
+  $('cfg-token').value = state.brapiToken || ''; $('cfg-auto').checked = !!state.autoRefresh;
+  $('cfg-dia').value = state.aporte.dia; $('cfg-lim').value = state.aporte.limiteAtivo; $('cfg-lime').value = state.aporte.limiteExposicao;
+  $('cfg-status').textContent = state.lastRefresh ? `Última atualização ${tempoRel(state.lastRefresh)}: ${state.refreshInfo}. Proventos via API: ${state.planoDividendos === true ? 'disponíveis no seu plano' : 'só para PETR4, VALE3, ITUB4 e MGLU3 no plano gratuito'}.` : 'Ainda não atualizado.';
+  $('cfg-backup-info').textContent = state.lastBackup ? `Último backup: ${new Date(state.lastBackup).toLocaleDateString('pt-BR')}.` : 'Nenhum backup exportado ainda.';
+  $('btn-apagar').dataset.armed = ''; $('btn-apagar').innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>Apagar todos os dados deste aparelho';
+  abrir('modal-config');
+}
+function salvarConfig() {
+  state.brapiToken = $('cfg-token').value.trim(); state.autoRefresh = $('cfg-auto').checked;
+  state.aporte.dia = Math.min(28, Math.max(1, num($('cfg-dia').value) || 10));
+  state.aporte.limiteAtivo = Math.min(100, Math.max(5, num($('cfg-lim').value) || 20));
+  state.aporte.limiteExposicao = Math.min(100, Math.max(10, num($('cfg-lime').value) || 40));
+  saveState();
+}
+
+// =====================================================================
+// CALENDÁRIO (.ics) E BACKUP
+// =====================================================================
+function baixar(nome, conteudo, tipo) {
+  const blob = new Blob([conteudo], { type: tipo }); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function gerarICS() {
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CarteiraPro//PT-BR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:CarteiraPro'];
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ev = (d, titulo, desc, uidS) => { const dt = d.replace(/-/g, ''); const fim = iso(addDias(parseISO(d), 1)).replace(/-/g, ''); L.push('BEGIN:VEVENT', `UID:${uidS}@carteirapro`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt}`, `DTEND;VALUE=DATE:${fim}`, `SUMMARY:${titulo}`, `DESCRIPTION:${desc}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${titulo}`, 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT'); };
+  aportesFuturos(12).forEach(d => ev(d, 'Dia de aporte (CarteiraPro)', 'Abra o CarteiraPro > Aporte para ver o plano do mês.', 'aporte-' + d));
+  const vistos = new Set();
+  eventos(hojeISO(), iso(addDias(hoje(), 90))).forEach(e => {
+    if (e.dataCom && e.dataCom >= hojeISO() && !vistos.has(e.ticker + e.dataCom)) { vistos.add(e.ticker + e.dataCom); ev(e.dataCom, `Data-Com ${e.ticker}`, `Último dia para ter ${e.ticker} e receber o provento de ${e.dataPgto ? fmtD(e.dataPgto) : 'a definir'}.`, `com-${e.ticker}-${e.dataCom}`); }
+  });
+  L.push('END:VCALENDAR');
+  baixar('carteirapro-agenda.ics', L.join('\r\n'), 'text/calendar');
+  toast('Arquivo de calendário gerado. Abra para adicionar ao Calendário.');
+}
+function exportar() {
+  state.lastBackup = Date.now(); saveState();
+  baixar(`carteirapro-backup-${hojeISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  renderAll(); toast('Backup exportado.');
+}
+function importarTexto(txt) {
+  try {
+    const bruto = JSON.parse(txt); const novo = migrar(bruto); if (!bruto.desde) novo.desde = hojeISO();
+    if (!novo.brapiToken && state.brapiToken) novo.brapiToken = state.brapiToken;
+    state = novo; saveState(); ['modal-config'].forEach(fechar); renderAll();
+    toast(`Importado: ${state.assets.length} ativos, ${state.trades.length} movimentações.`);
+    if (state.autoRefresh) atualizarDados(false);
+  } catch (e) { toast('Não consegui ler esse JSON: ' + e.message); }
+}
+function importarArquivo(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = x => importarTexto(x.target.result); r.readAsText(f); ev.target.value = ''; }
+
+// =====================================================================
+// EVENTOS DE INTERFACE
+// =====================================================================
+function irPara(tab) { activeTab = tab; window.scrollTo({ top: 0 }); renderAll(); }
+
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('button, label, [data-goto], [data-open]'); if (!el) return;
+  const d = el.dataset;
+  if (d.tab) return irPara(d.tab);
+  if (d.goto) return irPara(d.goto);
+  if (d.open === 'modal-config') return abrirConfig();
+  if (d.close) return fechar(d.close);
+  if (d.filtro) { filtroClasse = d.filtro; return renderCarteira(resumo()), lucide.createIcons(); }
+  if (d.trade) return abrirTrade(d.trade);
+  if (d.editar) return abrirAtivo(d.editar);
+  if (d.delTrade) { state.trades = state.trades.filter(t => t.id !== d.delTrade); saveState(); renderAll(); return toast('Movimentação apagada.'); }
+  if (d.delProv) { state.proventos = state.proventos.filter(p => p.id !== d.delProv); saveState(); renderAll(); return toast('Lançamento apagado.'); }
+  if (d.confirmar) { const [t, dt, v] = d.confirmar.split('|'); return abrirProv('recebido', t, v, dt); }
+  if (d.registrar) { const [t, q, p] = d.registrar.split('|'); const a = infoAtivo(t); return abrirTrade(t, a && a.classe === 'Renda Fixa' ? q : q, a && a.classe === 'Renda Fixa' ? 1 : p); }
+  if (d.radarEdit) return abrirRadar(d.radarEdit);
+  if (d.quick) { state.aporte.valor = num(d.quick); saveState(); return renderAll(); }
+  if (d.perfil) { state.perfil = d.perfil; state.metas = { ...PROFILES[d.perfil].metas }; saveState(); return renderAll(); }
+  if (d.tipo) { tradeTipo = d.tipo; return atualizarTradeUI(); }
+});
+
+$('btn-refresh').addEventListener('click', () => atualizarDados(true));
+$('btn-toggle-privacy').addEventListener('click', () => { state.privacyMode = !state.privacyMode; saveState(); renderAll(); });
+$('btn-open-config').addEventListener('click', abrirConfig);
+$('qa-compra').addEventListener('click', () => abrirTrade());
+$('btn-novo-ativo').addEventListener('click', () => abrirAtivo());
+$('btn-nova-compra').addEventListener('click', () => abrirTrade());
+$('busca').addEventListener('input', e => { busca = e.target.value; renderCarteira(resumo()); lucide.createIcons(); });
+$('form-ativo').addEventListener('submit', salvarAtivo);
+$('at-classe').addEventListener('change', toggleBlocosAtivo); $('at-rf-idx').addEventListener('change', toggleBlocosAtivo);
+$('btn-at-excluir').addEventListener('click', e => {
+  const b = e.currentTarget; const t = $('at-orig').value;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo: apaga ativo e movimentações'; return; }
+  state.assets = state.assets.filter(a => a.ticker !== t); state.trades = state.trades.filter(x => x.ticker !== t); state.proventos = state.proventos.filter(x => x.ticker !== t || x.status === 'recebido');
+  saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} removido.`);
+});
+$('form-trade').addEventListener('submit', salvarTrade);
+['tr-ticker', 'tr-qtd', 'tr-preco', 'tr-taxas'].forEach(id => $(id).addEventListener('input', atualizarTradeUI));
+$('tr-ticker').addEventListener('change', () => { const a = infoAtivo($('tr-ticker').value.trim().toUpperCase()); if (a && a.classe !== 'Renda Fixa' && !$('tr-preco').value) $('tr-preco').value = a.cotacao || ''; atualizarTradeUI(); });
+$('btn-anuncio').addEventListener('click', () => abrirProv('anuncio'));
+$('btn-recebido').addEventListener('click', () => abrirProv('recebido'));
+$('form-prov').addEventListener('submit', salvarProv);
+$('btn-ics').addEventListener('click', gerarICS);
+$('btn-radar-add').addEventListener('click', () => abrirRadar());
+$('form-radar').addEventListener('submit', salvarRadar);
+$('btn-rd-excluir').addEventListener('click', () => { const t = $('rd-orig').value; state.radar = state.radar.filter(r => r.ticker !== t); saveState(); fechar('modal-radar'); renderAll(); });
+
+['renda', 'gastos', 'reserva', 'meses'].forEach(k => $('fc-' + k).addEventListener('input', e => { state.caixa[k] = num(e.target.value); saveState(); renderDecisao(resumo()); }));
+$('fc-renda').addEventListener('change', () => renderAll()); $('fc-gastos').addEventListener('change', () => renderAll());
+$('input-aporte').addEventListener('input', e => { state.aporte.valor = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); });
+$('btn-usar-sobra').addEventListener('click', e => { const v = num(e.currentTarget.dataset.valor); if (v <= 0) return toast('Preencha renda e gastos primeiro.'); state.aporte.valor = v; saveState(); renderAll(); });
+['acoes', 'fiis', 'rf'].forEach(k => $('range-meta-' + k).addEventListener('input', e => { state.metas[k] = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); }));
+['sim-aporte', 'sim-anos', 'sim-taxa', 'sim-meta', 'sim-cresc', 'sim-ipca', 'sim-real', 'sim-reinvestir'].forEach(id => $(id).addEventListener('input', () => renderFuturo(resumo())));
+
+$('btn-token-ver').addEventListener('click', () => { const i = $('cfg-token'); i.type = i.type === 'password' ? 'text' : 'password'; });
+$('btn-cfg-testar').addEventListener('click', () => { salvarConfig(); state.divDia = null; atualizarDados(true).then(abrirConfig); });
+['cfg-dia', 'cfg-lim', 'cfg-lime', 'cfg-auto', 'cfg-token'].forEach(id => $(id).addEventListener('change', () => { salvarConfig(); renderAll(); }));
+$('btn-tema').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); });
+$('btn-exportar').addEventListener('click', exportar);
+$('input-importar').addEventListener('change', importarArquivo);
+$('btn-colar').addEventListener('click', () => importarTexto($('cfg-colar').value));
+$('btn-apagar').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar tudo (sem volta)'; return; }
+  const tk = state.brapiToken; state = novoEstado(); state.brapiToken = tk; saveState(); fechar('modal-config'); renderAll(); toast('Dados apagados.');
+});
+document.addEventListener('change', e => { if (e.target.id === 'onb-import') importarArquivo(e); });
+document.addEventListener('click', e => { if (e.target.closest('#onb-novo')) abrirAtivo(); });
+document.querySelectorAll('.sheet').forEach(m => m.addEventListener('click', e => { if (e.target === m) fechar(m.id); }));
+
+// Puxar para atualizar
+const ptr = { y0: null, dy: 0 };
+window.addEventListener('touchstart', e => { ptr.y0 = window.scrollY <= 0 && !modalAberto() ? e.touches[0].clientY : null; ptr.dy = 0; }, { passive: true });
+window.addEventListener('touchmove', e => {
+  if (ptr.y0 == null) return; ptr.dy = e.touches[0].clientY - ptr.y0;
+  if (ptr.dy > 0) { const el = $('ptr'); const k = Math.min(ptr.dy, 110); el.style.opacity = Math.min(1, k / 70); el.style.transform = `translate(-50%, ${k * 0.5}px) rotate(${k * 3}deg)`; }
+}, { passive: true });
+window.addEventListener('touchend', () => { if (ptr.y0 != null && ptr.dy > 75) atualizarDados(true); else setRefreshUI(refreshing); ptr.y0 = null; ptr.dy = 0; });
+
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { renderHeader(); if (state.autoRefresh && precisaAtualizar() && state.assets.length) atualizarDados(false); } });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+renderAll();
+if (state.autoRefresh && precisaAtualizar() && state.assets.length) atualizarDados(false);
+setInterval(renderHeader, 60000);
+}
+</script>
+</body>
+</html>
