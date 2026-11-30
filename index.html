@@ -773,7 +773,7 @@ function normalizarAtivo(a) {
     ticker: t, nome: a.nome || t, classe: CLASSES.includes(a.classe) ? a.classe : 'Ação', setor: a.setor || '', exposicao: a.exposicao || a.setor || 'Outros',
     cotacao: num(a.cotacao), cotacaoEm: a.cotacaoEm || null, dy12m: num(a.dy12m), ultimoDiv: num(a.ultimoDiv), pvp: a.pvp == null || a.pvp === '' ? null : num(a.pvp),
     freq: a.freq || '', regraCom: a.regraCom || { tipo: 'manual' }, regraPgto: a.regraPgto || { tipo: 'manual' },
-    ultimo: a.ultimo || null, rf: a.rf || null, nota: a.nota || ''
+    ultimo: a.ultimo || null, rf: a.rf || null, nota: a.nota || '', valorInformado: a.valorInformado || null, origem: a.origem || undefined
   };
 }
 
@@ -869,6 +869,7 @@ function metricas(a, pos) {
       atual += t.tipo === 'V' ? -v : v * fatorRF(a.rf, t.inicial ? hojeISO() : t.data);
     });
     atual = Math.max(0, atual);
+    if (a.valorInformado && a.valorInformado.data) atual = num(a.valorInformado.valor) * fatorRF(a.rf, a.valorInformado.data);
     const custo = p.custo; const taxa = taxaRFAnual(a.rf);
     return { qtd: p.qtd, pm: 1, valorAtual: atual, custoTotal: custo, lucro: atual - custo, varPct: custo > 0 ? (atual - custo) / custo * 100 : 0, rendaMensal: atual * taxa / 12, taxaAnual: taxa * 100, realizado: p.realizado };
   }
@@ -1125,13 +1126,14 @@ function hashPessoal() {
 function mesclar(loc, rem) {
   const remN = migrar({ ...rem, version: 2 });
   const rm = new Set([...(loc.removidos || []), ...(rem.removidos || [])].map(String));
-  const porChave = (a, b, k) => { const m = new Map(); (b || []).forEach(x => m.set(k(x), x)); (a || []).forEach(x => m.set(k(x), x)); return [...m.values()].filter(x => !rm.has(String(k(x)))); };
+  const doBanco = x => /Open Finance/.test(x && x.origem || '');
+  const porChave = (a, b, k) => { const m = new Map(); (b || []).forEach(x => m.set(k(x), x)); (a || []).forEach(x => { const r = m.get(k(x)); if (!(r && doBanco(r))) m.set(k(x), x); }); return [...m.values()].filter(x => !rm.has(String(k(x)))); };
   const remMaisNovo = num(rem.atualizadoEm) > num(loc.atualizadoEm);
   const base = { ...loc };
   if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa'].forEach(k => { base[k] = remN[k]; });
   base.trades = porChave(loc.trades, remN.trades, x => x.id);
   base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
-  base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker);
+  base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker).map(a => { const r = remN.assets.find(x => x.ticker === a.ticker); return r && r.valorInformado ? { ...a, valorInformado: r.valorInformado } : a; });
   base.radar = loc.radar && loc.radar.length ? loc.radar : remN.radar;
   base.removidos = [...rm].slice(-500);
   base.sincronizacao = rem.sincronizacao || loc.sincronizacao || null;
@@ -1383,7 +1385,7 @@ function renderCarteira(s) {
         : `<div><span class="text-[10px] text-zinc-500 block">Qtd / peso</span><strong>${fmtQtd(m.qtd)}</strong> <span class="text-[10px] text-zinc-500">(${peso.toFixed(1)}%)</span></div><div><span class="text-[10px] text-zinc-500 block">Preço médio</span><strong>${fmtBRL(m.pm)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Cotação</span><strong>${fmtPreco(a.cotacao)}</strong> ${idade}</div>`}
       </div>
       <div class="flex items-center justify-between text-xs text-zinc-500">
-        <span>${rf ? 'Bruto de IR, estimado' : `DY 12M: <strong class="text-zinc-900 dark:text-zinc-100">${fmtPct(a.dy12m)}</strong>${a.pvp ? ` • P/VP ${a.pvp.toFixed(2)}` : ''}`}</span>
+        <span>${rf ? (a.valorInformado ? `Saldo do banco em ${fmtDc(a.valorInformado.data)} + CDI desde então` : 'Bruto de IR, estimado') : `DY 12M: <strong class="text-zinc-900 dark:text-zinc-100">${fmtPct(a.dy12m)}</strong>${a.pvp ? ` • P/VP ${a.pvp.toFixed(2)}` : ''}`}</span>
         <span>Renda: <strong class="text-emerald-500">${fmtBRL(m.rendaMensal)}/mês</strong></span>
       </div>
       <div class="grid grid-cols-3 gap-2">
