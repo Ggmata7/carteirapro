@@ -1112,21 +1112,49 @@ const sync = { sha: null, hash: null, timer: null, estado: ghToken ? 'pendente' 
 const VOLATEIS = ['cotacao', 'cotacaoEm', 'variacaoDia', 'dy12m', 'pvp', 'ultimo', 'ultimoDiv', 'tesouroInfo', 'nome'];
 function dadosPessoais() {
   return { version: 2, atualizadoEm: state.atualizadoEm || null, desde: state.desde, perfil: state.perfil, metas: state.metas, aporte: state.aporte, caixa: state.caixa,
-    assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup };
+    assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup,
+    removidos: (state.removidos || []).slice(-500), sincronizacao: state.sincronizacao || null, fluxoAuto: state.fluxoAuto || null };
 }
 function hashPessoal() {
   const limpa = a => { const c = { ...a }; VOLATEIS.forEach(k => delete c[k]); if (c.rf && a.classe === 'Renda Fixa' && state.radar.includes(a)) c.rf = { indexador: c.rf.indexador }; return c; };
-  const d = dadosPessoais(); delete d.atualizadoEm; delete d.lastBackup;
+  const d = dadosPessoais(); delete d.atualizadoEm; delete d.lastBackup; delete d.sincronizacao; delete d.fluxoAuto;
   d.assets = d.assets.map(limpa); d.radar = d.radar.map(limpa);
   return JSON.stringify(d);
 }
+// Junta a carteira do aparelho com a do GitHub (a rotina da Nubank também grava lá) sem perder nada.
+function mesclar(loc, rem) {
+  const remN = migrar({ ...rem, version: 2 });
+  const rm = new Set([...(loc.removidos || []), ...(rem.removidos || [])].map(String));
+  const porChave = (a, b, k) => { const m = new Map(); (b || []).forEach(x => m.set(k(x), x)); (a || []).forEach(x => m.set(k(x), x)); return [...m.values()].filter(x => !rm.has(String(k(x)))); };
+  const remMaisNovo = num(rem.atualizadoEm) > num(loc.atualizadoEm);
+  const base = { ...loc };
+  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa'].forEach(k => { base[k] = remN[k]; });
+  base.trades = porChave(loc.trades, remN.trades, x => x.id);
+  base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
+  base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker);
+  base.radar = loc.radar && loc.radar.length ? loc.radar : remN.radar;
+  base.removidos = [...rm].slice(-500);
+  base.sincronizacao = rem.sincronizacao || loc.sincronizacao || null;
+  base.fluxoAuto = rem.fluxoAuto || loc.fluxoAuto || null;
+  if (rem.caixa && rem.caixa.auto && loc.caixa && loc.caixa.auto !== false) base.caixa = remN.caixa;
+  base.desde = [loc.desde, remN.desde].filter(Boolean).sort()[0];
+  base.atualizadoEm = Math.max(num(loc.atualizadoEm), num(rem.atualizadoEm));
+  return base;
+}
+function difere(a, b) { const ids = o => [(o.trades || []).map(t => t.id).sort().join(), (o.proventos || []).filter(p => p.fonte !== 'api').map(p => p.id).sort().join(), (o.assets || []).map(x => x.ticker).sort().join()].join('|'); return ids(a) !== ids(b); }
+
 function agendarPush() { if (!ghToken) return; clearTimeout(sync.timer); sync.estado = 'pendente'; sync.timer = setTimeout(pushPessoal, 2500); }
 async function pushPessoal() {
   if (!ghToken) return; sync.estado = 'enviando'; renderSyncInfo();
   try {
     const d = dadosPessoais();
     try { sync.sha = await ghGravar(GH.priv, GH.arq, d, sync.sha, 'app: carteira atualizada'); }
-    catch (e) { if (e.status === 409 || e.status === 422) { sync.sha = (await ghLer(GH.priv, GH.arq)).sha; sync.sha = await ghGravar(GH.priv, GH.arq, d, sync.sha, 'app: carteira atualizada'); } else throw e; }
+    catch (e) {
+      if (e.status !== 409 && e.status !== 422) throw e;
+      const r = await ghLer(GH.priv, GH.arq);
+      if (r.json) { state = mesclar(state, r.json); persistir(); renderAll(); }
+      sync.sha = await ghGravar(GH.priv, GH.arq, dadosPessoais(), r.sha, 'app: carteira atualizada');
+    }
     sync.hash = hashPessoal(); sync.estado = 'ok'; sync.quando = Date.now(); sync.erro = '';
   } catch (e) { sync.estado = 'erro'; sync.erro = e.message; }
   renderSyncInfo();
@@ -1137,7 +1165,12 @@ async function pullPessoal() {
     const r = await ghLer(GH.priv, GH.arq); sync.sha = r.sha; const rem = r.json;
     if (!rem) { state.syncOk = true; persistir(); await pushPessoal(); return; }
     const remT = num(rem.atualizadoEm), locT = num(state.atualizadoEm);
-    if (state.assets.length === 0 || !state.syncOk || remT > locT) {
+    if (state.syncOk && state.assets.length) {
+      const juntou = mesclar(state, rem); const precisaEnviar = locT > remT || difere(juntou, rem);
+      state = juntou; state.syncOk = true; if (mercado) aplicarMercado(mercado); persistir(); renderAll();
+      if (precisaEnviar) { await pushPessoal(); return; }
+      sync.hash = hashPessoal();
+    } else if (state.assets.length === 0 || !state.syncOk || remT > locT) {
       const novo = migrar({ ...rem, version: 2 });
       ['brapiToken', 'autoRefresh', 'lastRefresh', 'refreshInfo', 'privacyMode', 'theme', 'macro'].forEach(k => { novo[k] = state[k]; });
       novo.proventos = novo.proventos.concat(state.proventos.filter(p => p.fonte === 'api'));
@@ -1177,7 +1210,9 @@ async function conectarGitHub() {
 function renderSyncInfo() {
   renderHeader();
   const el = $('cfg-gh-status'); if (!el) return;
-  el.textContent = !ghToken ? 'Não conectado. A carteira fica só neste aparelho.' : sync.estado === 'ok' ? `Sincronizado com ${GH.dono}/${GH.priv} ${tempoRel(sync.quando)}.` : sync.estado === 'erro' ? `Erro na sincronização: ${sync.erro}` : 'Sincronizando...';
+  const sn = state.sincronizacao;
+  el.textContent = (!ghToken ? 'Não conectado. A carteira fica só neste aparelho.' : sync.estado === 'ok' ? `Sincronizado com ${GH.dono}/${GH.priv} ${tempoRel(sync.quando)}.` : sync.estado === 'erro' ? `Erro na sincronização: ${sync.erro}` : 'Sincronizando...')
+    + (sn ? ` Nubank (Open Finance): conferida ${tempoRel(Date.parse(sn.em))}${sn.autorizacaoExpiraEm ? `, autorização até ${fmtD(String(sn.autorizacaoExpiraEm).slice(0, 10))}` : ''}.` : ' Nubank: ainda não conectada.');
 }
 
 // =====================================================================
@@ -1270,6 +1305,10 @@ function renderResumo(s) {
     const abaixo = state.assets.filter(a => a.classe !== 'Renda Fixa' && s.met[a.ticker].qtd > 0 && s.met[a.ticker].varPct < -1 && s.peso(a.ticker) < lim && (s.pesoExp[a.exposicao] || 0) < limE);
     if (abaixo.length) d.push({ t: 'good', h: `<strong>Abaixo do seu PM e dentro dos limites:</strong> ${abaixo.map(a => esc(a.ticker)).join(', ')}. Bons candidatos para baixar custo.` });
     if (state.lastRefresh && Date.now() - state.lastRefresh > 3 * 864e5) d.push({ t: 'info', h: `<strong>Cotações de ${tempoRel(state.lastRefresh)}.</strong> Puxe a tela para baixo para atualizar.` });
+    const sn = state.sincronizacao;
+    if (sn && sn.autorizacaoExpiraEm && diasEntre(hojeISO(), String(sn.autorizacaoExpiraEm).slice(0, 10)) < 30) d.push({ t: 'warn', h: `<strong>Autorização do Open Finance vence em ${fmtD(String(sn.autorizacaoExpiraEm).slice(0, 10))}.</strong> Renove no dashboard do Pluggy (Demo → Connect Account → MeuPluggy) para as compras continuarem entrando sozinhas.` });
+    if (sn && (sn.erro || Date.now() - Date.parse(sn.em) > 3 * 864e5)) d.push({ t: 'warn', h: `<strong>Sincronização com a Nubank parada${sn.erro ? ' (' + esc(sn.erro) + ')' : ''}.</strong> Última conferência ${tempoRel(Date.parse(sn.em))}.` });
+    if (sn && (sn.ultimasMudancas || []).length && Date.now() - Date.parse(sn.em) < 2 * 864e5) d.push({ t: 'good', h: `<strong>Nubank atualizou sua carteira:</strong> ${sn.ultimasMudancas.slice(-3).map(esc).join('; ')}.` });
     if (!state.lastBackup || Date.now() - state.lastBackup > 30 * 864e5) d.push({ t: 'info', h: `<strong>Backup ${state.lastBackup ? 'de ' + tempoRel(state.lastBackup) : 'nunca feito'}.</strong> Os dados vivem só neste aparelho. Exporte em Configurações.` });
   }
   $('diag-lista').innerHTML = d.length ? d.map(x => `<div class="p-3 rounded-2xl border ${badgeCor(x.t)} leading-relaxed">${x.h}</div>`).join('') : '<p class="sub">Nada a apontar.</p>';
@@ -1510,6 +1549,11 @@ function renderDecisao(s) {
     $('fc-resultado').innerHTML = `Sobra do mês: <strong>${fmtBRL(sobra)}</strong>. ` + (falta > 0 ? `Faltam ${fmtBRL(falta)} para a reserva de ${c.meses} meses; metade da sobra vai para ela (<strong>${fmtBRL(paraReserva)}</strong>). ` : 'Reserva completa. ') + `Aporte sugerido: <strong class="text-emerald-500">${fmtBRL(sugerido)}</strong>.`;
   }
   $('btn-usar-sobra').dataset.valor = Math.round(sugerido);
+  const fa = state.fluxoAuto;
+  if (fa) {
+    const nomesM = (fa.meses || []).map(m => fmtMes(m.mes)).join(', ');
+    $('fc-resultado').innerHTML += `<div class="mt-2 pt-2 border-t border-zinc-200 dark:border-iosborder text-zinc-500">${c.auto === false ? 'Você está usando valores manuais.' : 'Preenchido sozinho pelas suas contas (Open Finance).'} Média de ${esc(nomesM)}: entradas ${fmtBRL(fa.mediaEntradas)}, saídas ${fmtBRL(fa.mediaSaidas)}; saldo em conta ${fmtBRL(fa.saldoContas)}. Fatura do cartão e transferências entre contas suas não contam em dobro.${c.auto === false ? ' <button type="button" id="btn-fc-auto" class="text-violet-500 font-semibold">Voltar ao automático</button>' : ''}</div>`;
+  }
 
   const inp = $('input-aporte'); if (document.activeElement !== inp) inp.value = state.aporte.valor;
   ['acoes', 'fiis', 'rf'].forEach(k => { $('range-meta-' + k).value = state.metas[k]; $('lbl-meta-' + k).textContent = state.metas[k] + '%'; });
@@ -1934,8 +1978,8 @@ document.addEventListener('click', ev => {
   if (d.filtro) { filtroClasse = d.filtro; return renderCarteira(resumo()), lucide.createIcons(); }
   if (d.trade) return abrirTrade(d.trade);
   if (d.editar) return abrirAtivo(d.editar);
-  if (d.delTrade) { state.trades = state.trades.filter(t => t.id !== d.delTrade); saveState(); renderAll(); return toast('Movimentação apagada.'); }
-  if (d.delProv) { state.proventos = state.proventos.filter(p => p.id !== d.delProv); saveState(); renderAll(); return toast('Lançamento apagado.'); }
+  if (d.delTrade) { (state.removidos = state.removidos || []).push(String(d.delTrade)); state.trades = state.trades.filter(t => t.id !== d.delTrade); saveState(); renderAll(); return toast('Movimentação apagada.'); }
+  if (d.delProv) { (state.removidos = state.removidos || []).push(String(d.delProv)); state.proventos = state.proventos.filter(p => p.id !== d.delProv); saveState(); renderAll(); return toast('Lançamento apagado.'); }
   if (d.confirmar) { const [t, dt, v] = d.confirmar.split('|'); return abrirProv('recebido', t, v, dt); }
   if (d.registrar) { const [t, q, p] = d.registrar.split('|'); const a = infoAtivo(t); return abrirTrade(t, a && a.classe === 'Renda Fixa' ? q : q, a && a.classe === 'Renda Fixa' ? 1 : p); }
   if (d.radarEdit) return abrirRadar(d.radarEdit);
@@ -1957,6 +2001,7 @@ $('at-classe').addEventListener('change', toggleBlocosAtivo); $('at-rf-idx').add
 $('btn-at-excluir').addEventListener('click', e => {
   const b = e.currentTarget; const t = $('at-orig').value;
   if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo: apaga ativo e movimentações'; return; }
+  state.removidos = (state.removidos || []).concat('asset:' + t, state.trades.filter(x => x.ticker === t).map(x => String(x.id)));
   state.assets = state.assets.filter(a => a.ticker !== t); state.trades = state.trades.filter(x => x.ticker !== t); state.proventos = state.proventos.filter(x => x.ticker !== t || x.status === 'recebido');
   saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} removido.`);
 });
@@ -1971,7 +2016,8 @@ $('btn-radar-add').addEventListener('click', () => abrirRadar());
 $('form-radar').addEventListener('submit', salvarRadar);
 $('btn-rd-excluir').addEventListener('click', () => { const t = $('rd-orig').value; state.radar = state.radar.filter(r => r.ticker !== t); saveState(); fechar('modal-radar'); renderAll(); });
 
-['renda', 'gastos', 'reserva', 'meses'].forEach(k => $('fc-' + k).addEventListener('input', e => { state.caixa[k] = num(e.target.value); saveState(); renderDecisao(resumo()); }));
+['renda', 'gastos', 'reserva', 'meses'].forEach(k => $('fc-' + k).addEventListener('input', e => { state.caixa[k] = num(e.target.value); if (k !== 'meses' && state.fluxoAuto) state.caixa.auto = false; saveState(); renderDecisao(resumo()); }));
+document.addEventListener('click', e => { if (!e.target.closest('#btn-fc-auto')) return; const fa = state.fluxoAuto; if (!fa) return; state.caixa = { ...state.caixa, auto: true, renda: Math.round(fa.mediaEntradas), gastos: Math.round(fa.mediaSaidas), reserva: Math.round(fa.saldoContas) }; saveState(); renderAll(); });
 $('fc-renda').addEventListener('change', () => renderAll()); $('fc-gastos').addEventListener('change', () => renderAll());
 $('input-aporte').addEventListener('input', e => { state.aporte.valor = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); });
 $('btn-usar-sobra').addEventListener('click', e => { const v = num(e.currentTarget.dataset.valor); if (v <= 0) return toast('Preencha renda e gastos primeiro.'); state.aporte.valor = v; saveState(); renderAll(); });
