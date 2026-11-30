@@ -219,7 +219,7 @@
         <div class="card p-4"><p class="sub">Mensal FIIs + Infra</p><p id="ag-kpi-fii" class="text-xl font-bold text-emerald-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Isento de IR (PF)</p></div>
         <div class="card p-4"><p class="sub">Projeção 12 meses</p><p id="ag-kpi-ano" class="text-xl font-bold text-violet-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Todas as classes</p></div>
         <div class="card p-4"><p class="sub">A receber (30 dias)</p><p id="ag-kpi-30" class="text-xl font-bold text-amber-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Estimado + anunciado</p></div>
-        <div class="card p-4"><p class="sub">Recebido no ano</p><p id="ag-kpi-rec" class="text-xl font-bold text-sky-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Confirmado por você</p></div>
+        <div class="card p-4"><p class="sub">Recebido no ano</p><p id="ag-kpi-rec" class="text-xl font-bold text-sky-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Lançado automaticamente</p></div>
       </div>
 
       <div id="ag-pendentes"></div>
@@ -943,6 +943,20 @@ function pendentesConfirmar() {
   return eventos(de, hj).filter(e => e.dataPgto && e.dataPgto >= de && e.dataPgto <= hj && !recebidoExiste(e.ticker, e.dataPgto)).sort((a, b) => a.dataPgto.localeCompare(b.dataPgto));
 }
 
+// Proventos: quando a data de pagamento passa e o provento consta numa fonte (B3, brapi ou Yahoo),
+// o app lança como recebido sozinho, com a quantidade que você tinha na Data-Com. JCP sai com 15% de IR retido.
+function autoConfirmar() {
+  let n = 0;
+  pendentesConfirmar().filter(e => e.fonte !== 'regra').forEach(e => {
+    const id = `auto_${e.ticker}_${e.dataPgto}_${e.dataCom}`;
+    if (state.proventos.some(p => p.id === id)) return;
+    const jcp = /jcp|juros/i.test(e.label || '');
+    state.proventos.push({ id, ticker: e.ticker, status: 'recebido', valor: round2(e.valor * (jcp ? 0.85 : 1)), dataPgto: e.dataPgto, mes: ym(e.dataPgto), auto: true, label: e.label || '' });
+    n++;
+  });
+  return n;
+}
+
 function linhaDoTempo(dias) {
   const hj = hojeISO(); const ate = iso(addDias(hoje(), dias)); const itens = [];
   aportesFuturos(4).filter(d => d <= ate).forEach(d => itens.push({ data: d, tipo: 'aporte' }));
@@ -1171,6 +1185,7 @@ function renderSyncInfo() {
 // =====================================================================
 function renderAll() {
   document.documentElement.classList.toggle('dark', state.theme === 'dark');
+  if (autoConfirmar()) saveState();
   const s = resumo();
   renderTabs();
   renderHeader();
@@ -1364,7 +1379,7 @@ function renderAgenda(s) {
   const pend = pendentesConfirmar();
   $('ag-pendentes').innerHTML = pend.length ? `
     <div class="card space-y-3 border-emerald-500/40">
-      <div><h3 class="h3">Confirme o que caiu na conta</h3><p class="sub">Pagamentos previstos que já passaram. Confirme para alimentar o histórico real.</p></div>
+      <div><h3 class="h3">Pagamentos só estimados</h3><p class="sub">Estes ainda não apareceram em nenhuma fonte oficial. Os anunciados entram sozinhos como recebidos.</p></div>
       ${pend.map(e => `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
         <div><strong>${esc(e.ticker)}</strong> <span class="text-zinc-500">pago ${fmtDc(e.dataPgto)} • ${e.fonte === 'regra' ? 'estimado' : 'anunciado'}</span></div>
         <div class="flex items-center gap-2"><strong class="text-emerald-500">${fmtBRL(e.valor)}</strong>
@@ -1395,7 +1410,7 @@ function renderAgenda(s) {
     .sort((a, b) => (b.dataPgto || b.mes || '').localeCompare(a.dataPgto || a.mes || ''));
   $('historico-prov').innerHTML = hist.length ? hist.map(p => `
     <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs">
-      <div><span class="chip ${p.status === 'recebido' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${p.status === 'recebido' ? 'Recebido' : 'Anúncio'}</span>
+      <div><span class="chip ${p.status === 'recebido' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${p.status === 'recebido' ? (p.auto ? 'Automático' : 'Recebido') : 'Anúncio'}</span>
       <strong class="ml-1">${esc(p.ticker)}</strong> <span class="text-zinc-500">${p.status === 'recebido' ? (p.dataPgto ? fmtD(p.dataPgto) : fmtMes(p.mes)) : `com ${fmtDc(p.dataCom)} • pg ${fmtDc(p.dataPgto)}`}</span></div>
       <div class="flex items-center gap-2.5"><strong class="${p.status === 'recebido' ? 'text-emerald-500' : ''}">${p.status === 'recebido' ? fmtBRL(p.valor) : 'R$ ' + num(p.porCota).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) + '/cota'}</strong>
       <button type="button" data-del-prov="${esc(p.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
