@@ -74,7 +74,7 @@
           <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold tracking-tight truncate">CarteiraPro <span class="text-xs font-semibold text-violet-500">v2</span></h1>
+          <h1 class="text-base font-bold tracking-tight truncate">CarteiraPro <span class="text-xs font-semibold text-violet-500">IA</span></h1>
           <p id="header-status" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Dados locais</p>
         </div>
       </div>
@@ -86,308 +86,195 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-4 pb-6 space-y-5">
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-6 space-y-4">
 
-    <!-- ==================== RESUMO ==================== -->
-    <section id="view-resumo" class="space-y-5 fade-in">
+    <!-- ==================== INÍCIO ==================== -->
+    <section id="view-inicio" class="space-y-4 fade-in">
       <div id="onboarding"></div>
-      <div id="resumo-banner"></div>
+      <div id="avisos-topo"></div>
 
-      <div class="rounded-3xl bg-gradient-to-br from-violet-700 via-violet-800 to-indigo-950 text-white p-5 sm:p-6 shadow-xl shadow-violet-950/30 relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="flex flex-wrap items-start justify-between gap-4 relative">
-          <div>
-            <p class="text-xs uppercase tracking-wider text-violet-200 font-medium">Patrimônio total</p>
-            <h2 id="kpi-total" class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">R$ 0,00</h2>
-            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs">
-              <span id="kpi-resultado" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 font-semibold">--</span>
-              <span class="text-violet-200">Custo: <strong id="kpi-custo" class="text-white">R$ 0,00</strong></span>
-            </div>
+      <div class="rounded-[28px] bg-gradient-to-br from-violet-700 via-violet-800 to-indigo-950 text-white p-5 shadow-xl shadow-violet-950/30 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] uppercase tracking-wider text-violet-200">Patrimônio</p>
+            <p id="kpi-total" class="text-[34px] leading-none font-bold tracking-tight mt-1.5">R$ 0</p>
+            <span id="kpi-resultado" class="inline-flex mt-2 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15">--</span>
           </div>
-          <div class="bg-black/25 rounded-2xl p-3.5 border border-white/10 min-w-[170px]">
-            <p class="text-xs text-violet-200">Renda passiva estimada</p>
-            <p id="kpi-renda" class="text-xl font-bold text-emerald-300 mt-0.5">R$ 0,00</p>
-            <p class="text-xs text-violet-200 mt-1">YoC: <strong id="kpi-yoc" class="text-white">0,00%</strong> a.a.</p>
+          <div class="relative w-[88px] h-[88px] shrink-0">
+            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3.2"/><circle id="anel-meta" cx="18" cy="18" r="15.5" fill="none" stroke="#6ee7b7" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 100"/></svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="anel-pct" class="text-base font-bold leading-none">0%</span><span class="text-[9px] text-violet-200 mt-0.5">da meta</span></div>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/15 text-xs">
-          <div><span class="text-violet-200 block">Selic meta</span><strong id="m-selic" class="text-sm">--</strong><span id="m-selic-d" class="block text-[10px] text-violet-300"></span></div>
-          <div><span class="text-violet-200 block">CDI</span><strong id="m-cdi" class="text-sm">--</strong><span id="m-cdi-d" class="block text-[10px] text-violet-300"></span></div>
-          <div><span class="text-violet-200 block">IPCA 12M</span><strong id="m-ipca" class="text-sm">--</strong><span id="m-ipca-d" class="block text-[10px] text-violet-300"></span></div>
+        <div class="relative grid grid-cols-3 gap-2 mt-5">
+          <div class="rounded-2xl bg-black/20 p-2.5"><p class="text-[10px] text-violet-200">Renda/mês</p><p id="kpi-renda" class="text-sm font-bold text-emerald-300">R$ 0</p></div>
+          <div class="rounded-2xl bg-black/20 p-2.5"><p class="text-[10px] text-violet-200">Meta/mês</p><p id="kpi-meta" class="text-sm font-bold">R$ 0</p></div>
+          <div class="rounded-2xl bg-black/20 p-2.5"><p class="text-[10px] text-violet-200">YoC</p><p id="kpi-yoc" class="text-sm font-bold">0%</p></div>
         </div>
       </div>
 
-      <div id="card-proximo-aporte"></div>
+      <button type="button" id="cta-ia" class="w-full text-left rounded-[28px] p-5 bg-white dark:bg-ioscard border border-violet-500/40 shadow-lg shadow-violet-600/10 flex items-center gap-4">
+        <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-violet-600/30"><i data-lucide="sparkles" class="w-7 h-7"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-base font-bold">Plano do mês com IA</span>
+          <span id="cta-ia-sub" class="block text-xs text-zinc-500 mt-0.5 truncate">Próximo aporte</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-5 h-5 text-zinc-400"></i>
+      </button>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <button data-goto="decisao" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-violet-500 transition text-left">
-          <span class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
-          <div class="min-w-0"><p class="text-xs font-semibold truncate">Plano de aporte</p><p class="text-[11px] text-zinc-500 truncate">O que comprar</p></div>
-        </button>
-        <button id="qa-compra" type="button" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-emerald-500 transition text-left">
-          <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i data-lucide="plus-circle" class="w-4 h-4"></i></span>
-          <div class="min-w-0"><p class="text-xs font-semibold truncate">Registrar compra</p><p class="text-[11px] text-zinc-500 truncate">Ação, FII ou RF</p></div>
-        </button>
-        <button data-goto="agenda" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-amber-500 transition text-left">
-          <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-4 h-4"></i></span>
-          <div class="min-w-0"><p class="text-xs font-semibold truncate">Agenda</p><p class="text-[11px] text-zinc-500 truncate">Aportes e proventos</p></div>
-        </button>
-        <button data-goto="futuro" type="button" class="qa flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder hover:border-sky-500 transition text-left">
-          <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0"><i data-lucide="rocket" class="w-4 h-4"></i></span>
-          <div class="min-w-0"><p class="text-xs font-semibold truncate">Projeção</p><p class="text-[11px] text-zinc-500 truncate">Em reais de hoje</p></div>
-        </button>
-      </div>
+      <div id="ultimo-plano"></div>
 
       <div class="card space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="h3 flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>Diagnóstico da carteira</h3>
-          <span id="diag-perfil" class="chip bg-violet-500/15 text-violet-500 text-[11px] px-2.5 py-1">Moderado</span>
-        </div>
-        <div id="diag-lista" class="space-y-2.5 text-xs"></div>
+        <div class="flex items-center justify-between"><h3 class="h3">Carteira x meta</h3><span id="perfil-chip" class="chip bg-violet-500/15 text-violet-500">Moderado</span></div>
+        <div id="barras-alocacao" class="space-y-2.5"></div>
+        <div id="chips-alerta" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card">
-          <h3 class="h3 mb-1">Distribuição por classe</h3>
-          <p class="sub mb-3">Atual contra a meta do seu perfil</p>
-          <div class="relative h-56"><canvas id="chart-alocacao"></canvas></div>
-          <div id="alocacao-legenda" class="grid grid-cols-2 gap-2 mt-3 text-xs"></div>
-        </div>
-        <div class="card">
-          <h3 class="h3 mb-1">Exposição ao risco</h3>
-          <p class="sub mb-3">O que está por trás de cada ativo. Limite por exposição: <strong id="lbl-lim-exp">40%</strong></p>
-          <div id="exposicao-lista" class="space-y-2.5 text-xs"></div>
-        </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1"><h3 class="h3">Próximos proventos</h3><button type="button" data-tab="agenda" class="text-xs font-semibold text-violet-500">Agenda</button></div>
+        <div id="faixa-proventos" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 snap-x"></div>
       </div>
 
+      <div class="space-y-2">
+        <h3 class="h3 px-1">Notícias da sua carteira</h3>
+        <div id="resumo-noticias" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== IA ==================== -->
+    <section id="view-ia" class="hidden space-y-4 fade-in">
       <div class="card space-y-3">
-        <div><h3 class="h3 flex items-center gap-2"><i data-lucide="newspaper" class="w-4 h-4 text-sky-500"></i>Notícias e comunicados</h3>
-        <p class="sub">Manchetes do Google Notícias e documentos oficiais (CVM e B3) dos seus ativos</p></div>
-        <div id="resumo-noticias" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-zinc-500">Vou aportar em <strong id="ia-data" class="text-zinc-900 dark:text-zinc-100">--</strong></p>
+          <span id="ia-modelo" class="chip bg-fuchsia-500/15 text-fuchsia-500">Gemini</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-bold text-violet-500">R$</span>
+          <input id="ia-valor" type="number" inputmode="decimal" min="50" step="50" class="w-full bg-transparent text-4xl font-bold tracking-tight focus:outline-none" />
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-valor="1000" class="quick btn px-3 py-1.5 shrink-0">1 mil</button>
+          <button type="button" data-valor="2000" class="quick btn px-3 py-1.5 shrink-0">2 mil</button>
+          <button type="button" data-valor="3000" class="quick btn px-3 py-1.5 shrink-0">3 mil</button>
+          <button type="button" data-valor="5000" class="quick btn px-3 py-1.5 shrink-0">5 mil</button>
+          <button type="button" data-valor="10000" class="quick btn px-3 py-1.5 shrink-0">10 mil</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="flex items-center justify-between mb-3">
-          <div><h3 class="h3">Próximos 30 dias</h3><p class="sub">Aportes, Data-Com e pagamentos</p></div>
-          <button data-goto="agenda" type="button" class="qa btn">Agenda completa</button>
-        </div>
-        <div id="resumo-proximos" class="space-y-2"></div>
+      <div id="ia-sem-chave"></div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-pergunta="plano" class="sug shrink-0 px-3.5 py-2 rounded-full bg-violet-600 text-white text-xs font-semibold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Plano do mês</button>
+        <button type="button" data-pergunta="O que as notícias recentes dizem sobre os ativos da minha carteira? Algo exige atenção?" class="sug shrink-0 px-3.5 py-2 rounded-full bg-zinc-200/80 dark:bg-ioscard text-xs font-semibold">Notícias da carteira</button>
+        <button type="button" data-pergunta="Onde estou concentrado demais e como corrigir nos próximos aportes?" class="sug shrink-0 px-3.5 py-2 rounded-full bg-zinc-200/80 dark:bg-ioscard text-xs font-semibold">Concentração</button>
+        <button type="button" data-pergunta="Como chegar à minha meta de renda mensal mais rápido? Seja concreto com valores e prazos." class="sug shrink-0 px-3.5 py-2 rounded-full bg-zinc-200/80 dark:bg-ioscard text-xs font-semibold">Atingir a meta</button>
+        <button type="button" data-pergunta="Quais oportunidades da bolsa hoje combinam com meu perfil e minha carteira?" class="sug shrink-0 px-3.5 py-2 rounded-full bg-zinc-200/80 dark:bg-ioscard text-xs font-semibold">Oportunidades</button>
       </div>
+
+      <div id="chat" class="space-y-3"></div>
+
+      <form id="form-chat" class="sticky z-20 flex gap-2 items-end" style="bottom:calc(84px + var(--safe-bottom))">
+        <textarea id="chat-texto" rows="1" placeholder="Pergunte sobre sua carteira…" class="flex-1 resize-none px-4 py-3 rounded-3xl bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder text-base focus:outline-none focus:border-violet-500 shadow-lg max-h-32"></textarea>
+        <button type="submit" class="w-12 h-12 rounded-full bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-violet-600/30"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+      </form>
     </section>
 
     <!-- ==================== CARTEIRA ==================== -->
     <section id="view-carteira" class="hidden space-y-4 fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold tracking-tight">Meus ativos</h2>
-          <p id="carteira-count" class="sub">0 ativos</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <label class="btn cursor-pointer"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Importar B3<input id="input-b3" type="file" accept=".xlsx,.xls,.csv" class="hidden" /></label>
-          <button id="btn-novo-ativo" type="button" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Ativo</button>
-          <button id="btn-nova-compra" type="button" class="btn-pri shadow-lg shadow-violet-600/25"><i data-lucide="shopping-cart" class="w-4 h-4"></i>Compra/Venda</button>
+      <div class="flex items-center justify-between gap-2">
+        <div><h2 class="text-xl font-bold tracking-tight">Carteira</h2><p id="carteira-count" class="sub"></p></div>
+        <div class="flex gap-1.5">
+          <label class="icon-btn cursor-pointer" title="Importar Excel da B3"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i><input id="input-b3" type="file" accept=".xlsx,.xls,.csv" class="hidden" /></label>
+          <button id="btn-novo-ativo" type="button" class="icon-btn" title="Novo ativo"><i data-lucide="plus" class="w-4 h-4"></i></button>
         </div>
       </div>
-      <div class="space-y-2.5">
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input id="busca" type="text" placeholder="Buscar por ticker, nome ou setor" class="inp pl-10 rounded-2xl bg-white dark:bg-ioscard" />
-        </div>
-        <div id="filtros" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-      <div id="lista-ativos" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      <div class="card space-y-3">
-        <div><h3 class="h3">Movimentações</h3><p class="sub">Cada compra e venda registrada. O preço médio sai daqui. Para importar: Área do Investidor B3 → Extratos → Negociação ou Movimentação → baixar Excel → botão Importar B3.</p></div>
-        <div id="lista-trades" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-      </div>
+      <div id="filtros" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="lista-ativos" class="space-y-2"></div>
+      <details class="card">
+        <summary class="h3 cursor-pointer">Radar (ativos que a IA pode sugerir)</summary>
+        <div id="radar-lista" class="space-y-2 mt-3"></div>
+        <button id="btn-radar-add" type="button" class="btn w-full mt-3"><i data-lucide="plus" class="w-4 h-4"></i>Adicionar ao radar</button>
+      </details>
+      <details class="card">
+        <summary class="h3 cursor-pointer">Movimentações</summary>
+        <p class="sub mt-1">As compras e vendas da Nubank entram sozinhas pelo Open Finance.</p>
+        <div id="lista-trades" class="space-y-2 max-h-80 overflow-y-auto mt-3"></div>
+        <button id="btn-nova-compra" type="button" class="btn w-full mt-3"><i data-lucide="plus" class="w-4 h-4"></i>Lançar à mão</button>
+      </details>
     </section>
 
     <!-- ==================== AGENDA ==================== -->
-    <section id="view-agenda" class="hidden space-y-5 fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold tracking-tight">Agenda</h2>
-          <p class="sub">Dia de aporte, Data-Com, Data-Ex e pagamentos</p>
-        </div>
-        <div class="flex gap-2">
-          <button id="btn-anuncio" type="button" class="btn"><i data-lucide="megaphone" class="w-4 h-4"></i>Anúncio</button>
-          <button id="btn-recebido" type="button" class="btn-ok"><i data-lucide="banknote" class="w-4 h-4"></i>Recebido</button>
+    <section id="view-agenda" class="hidden space-y-4 fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-bold tracking-tight">Agenda</h2>
+        <div class="flex gap-1.5">
+          <button id="btn-ics" type="button" class="icon-btn" title="Adicionar ao Calendário"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+          <button id="btn-anuncio" type="button" class="icon-btn" title="Lançar anúncio"><i data-lucide="megaphone" class="w-4 h-4"></i></button>
         </div>
       </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="card p-4"><p class="sub">Mensal FIIs + Infra</p><p id="ag-kpi-fii" class="text-xl font-bold text-emerald-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Isento de IR (PF)</p></div>
-        <div class="card p-4"><p class="sub">Projeção 12 meses</p><p id="ag-kpi-ano" class="text-xl font-bold text-violet-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Todas as classes</p></div>
-        <div class="card p-4"><p class="sub">A receber (30 dias)</p><p id="ag-kpi-30" class="text-xl font-bold text-amber-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Estimado + anunciado</p></div>
-        <div class="card p-4"><p class="sub">Recebido no ano</p><p id="ag-kpi-rec" class="text-xl font-bold text-sky-500 mt-1">R$ 0</p><p class="text-[11px] text-zinc-500">Lançado automaticamente</p></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-4"><p class="sub">A receber em 30 dias</p><p id="ag-kpi-30" class="text-2xl font-bold text-emerald-500 mt-1">R$ 0</p></div>
+        <div class="card p-4"><p class="sub">Recebido no ano</p><p id="ag-kpi-rec" class="text-2xl font-bold text-sky-500 mt-1">R$ 0</p></div>
       </div>
-
+      <div class="card"><div class="relative h-44"><canvas id="chart-dividendos"></canvas></div></div>
       <div id="ag-pendentes"></div>
-
-      <div class="card space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 class="h3">Linha do tempo (90 dias)</h3>
-            <p class="sub">Estimado = calculado pela regra do ativo. Anunciado = data oficial (você lançou ou veio da API).</p>
-          </div>
-          <button id="btn-ics" type="button" class="btn"><i data-lucide="calendar-plus" class="w-4 h-4"></i>Calendário</button>
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <span class="chip bg-violet-500/15 text-violet-500">Aporte</span>
-          <span class="chip bg-amber-500/15 text-amber-500">Data-Com</span>
-          <span class="chip bg-emerald-500/15 text-emerald-500">Pagamento</span>
-        </div>
-        <div id="ag-timeline" class="space-y-3"></div>
-        <p class="text-[11px] text-zinc-500 leading-relaxed pt-2 border-t border-zinc-200 dark:border-iosborder">Na Data-Ex a cota costuma cair perto do valor do provento. Comprar antes da Data-Com organiza o fluxo de renda, mas não é ganho extra.</p>
+      <div class="flex flex-wrap gap-1.5 text-[11px] px-1">
+        <span class="chip bg-violet-500/15 text-violet-500">Aporte</span>
+        <span class="chip bg-amber-500/15 text-amber-500">Data-Com</span>
+        <span class="chip bg-emerald-500/15 text-emerald-500">Pagamento</span>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card">
-          <h3 class="h3 mb-1">Recebido por mês</h3>
-          <p class="sub mb-3">Evolução real dos proventos confirmados</p>
-          <div class="relative h-56"><canvas id="chart-dividendos"></canvas></div>
-        </div>
-        <div class="card flex flex-col">
-          <h3 class="h3 mb-1">Histórico</h3>
-          <p class="sub mb-3">Recebidos e anúncios lançados</p>
-          <div id="historico-prov" class="space-y-2 max-h-64 overflow-y-auto pr-1 flex-1"></div>
-        </div>
-      </div>
+      <div id="ag-timeline" class="space-y-3"></div>
+      <details class="card"><summary class="h3 cursor-pointer">Histórico de proventos</summary><div id="historico-prov" class="space-y-2 max-h-72 overflow-y-auto mt-3"></div></details>
     </section>
 
-    <!-- ==================== DECISÃO ==================== -->
-    <section id="view-decisao" class="hidden space-y-5 fade-in">
-      <div>
-        <h2 class="text-xl font-bold tracking-tight">Plano de aporte</h2>
-        <p class="sub">Um aporte por mês, na data fixa. O plano respeita metas por classe e limites de concentração.</p>
-      </div>
-
-      <div class="card space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="h3 flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i>Fluxo de caixa do mês</h3>
-          <span id="fc-status" class="chip"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div><label class="lbl" for="fc-renda">Renda líquida mensal</label><input id="fc-renda" type="number" inputmode="decimal" min="0" step="50" class="inp" /></div>
-          <div><label class="lbl" for="fc-gastos">Gastos mensais</label><input id="fc-gastos" type="number" inputmode="decimal" min="0" step="50" class="inp" /></div>
-          <div><label class="lbl" for="fc-reserva">Reserva de emergência hoje</label><input id="fc-reserva" type="number" inputmode="decimal" min="0" step="100" class="inp" /></div>
-          <div><label class="lbl" for="fc-meses">Reserva alvo (meses de gasto)</label><input id="fc-meses" type="number" inputmode="numeric" min="0" max="24" step="1" class="inp" /></div>
-        </div>
-        <div id="fc-resultado" class="tile p-3.5 text-xs leading-relaxed"></div>
-      </div>
-
-      <div class="card space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="input-aporte" class="lbl">Valor do aporte (R$)</label>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-violet-500">R$</span>
-              <input id="input-aporte" type="number" inputmode="decimal" min="50" step="50" class="inp pl-10 font-bold" />
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" data-quick="1000" class="quick btn px-2.5 py-1">R$ 1k</button>
-              <button type="button" data-quick="2000" class="quick btn px-2.5 py-1">R$ 2k</button>
-              <button type="button" data-quick="5000" class="quick btn px-2.5 py-1">R$ 5k</button>
-              <button type="button" id="btn-usar-sobra" class="btn px-2.5 py-1 text-emerald-600 dark:text-emerald-400">Usar sobra do mês</button>
-            </div>
-          </div>
-          <div>
-            <label class="lbl">Perfil</label>
-            <div id="perfil-sel" class="grid grid-cols-3 gap-2">
-              <button type="button" data-perfil="conservador" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Conservador</button>
-              <button type="button" data-perfil="moderado" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Moderado</button>
-              <button type="button" data-perfil="arrojado" class="perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold">Arrojado</button>
-            </div>
-            <p id="perfil-desc" class="text-[11px] text-zinc-500 mt-2"></p>
-          </div>
-        </div>
-        <div class="pt-3 border-t border-zinc-200 dark:border-iosborder">
-          <div class="flex items-center justify-between text-xs mb-2">
-            <span class="font-semibold">Meta por classe</span>
-            <span id="meta-soma" class="font-bold text-emerald-500">Total: 100%</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="tile p-3"><div class="flex justify-between mb-1"><span>Ações</span><strong id="lbl-meta-acoes">35%</strong></div><input id="range-meta-acoes" type="range" min="0" max="80" step="5" class="w-full" /></div>
-            <div class="tile p-3"><div class="flex justify-between mb-1"><span>FIIs &amp; FI-Infra</span><strong id="lbl-meta-fiis">45%</strong></div><input id="range-meta-fiis" type="range" min="0" max="80" step="5" class="w-full" /></div>
-            <div class="tile p-3"><div class="flex justify-between mb-1"><span>Renda Fixa</span><strong id="lbl-meta-rf">20%</strong></div><input id="range-meta-rf" type="range" min="0" max="80" step="5" class="w-full" /></div>
-          </div>
-        </div>
-      </div>
-
+    <!-- ==================== METAS ==================== -->
+    <section id="view-metas" class="hidden space-y-4 fade-in">
+      <h2 class="text-xl font-bold tracking-tight">Metas e projeção</h2>
       <div class="card space-y-4">
         <div>
-          <h3 class="h3 flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-violet-500"></i><span id="plano-titulo">Plano para o próximo aporte</span></h3>
-          <p id="plano-sub" class="sub"></p>
+          <div class="flex justify-between text-xs mb-1"><span class="font-semibold">Meta de renda passiva</span><strong id="lbl-meta-renda" class="text-amber-500"></strong></div>
+          <input id="meta-renda" type="range" min="500" max="30000" step="250" class="w-full" />
         </div>
-        <div id="plano-classes" class="grid grid-cols-3 gap-2 text-xs"></div>
-        <div id="plano-cards" class="space-y-3"></div>
-        <div id="plano-bloqueados" class="text-[11px] text-zinc-500 leading-relaxed"></div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="font-semibold">Aporte mensal</span><strong id="lbl-sim-aporte" class="text-violet-500"></strong></div>
+          <input id="sim-aporte" type="range" min="200" max="15000" step="100" class="w-full" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">Rentabilidade</span><strong id="lbl-sim-taxa" class="text-emerald-500"></strong></div><input id="sim-taxa" type="range" min="6" max="18" step="0.5" value="11.5" class="w-full" /></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">Aumento/ano</span><strong id="lbl-sim-cresc" class="text-violet-500"></strong></div><input id="sim-cresc" type="range" min="0" max="10" step="0.5" value="0" class="w-full" /></div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="sim-real" type="checkbox" checked class="w-4 h-4 accent-violet-600" />Em reais de hoje (desconta inflação)</label>
       </div>
 
-      <div class="card space-y-3">
-        <h3 class="h3">Termômetro de preço médio</h3>
-        <p class="sub">Abaixo do PM, um aporte baixa seu custo, desde que o ativo não passe do limite de concentração.</p>
-        <div id="termometro" class="space-y-2.5"></div>
-      </div>
+      <div id="meta-resultado" class="grid grid-cols-3 gap-2"></div>
+      <div class="card"><p class="h3 mb-2">Renda mensal projetada</p><div class="relative h-56"><canvas id="chart-proj-renda"></canvas></div></div>
+      <div class="card"><p class="h3 mb-2">Patrimônio</p><div class="relative h-56"><canvas id="chart-proj-pat"></canvas></div></div>
 
       <div class="card space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 class="h3 flex items-center gap-2"><i data-lucide="radar" class="w-4 h-4 text-emerald-500"></i>Radar (lista de observação)</h3>
-            <p class="sub">Cotação ao vivo. DY e P/VP são referência que você edita; confira antes de comprar.</p>
-          </div>
-          <button id="btn-radar-add" type="button" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Ticker</button>
+        <div class="flex items-center justify-between"><p class="h3">Divisão alvo</p><span id="meta-soma" class="text-xs font-bold text-emerald-500"></span></div>
+        <div id="perfil-sel" class="grid grid-cols-3 gap-2">
+          <button type="button" data-perfil="conservador" class="perfil-btn py-2 rounded-2xl text-xs font-semibold">Conservador</button>
+          <button type="button" data-perfil="moderado" class="perfil-btn py-2 rounded-2xl text-xs font-semibold">Moderado</button>
+          <button type="button" data-perfil="arrojado" class="perfil-btn py-2 rounded-2xl text-xs font-semibold">Arrojado</button>
         </div>
-        <div id="radar-lista" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        <p class="text-[11px] text-zinc-500">Ferramenta pessoal de apoio à decisão. Não é recomendação de investimento.</p>
+        <div class="space-y-3 text-xs">
+          <div><div class="flex justify-between mb-1"><span>Ações</span><strong id="lbl-meta-acoes"></strong></div><input id="range-meta-acoes" type="range" min="0" max="80" step="5" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span>FIIs e FI-Infra</span><strong id="lbl-meta-fiis"></strong></div><input id="range-meta-fiis" type="range" min="0" max="80" step="5" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span>Renda fixa</span><strong id="lbl-meta-rf"></strong></div><input id="range-meta-rf" type="range" min="0" max="80" step="5" class="w-full" /></div>
+        </div>
       </div>
-    </section>
 
-    <!-- ==================== FUTURO ==================== -->
-    <section id="view-futuro" class="hidden space-y-5 fade-in">
-      <div>
-        <h2 class="text-xl font-bold tracking-tight">Projeção</h2>
-        <p class="sub">Efeito bola de neve, com cenários e opção de ver tudo em reais de hoje.</p>
-      </div>
-      <div class="card space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Aporte mensal</span><strong id="lbl-sim-aporte" class="text-violet-500"></strong></div><input id="sim-aporte" type="range" min="200" max="15000" step="100" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Horizonte</span><strong id="lbl-sim-anos" class="text-violet-500"></strong></div><input id="sim-anos" type="range" min="1" max="35" step="1" value="15" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Rentabilidade nominal (cenário base)</span><strong id="lbl-sim-taxa" class="text-emerald-500"></strong></div><input id="sim-taxa" type="range" min="6" max="18" step="0.5" value="11.5" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Meta de renda mensal</span><strong id="lbl-sim-meta" class="text-amber-500"></strong></div><input id="sim-meta" type="range" min="500" max="30000" step="250" value="3000" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Aumento do aporte por ano</span><strong id="lbl-sim-cresc" class="text-violet-500"></strong></div><input id="sim-cresc" type="range" min="0" max="10" step="0.5" value="0" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span class="font-semibold">Inflação média projetada</span><strong id="lbl-sim-ipca" class="text-rose-500"></strong></div><input id="sim-ipca" type="range" min="2" max="10" step="0.25" value="4.5" class="w-full" /></div>
-        </div>
-        <div class="flex flex-col gap-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder text-xs font-semibold">
-          <label class="inline-flex items-center gap-2.5"><input id="sim-real" type="checkbox" checked class="w-4 h-4 accent-violet-600" />Mostrar em reais de hoje (desconta a inflação)</label>
-          <label class="inline-flex items-center gap-2.5"><input id="sim-reinvestir" type="checkbox" checked class="w-4 h-4 accent-violet-600" />Reinvestir 100% dos proventos</label>
-        </div>
-        <div id="sim-cenarios" class="grid grid-cols-3 gap-2 text-xs"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="card p-4"><p class="sub">Patrimônio projetado</p><p id="sim-kpi-pat" class="text-2xl font-bold text-violet-500 mt-1"></p><p id="sim-kpi-juros" class="text-[11px] text-emerald-500 mt-0.5"></p></div>
-        <div class="card p-4"><p class="sub">Renda mensal projetada</p><p id="sim-kpi-renda" class="text-2xl font-bold text-emerald-500 mt-1"></p><p id="sim-kpi-dy" class="text-[11px] text-zinc-500 mt-0.5"></p></div>
-        <div class="card p-4"><p class="sub">Total aportado do bolso</p><p id="sim-kpi-aport" class="text-2xl font-bold mt-1"></p><p class="text-[11px] text-zinc-500 mt-0.5">Patrimônio inicial + aportes</p></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card"><h3 class="h3 mb-1">Patrimônio</h3><p id="sim-unid" class="sub mb-3"></p><div class="relative h-64"><canvas id="chart-proj-pat"></canvas></div></div>
-        <div class="card"><h3 class="h3 mb-1">Renda mensal</h3><p class="sub mb-3">Cenário base, fim de cada ano</p><div class="relative h-64"><canvas id="chart-proj-renda"></canvas></div></div>
-      </div>
-      <div class="card space-y-3">
-        <h3 class="h3 flex items-center gap-2"><i data-lucide="snowflake" class="w-4 h-4 text-sky-400"></i>Número mágico dos fundos</h3>
-        <p class="sub">Cotas necessárias para o rendimento mensal comprar uma cota nova sozinho.</p>
-        <div id="magic" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
+      <div class="card space-y-3"><p class="h3">Bola de neve dos fundos</p><div id="magic" class="space-y-2.5"></div></div>
     </section>
   </main>
 
   <nav class="fixed bottom-0 inset-x-0 z-40 ios-blur bg-white/90 dark:bg-iosbg/90 border-t border-zinc-200 dark:border-iosborder ios-tab-bar">
-    <div class="max-w-5xl mx-auto px-2 pt-2 grid grid-cols-5 gap-1">
-      <button type="button" data-tab="resumo" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Resumo</span></button>
-      <button type="button" data-tab="carteira" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="briefcase" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Carteira</span></button>
-      <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Agenda</span></button>
-      <button type="button" data-tab="decisao" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Aporte</span></button>
-      <button type="button" data-tab="futuro" class="tab-btn flex flex-col items-center py-1 rounded-xl"><i data-lucide="line-chart" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Futuro</span></button>
+    <div class="max-w-3xl mx-auto px-2 pt-2 grid grid-cols-5 gap-1">
+      <button type="button" data-tab="inicio" class="tab-btn flex flex-col items-center py-1"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Início</span></button>
+      <button type="button" data-tab="carteira" class="tab-btn flex flex-col items-center py-1"><i data-lucide="pie-chart" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Carteira</span></button>
+      <button type="button" data-tab="ia" class="tab-btn flex flex-col items-center -mt-5"><span class="w-12 h-12 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/40"><i data-lucide="sparkles" class="w-6 h-6"></i></span><span class="text-[10px] font-semibold mt-0.5">IA</span></button>
+      <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center py-1"><i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Agenda</span></button>
+      <button type="button" data-tab="metas" class="tab-btn flex flex-col items-center py-1"><i data-lucide="target" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Metas</span></button>
     </div>
   </nav>
 
@@ -586,6 +473,25 @@
       </div>
 
       <div class="space-y-2.5">
+        <p class="font-bold text-sm flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-500"></i>IA (Gemini)</p>
+        <div class="flex gap-2">
+          <input id="cfg-gemini" type="password" autocomplete="off" spellcheck="false" placeholder="Chave da API do Gemini" class="inp flex-1" />
+          <button id="btn-gemini-ver" type="button" class="btn px-3"><i data-lucide="eye" class="w-4 h-4"></i></button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="lbl">Modelo</label><input id="cfg-gemini-modelo" list="lista-modelos" class="inp" /><datalist id="lista-modelos"><option value="gemini-4-neon"><option value="gemini-4-hydrogen"><option value="gemini-4-carbon"></datalist></div>
+          <label class="flex items-end gap-2 pb-2.5 text-xs font-semibold"><input id="cfg-gemini-web" type="checkbox" class="w-4 h-4 accent-violet-600" />Buscar na web nas perguntas</label>
+        </div>
+        <button id="btn-gemini-salvar" type="button" class="btn-pri w-full">Salvar e testar</button>
+        <p id="cfg-gemini-status" class="text-zinc-500"></p>
+        <details class="tile p-3">
+          <summary class="font-semibold cursor-pointer">O que a IA lembra sobre você</summary>
+          <div id="cfg-memoria" class="space-y-1.5 mt-2"></div>
+          <button id="btn-memoria-limpar" type="button" class="btn w-full mt-2 text-rose-500">Apagar memória da IA</button>
+        </details>
+      </div>
+
+      <div class="space-y-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder">
         <p class="font-bold text-sm">Conta GitHub (sincronização e coleta)</p>
         <p class="text-zinc-500 leading-relaxed">Cole a chave <code>github_pat_…</code> que você gerou. Ela fica só neste aparelho e dá acesso apenas aos repositórios carteirapro e carteirapro-dados.</p>
         <div class="flex gap-2">
@@ -760,7 +666,7 @@ function novoEstado() {
     assets: [], trades: [], proventos: [], radar: JSON.parse(JSON.stringify(RADAR_PADRAO)),
     perfil: 'moderado', metas: { acoes: 35, fiis: 45, rf: 20 },
     aporte: { dia: 10, valor: 2000, limiteAtivo: 20, limiteExposicao: 40 },
-    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 },
+    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 }, metaRenda: 3000, planosIA: [], iaMemoria: [],
     macro: { selic: 13.75, cdi: 13.65, ipca: 4.63, selicData: null, cdiData: null, ipcaData: null, em: null },
     brapiToken: '', autoRefresh: true, lastRefresh: null, refreshInfo: '', divDia: null, planoDividendos: null,
     lastBackup: null, privacyMode: false, theme: 'dark', desde: hojeISO()
@@ -788,7 +694,7 @@ function migrar(p) {
       proventos: Array.isArray(p.proventos) ? p.proventos : [],
       radar: Array.isArray(p.radar) ? p.radar.map(normalizarAtivo) : base.radar,
       metas: { ...base.metas, ...(p.metas || {}) }, aporte: { ...base.aporte, ...(p.aporte || {}) },
-      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }
+      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }, metaRenda: num(p.metaRenda) || 3000, planosIA: Array.isArray(p.planosIA) ? p.planosIA : [], iaMemoria: Array.isArray(p.iaMemoria) ? p.iaMemoria : []
     };
   }
   if (Array.isArray(p.assets)) { // formato v1 (backup do app antigo)
@@ -826,7 +732,7 @@ function saveState() {
 }
 
 let state = loadState();
-let activeTab = 'resumo', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
+let activeTab = 'inicio', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
 const charts = {};
 
 // =====================================================================
@@ -1114,7 +1020,8 @@ const VOLATEIS = ['cotacao', 'cotacaoEm', 'variacaoDia', 'dy12m', 'pvp', 'ultimo
 function dadosPessoais() {
   return { version: 2, atualizadoEm: state.atualizadoEm || null, desde: state.desde, perfil: state.perfil, metas: state.metas, aporte: state.aporte, caixa: state.caixa,
     assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup,
-    removidos: (state.removidos || []).slice(-500), sincronizacao: state.sincronizacao || null, fluxoAuto: state.fluxoAuto || null };
+    removidos: (state.removidos || []).slice(-500), sincronizacao: state.sincronizacao || null, fluxoAuto: state.fluxoAuto || null,
+    metaRenda: state.metaRenda || 3000, iaMemoria: state.iaMemoria || [], planosIA: state.planosIA || [] };
 }
 function hashPessoal() {
   const limpa = a => { const c = { ...a }; VOLATEIS.forEach(k => delete c[k]); if (c.rf && a.classe === 'Renda Fixa' && state.radar.includes(a)) c.rf = { indexador: c.rf.indexador }; return c; };
@@ -1130,7 +1037,7 @@ function mesclar(loc, rem) {
   const porChave = (a, b, k) => { const m = new Map(); (b || []).forEach(x => m.set(k(x), x)); (a || []).forEach(x => { const r = m.get(k(x)); if (!(r && doBanco(r))) m.set(k(x), x); }); return [...m.values()].filter(x => !rm.has(String(k(x)))); };
   const remMaisNovo = num(rem.atualizadoEm) > num(loc.atualizadoEm);
   const base = { ...loc };
-  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa'].forEach(k => { base[k] = remN[k]; });
+  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
   base.trades = porChave(loc.trades, remN.trades, x => x.id);
   base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
   base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker).map(a => { const r = remN.assets.find(x => x.ticker === a.ticker); return r && r.valorInformado ? { ...a, valorInformado: r.valorInformado } : a; });
@@ -1220,247 +1127,196 @@ function renderSyncInfo() {
 // =====================================================================
 // RENDER GERAL
 // =====================================================================
+const ABAS = ['inicio', 'ia', 'carteira', 'agenda', 'metas'];
 function renderAll() {
   document.documentElement.classList.toggle('dark', state.theme === 'dark');
   if (autoConfirmar()) saveState();
   const s = resumo();
-  renderTabs();
-  renderHeader();
-  renderResumo(s); renderCarteira(s); renderAgenda(s); renderDecisao(s); renderFuturo(s);
+  renderTabs(); renderHeader();
+  renderInicio(s); renderCarteira(s); renderAgenda(s); renderMetas(s); renderIA(s);
   if (window.lucide) lucide.createIcons();
 }
 function renderTabs() {
-  ['resumo', 'carteira', 'agenda', 'decisao', 'futuro'].forEach(t => $('view-' + t).classList.toggle('hidden', t !== activeTab));
-  document.querySelectorAll('.tab-btn').forEach(b => { b.className = 'tab-btn flex flex-col items-center py-1 rounded-xl ' + (b.dataset.tab === activeTab ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-500 dark:text-zinc-400'); });
+  ABAS.forEach(t => $('view-' + t).classList.toggle('hidden', t !== activeTab));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.toggle('text-violet-600', b.dataset.tab === activeTab); b.classList.toggle('dark:text-violet-400', b.dataset.tab === activeTab); b.classList.toggle('text-zinc-500', b.dataset.tab !== activeTab); });
 }
-function tempoRel(ms) { if (!ms) return 'nunca'; const m = Math.round((Date.now() - ms) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; return `há ${Math.round(h / 24)} d`; }
-function renderHeader() {
-  const p = [mercado && mercado.geradoEm ? 'Mercado ' + tempoRel(Date.parse(mercado.geradoEm)) : 'Sem dados de mercado'];
-  p.push(!ghToken ? 'só neste aparelho' : sync.estado === 'ok' ? 'sincronizado' : sync.estado === 'erro' ? 'erro de sincronização' : 'sincronizando');
-  $('header-status').textContent = p.join(' • ');
+const CORES_CLASSE = { 'Ação': '#8b5cf6', 'FII/Fiagro': '#10b981', 'FI-Infra': '#0ea5e9', 'Renda Fixa': '#f59e0b' };
+function avatar(a) { const c = CORES_CLASSE[a.classe] || '#71717a'; return `<span class="w-10 h-10 rounded-2xl flex items-center justify-center text-[11px] font-bold text-white shrink-0" style="background:${c}">${esc(String(a.ticker).replace(/^RF-/, '').slice(0, 4))}</span>`; }
+
+// ---------------- INÍCIO ----------------
+function alertas(s) {
+  const out = []; const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
+  state.assets.forEach(a => { const p = s.peso(a.ticker); if (p > lim) out.push({ t: 'warn', i: 'alert-triangle', txt: `${a.ticker} ${p.toFixed(0)}%` }); });
+  Object.entries(s.pesoExp).filter(([, p]) => p > limE).forEach(([k, p]) => out.push({ t: 'warn', i: 'layers', txt: `${k} ${p.toFixed(0)}%` }));
+  if (s.pctRF < state.metas.rf - 5) out.push({ t: 'info', i: 'shield', txt: `RF ${s.pctRF.toFixed(0)}% de ${state.metas.rf}%` });
+  const sn = state.sincronizacao;
+  if (sn && sn.erro) out.push({ t: 'bad', i: 'unplug', txt: 'Open Finance com erro' });
+  if (sn && sn.autorizacaoExpiraEm && diasEntre(hojeISO(), String(sn.autorizacaoExpiraEm).slice(0, 10)) < 30) out.push({ t: 'warn', i: 'key-round', txt: 'Renovar Open Finance' });
+  return out;
 }
-
-function badgeCor(tipo) { return tipo === 'warn' ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300' : tipo === 'bad' ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300' : tipo === 'good' ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-sky-500/10 border-sky-500/25 text-sky-700 dark:text-sky-300'; }
-
-// ---------------- RESUMO ----------------
-function renderResumo(s) {
+function renderInicio(s) {
   const vazio = state.assets.length === 0;
   $('onboarding').innerHTML = vazio ? `
     <div class="card space-y-3 border-violet-500/40">
-      <h3 class="text-base font-bold">Bem-vindo à v2</h3>
-      <p class="sub leading-relaxed">Sua carteira não vem dentro do app (o código é público). Conecte sua chave do GitHub para baixar a carteira do repositório privado, ou importe o arquivo <strong>carteirapro-importar.json</strong>.</p>
+      <p class="text-base font-bold">Vamos começar</p>
       <button type="button" data-open="modal-config" class="btn-pri w-full"><i data-lucide="link" class="w-4 h-4"></i>Conectar GitHub</button>
-      <div class="grid grid-cols-2 gap-2">
-        <label class="btn cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
-        <button type="button" id="onb-novo" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Começar do zero</button>
-      </div>
+      <label class="btn w-full cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
     </div>` : '';
-  const ban = [];
-  if (!ghToken) ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('info')} text-xs leading-relaxed" data-open="modal-config"><strong>Conecte o GitHub:</strong> cole sua chave github_pat nas configurações para guardar a carteira no repositório privado e pedir coletas na hora.</button>`);
-  if (sync.estado === 'erro') ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('bad')} text-xs leading-relaxed" data-open="modal-config"><strong>Sincronização falhou:</strong> ${esc(sync.erro)}. Suas mudanças estão salvas neste aparelho.</button>`);
-  $('resumo-banner').innerHTML = ban.join('');
+  const av = [];
+  if (!ghToken && !vazio) av.push(`<button type="button" data-open="modal-config" class="w-full flex items-center gap-2 p-3 rounded-2xl border ${badgeCor('info')} text-xs font-semibold"><i data-lucide="link" class="w-4 h-4"></i>Conecte o GitHub para sincronizar</button>`);
+  if (sync.estado === 'erro') av.push(`<button type="button" data-open="modal-config" class="w-full flex items-center gap-2 p-3 rounded-2xl border ${badgeCor('bad')} text-xs font-semibold"><i data-lucide="cloud-off" class="w-4 h-4"></i>Falha na sincronização</button>`);
+  $('avisos-topo').innerHTML = av.join('');
 
-  $('kpi-total').textContent = fmtBRL(s.totalAtual);
-  $('kpi-custo').textContent = fmtBRL(s.totalCusto);
-  $('kpi-renda').innerHTML = `${fmtBRL(s.renda)}<span class="text-xs font-normal text-violet-200">/mês</span>`;
-  $('kpi-yoc').textContent = fmtPct(s.yoc);
+  $('kpi-total').textContent = fmtBRL0(s.totalAtual);
   const pos = s.lucro >= 0; const b = $('kpi-resultado');
-  b.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold ${pos ? 'bg-emerald-500/25 text-emerald-200' : 'bg-rose-500/25 text-rose-200'}`;
-  b.textContent = `${pos ? '▲' : '▼'} ${fmtBRL(Math.abs(s.lucro))} (${fmtPct(s.varPct, true)})`;
-  const mc = state.macro;
-  $('m-selic').textContent = fmtPct(mc.selic) + ' a.a.'; $('m-selic-d').textContent = mc.selicData ? 'Copom • BCB' : 'referência';
-  $('m-cdi').textContent = fmtPct(mc.cdi) + ' a.a.'; $('m-cdi-d').textContent = mc.cdiData ? 'BCB ' + fmtDc(mc.cdiData) : 'referência';
-  $('m-ipca').textContent = fmtPct(mc.ipca); $('m-ipca-d').textContent = mc.ipcaData ? 'até ' + fmtMes(ym(mc.ipcaData)) : 'referência';
+  b.className = `inline-flex mt-2 px-2.5 py-1 rounded-full text-[11px] font-semibold ${pos ? 'bg-emerald-500/25 text-emerald-200' : 'bg-rose-500/25 text-rose-200'}`;
+  b.textContent = `${pos ? '▲' : '▼'} ${fmtBRL0(Math.abs(s.lucro))} (${fmtPct(s.varPct, true)})`;
+  const meta = num(state.metaRenda) || 3000; const pct = Math.min(100, s.renda / meta * 100);
+  $('anel-meta').setAttribute('stroke-dasharray', `${(pct * 0.974).toFixed(1)} 100`);
+  $('anel-pct').textContent = pct.toFixed(0) + '%';
+  $('kpi-renda').textContent = fmtBRL0(s.renda); $('kpi-meta').textContent = fmtBRL0(meta); $('kpi-yoc').textContent = fmtPct1(s.yoc);
 
-  // Próximo aporte
   const prox = proximoAporteISO(); const falta = diasEntre(hojeISO(), prox);
-  const depois = proximoAporteISO(iso(addDias(parseISO(prox), 1)));
-  const coms = eventos(prox, depois).filter(e => e.dataCom && e.dataCom >= prox && e.dataCom < depois);
-  const lista = [...new Map(coms.map(e => [e.ticker, e])).values()].sort((a, b) => a.dataCom.localeCompare(b.dataCom)).map(e => `${esc(e.ticker)} (${fmtDc(e.dataCom)})`).join(', ');
-  $('card-proximo-aporte').innerHTML = vazio ? '' : `
-    <button type="button" data-goto="decisao" class="qa w-full text-left card p-4 flex items-center gap-3.5 hover:border-violet-500">
-      <div class="w-14 shrink-0 text-center rounded-2xl bg-violet-600 text-white py-2"><p class="text-[10px] uppercase font-semibold">${DIAS[parseISO(prox).getDay()]}</p><p class="text-xl font-bold leading-none">${parseISO(prox).getDate()}</p><p class="text-[10px]">${MESES[parseISO(prox).getMonth()]}</p></div>
-      <div class="min-w-0 flex-1">
-        <p class="text-sm font-bold">Próximo aporte: ${falta === 0 ? 'hoje' : falta === 1 ? 'amanhã' : `em ${falta} dias`}</p>
-        <p class="sub truncate">Planejado ${fmtBRL0(state.aporte.valor)}${lista ? ` • entra na Data-Com de ${lista}` : ''}</p>
-      </div>
-      <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
-    </button>`;
+  $('cta-ia-sub').textContent = `Aporte ${falta === 0 ? 'hoje' : falta === 1 ? 'amanhã' : 'em ' + falta + ' dias'} (${fmtDs(prox)}) • ${fmtBRL0(state.aporte.valor)}`;
 
-  // Diagnóstico
-  $('diag-perfil').textContent = PROFILES[state.perfil].label;
-  const d = []; const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
-  if (!vazio) {
-    const pesos = state.assets.map(a => ({ a, p: s.peso(a.ticker), m: s.met[a.ticker] })).sort((x, y) => y.p - x.p);
-    pesos.filter(x => x.p > lim).forEach(x => {
-      const pmTxt = x.a.classe === 'Renda Fixa' ? '' : x.m.varPct < 0 ? ' Está abaixo do seu PM, mas comprar mais aumentaria a concentração.' : ' Está acima do seu PM.';
-      d.push({ t: 'warn', h: `<strong>${esc(x.a.ticker)} pesa ${fmtPct1(x.p)} da carteira</strong> (limite ${lim}%).${pmTxt} Os próximos aportes vão para outros ativos.` });
-    });
-    Object.entries(s.pesoExp).filter(([, p]) => p > limE).forEach(([k, p]) => {
-      const quem = state.assets.filter(a => (a.exposicao || 'Outros') === k && s.met[a.ticker].valorAtual > 0).map(a => esc(a.ticker)).join(', ');
-      d.push({ t: 'warn', h: `<strong>${fmtPct1(p)} em ${esc(k)}</strong> (${quem}). Ativos diferentes, mesmo risco. Limite configurado: ${limE}%.` });
-    });
-    if (s.pctRF < state.metas.rf - 5) d.push({ t: 'info', h: `<strong>Renda fixa em ${fmtPct1(s.pctRF)}</strong> contra meta de ${state.metas.rf}%. Com o CDI a ${fmtPct(state.macro.cdi)} a.a., o plano de aporte prioriza essa classe.` });
-    const c = state.caixa; const alvo = num(c.gastos) * num(c.meses);
-    if (num(c.gastos) <= 0) d.push({ t: 'info', h: `<strong>Fluxo de caixa vazio.</strong> Preencha renda e gastos na aba Aporte para o app sugerir quanto investir e checar sua reserva.` });
-    else if (num(c.reserva) < alvo) d.push({ t: 'bad', h: `<strong>Reserva de emergência em ${fmtBRL0(c.reserva)}</strong> de ${fmtBRL0(alvo)} (${c.meses} meses de gasto). Ela vem antes de renda variável.` });
-    const abaixo = state.assets.filter(a => a.classe !== 'Renda Fixa' && s.met[a.ticker].qtd > 0 && s.met[a.ticker].varPct < -1 && s.peso(a.ticker) < lim && (s.pesoExp[a.exposicao] || 0) < limE);
-    if (abaixo.length) d.push({ t: 'good', h: `<strong>Abaixo do seu PM e dentro dos limites:</strong> ${abaixo.map(a => esc(a.ticker)).join(', ')}. Bons candidatos para baixar custo.` });
-    if (state.lastRefresh && Date.now() - state.lastRefresh > 3 * 864e5) d.push({ t: 'info', h: `<strong>Cotações de ${tempoRel(state.lastRefresh)}.</strong> Puxe a tela para baixo para atualizar.` });
-    const sn = state.sincronizacao;
-    if (sn && sn.autorizacaoExpiraEm && diasEntre(hojeISO(), String(sn.autorizacaoExpiraEm).slice(0, 10)) < 30) d.push({ t: 'warn', h: `<strong>Autorização do Open Finance vence em ${fmtD(String(sn.autorizacaoExpiraEm).slice(0, 10))}.</strong> Renove no dashboard do Pluggy (Demo → Connect Account → MeuPluggy) para as compras continuarem entrando sozinhas.` });
-    if (sn && (sn.erro || Date.now() - Date.parse(sn.em) > 3 * 864e5)) d.push({ t: 'warn', h: `<strong>Sincronização com a Nubank parada${sn.erro ? ' (' + esc(sn.erro) + ')' : ''}.</strong> Última conferência ${tempoRel(Date.parse(sn.em))}.` });
-    if (sn && (sn.ultimasMudancas || []).length && Date.now() - Date.parse(sn.em) < 2 * 864e5) d.push({ t: 'good', h: `<strong>Nubank atualizou sua carteira:</strong> ${sn.ultimasMudancas.slice(-3).map(esc).join('; ')}.` });
-    if (!state.lastBackup || Date.now() - state.lastBackup > 30 * 864e5) d.push({ t: 'info', h: `<strong>Backup ${state.lastBackup ? 'de ' + tempoRel(state.lastBackup) : 'nunca feito'}.</strong> Os dados vivem só neste aparelho. Exporte em Configurações.` });
-  }
-  $('diag-lista').innerHTML = d.length ? d.map(x => `<div class="p-3 rounded-2xl border ${badgeCor(x.t)} leading-relaxed">${x.h}</div>`).join('') : '<p class="sub">Nada a apontar.</p>';
+  const up = ultimoPlano();
+  $('ultimo-plano').innerHTML = up && up.plano && (up.plano.compras || []).length ? `
+    <button type="button" data-tab="ia" class="w-full text-left card p-4 space-y-2.5">
+      <div class="flex items-center justify-between"><span class="text-xs font-semibold text-zinc-500">Último plano da IA • ${tempoRel(up.em)}</span><i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i></div>
+      <div class="flex flex-wrap gap-1.5">${up.plano.compras.map(c => `<span class="chip bg-violet-500/15 text-violet-500 text-xs px-2.5 py-1">${esc(c.ticker)} ${fmtBRL0(c.valor)}</span>`).join('')}</div>
+    </button>` : '';
 
-  // Alocação
-  const labels = ['Ações', 'FIIs / Fiagro', 'FI-Infra', 'Renda Fixa'];
-  const vals = [s.porClasse['Ação'], s.porClasse['FII/Fiagro'], s.porClasse['FI-Infra'], s.porClasse['Renda Fixa']];
-  const cores = ['#8b5cf6', '#10b981', '#0ea5e9', '#f59e0b'];
-  const metasCl = [state.metas.acoes, null, null, state.metas.rf];
-  if (charts.aloc) charts.aloc.destroy();
-  charts.aloc = new Chart($('chart-alocacao'), { type: 'doughnut', data: { labels, datasets: [{ data: vals, backgroundColor: cores, borderWidth: 0, hoverOffset: 6 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtBRL(c.raw)} (${(s.totalAtual > 0 ? c.raw / s.totalAtual * 100 : 0).toFixed(1)}%)` } } } } });
-  $('alocacao-legenda').innerHTML = labels.map((l, i) => `
-    <div class="flex items-center justify-between p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900">
-      <span class="flex items-center gap-1.5 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${cores[i]}"></span><span class="truncate">${l}</span></span>
-      <strong>${(s.totalAtual > 0 ? vals[i] / s.totalAtual * 100 : 0).toFixed(1)}%${metasCl[i] != null ? `<span class="font-normal text-zinc-500"> / ${metasCl[i]}%</span>` : ''}</strong>
-    </div>`).join('') + `<div class="col-span-2 text-[11px] text-zinc-500">Meta FIIs + FI-Infra: ${state.metas.fiis}% (atual ${fmtPct1(s.pctFiis)})</div>`;
+  $('perfil-chip').textContent = PROFILES[state.perfil].label;
+  const classes = [['Ações', s.pctAcoes, state.metas.acoes, '#8b5cf6'], ['FIIs/Infra', s.pctFiis, state.metas.fiis, '#10b981'], ['Renda fixa', s.pctRF, state.metas.rf, '#f59e0b']];
+  $('barras-alocacao').innerHTML = classes.map(([n, at, mt, c]) => `
+    <div class="text-xs">
+      <div class="flex justify-between mb-1"><span class="font-semibold">${n}</span><span><strong>${at.toFixed(0)}%</strong> <span class="text-zinc-500">/ ${mt}%</span></span></div>
+      <div class="relative h-2.5 rounded-full bg-zinc-200 dark:bg-zinc-800"><div class="absolute inset-y-0 left-0 rounded-full" style="width:${Math.min(100, at).toFixed(1)}%;background:${c}"></div><div class="absolute -top-1 -bottom-1 w-0.5 bg-zinc-900 dark:bg-white rounded" style="left:${mt}%"></div></div>
+    </div>`).join('');
+  const al = alertas(s);
+  $('chips-alerta').innerHTML = al.map(x => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${badgeCor(x.t)}"><i data-lucide="${x.i}" class="w-3 h-3"></i>${esc(x.txt)}</span>`).join('');
 
-  // Exposição
-  $('lbl-lim-exp').textContent = state.aporte.limiteExposicao + '%';
-  const exps = Object.entries(s.pesoExp).sort((a, b) => b[1] - a[1]);
-  $('exposicao-lista').innerHTML = exps.length ? exps.map(([k, p]) => {
-    const cor = p > limE ? 'bg-rose-500' : p > limE * 0.75 ? 'bg-amber-500' : 'bg-violet-500';
-    return `<div><div class="flex justify-between mb-1"><span class="truncate">${esc(k)}</span><strong>${fmtPct1(p)}</strong></div>
-      <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${cor}" style="width:${Math.min(100, p).toFixed(1)}%"></div></div></div>`;
-  }).join('') : '<p class="sub">Sem posições.</p>';
+  const ate = iso(addDias(hoje(), 45));
+  const pg = eventos(hojeISO(), ate).filter(e => e.dataPgto && e.dataPgto >= hojeISO() && e.dataPgto <= ate).sort((a, b) => a.dataPgto.localeCompare(b.dataPgto));
+  $('faixa-proventos').innerHTML = pg.length ? pg.map(e => { const d = parseISO(e.dataPgto); return `
+    <div class="snap-start shrink-0 w-28 card p-3 text-center">
+      <p class="text-[10px] uppercase text-zinc-500">${DIAS[d.getDay()]} ${MESES[d.getMonth()]}</p><p class="text-2xl font-bold leading-tight">${d.getDate()}</p>
+      <p class="text-xs font-semibold mt-1">${esc(e.ticker)}</p><p class="text-sm font-bold text-emerald-500">${fmtBRL0(e.valor)}</p>
+    </div>`; }).join('') : '<p class="sub px-1">Nada nos próximos 45 dias.</p>';
 
-  // Notícias
-  const tksN = state.assets.filter(a => a.classe !== 'Renda Fixa' && (s.met[a.ticker] || {}).qtd > 0).map(a => a.ticker);
-  const ns = itensNoticias(tksN, 8);
-  $('resumo-noticias').innerHTML = ns.length ? ns.map(noticiaHTML).join('') : `<p class="sub">${mercado ? 'Sem notícias recentes.' : 'As notícias chegam com a primeira coleta automática.'}</p>`;
-
-  // Próximos 30 dias
-  $('resumo-proximos').innerHTML = itensTimelineHTML(linhaDoTempo(30).slice(0, 8), true) || '<p class="sub">Nada nos próximos 30 dias.</p>';
+  const tks = state.assets.filter(a => a.classe !== 'Renda Fixa' && (s.met[a.ticker] || {}).qtd > 0).map(a => a.ticker);
+  const ns = itensNoticias(tks, 5);
+  $('resumo-noticias').innerHTML = ns.length ? ns.map(noticiaHTML).join('') : `<p class="sub px-1">${mercado ? 'Sem notícias recentes.' : 'Chegam com a próxima coleta.'}</p>`;
 }
 
 function itensTimelineHTML(itens, compacto) {
   return itens.map(it => {
     if (it.tipo === 'aporte') return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-violet-500/10 border border-violet-500/25 text-xs"><div class="flex items-center gap-2"><span class="chip bg-violet-600 text-white">Aporte</span><strong>${fmtDs(it.data)}</strong></div><strong class="text-violet-500">${fmtBRL0(state.aporte.valor)}</strong></div>`;
-    const e = it.e; const est = e.fonte === 'regra';
-    const chip = it.tipo === 'com' ? '<span class="chip bg-amber-500/15 text-amber-600 dark:text-amber-400">Data-Com</span>' : '<span class="chip bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Pagamento</span>';
-    const det = it.tipo === 'com' ? `Ex: ${fmtDc(e.dataEx)}${e.dataPgto ? ` • paga ${fmtDc(e.dataPgto)}` : ''}` : `Com: ${fmtDc(e.dataCom)}`;
+    const e = it.e;
+    const chip = it.tipo === 'com' ? '<span class="chip bg-amber-500/15 text-amber-600 dark:text-amber-400">Com</span>' : '<span class="chip bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Paga</span>';
     return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
-      <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap">${chip}<strong>${esc(e.ticker)}</strong>${e.label ? `<span class="text-zinc-500">${esc(e.label)}</span>` : ''}</div>
-      <p class="text-[11px] text-zinc-500 mt-0.5">${compacto ? fmtDs(it.data) + ' • ' : ''}${det} • ${est ? 'estimado' : e.pgtoEstimado && it.tipo === 'pgto' ? 'valor oficial, data estimada' : 'anunciado' + (e.origem ? ' (' + esc(e.origem) + ')' : '')}</p></div>
-      <div class="text-right shrink-0"><p class="font-bold ${it.tipo === 'pgto' ? 'text-emerald-500' : ''}">${fmtBRL(e.valor)}</p><p class="text-[10px] text-zinc-500">${fmtQtd(e.qtd)} × ${e.porCota.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</p></div>
+      <div class="flex items-center gap-2 min-w-0">${chip}<strong>${esc(e.ticker)}</strong><span class="text-zinc-500 truncate">${e.fonte === 'regra' ? 'estimado' : ''}</span></div>
+      <strong class="shrink-0 ${it.tipo === 'pgto' ? 'text-emerald-500' : ''}">${fmtBRL(e.valor)}</strong>
     </div>`;
   }).join('');
 }
 
 // ---------------- CARTEIRA ----------------
 function renderCarteira(s) {
-  const ativos = state.assets.filter(a => s.met[a.ticker].qtd > 0 || a.classe === 'Renda Fixa' && s.met[a.ticker].valorAtual > 0);
-  $('carteira-count').textContent = `${ativos.length} com posição • ${state.assets.length} cadastrados`;
-  const filtros = ['Todos', ...CLASSES];
-  $('filtros').innerHTML = filtros.map(f => `<button type="button" data-filtro="${f}" class="filtro px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${f === filtroClasse ? 'bg-violet-600 text-white' : 'bg-zinc-200/80 dark:bg-ioscard text-zinc-600 dark:text-zinc-300'}">${f === 'Todos' ? 'Todos' : f === 'Ação' ? 'Ações' : f}</button>`).join('');
-  const q = busca.trim().toLowerCase();
-  const lista = state.assets.filter(a => (filtroClasse === 'Todos' || a.classe === filtroClasse) && (!q || [a.ticker, a.nome, a.setor, a.exposicao].some(v => String(v || '').toLowerCase().includes(q))))
-    .sort((a, b) => s.met[b.ticker].valorAtual - s.met[a.ticker].valorAtual);
+  const com = state.assets.filter(a => s.met[a.ticker].valorAtual > 0);
+  $('carteira-count').textContent = `${com.length} ativos • ${fmtBRL0(s.totalAtual)}`;
+  $('filtros').innerHTML = ['Todos', ...CLASSES].map(f => `<button type="button" data-filtro="${f}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${f === filtroClasse ? 'bg-violet-600 text-white' : 'bg-zinc-200/80 dark:bg-ioscard text-zinc-600 dark:text-zinc-300'}">${f === 'Ação' ? 'Ações' : f === 'FII/Fiagro' ? 'FIIs' : f}</button>`).join('');
+  const lista = state.assets.filter(a => (filtroClasse === 'Todos' || a.classe === filtroClasse) && (s.met[a.ticker].valorAtual > 0 || s.met[a.ticker].qtd > 0)).sort((a, b) => s.met[b.ticker].valorAtual - s.met[a.ticker].valorAtual);
+  const maxPeso = Math.max(1, ...lista.map(a => s.peso(a.ticker)));
   $('lista-ativos').innerHTML = lista.length ? lista.map(a => {
-    const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const rf = a.classe === 'Renda Fixa';
-    const vb = m.varPct >= 0 ? 'text-emerald-500 bg-emerald-500/10' : 'text-rose-500 bg-rose-500/10';
-    const tag = rf ? `<span class="chip bg-amber-500/15 text-amber-500">${esc(rotuloRF(a.rf))}</span>` : m.qtd <= 0 ? '<span class="chip bg-zinc-500/15 text-zinc-500">Zerado</span>' : m.varPct < 0 ? '<span class="chip bg-amber-500/15 text-amber-500">Abaixo do PM</span>' : '<span class="chip bg-emerald-500/15 text-emerald-500">Acima do PM</span>';
-    const idade = a.cotacaoEm ? `<span class="text-[10px] text-zinc-500">cot. ${tempoRel(new Date(a.cotacaoEm).getTime())}</span>` : '<span class="text-[10px] text-zinc-500">cot. manual</span>';
-    return `<div class="card p-4 space-y-3">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-base font-bold">${esc(a.ticker)}</span><span class="chip bg-violet-500/15 text-violet-500">${esc(a.classe)}</span>${tag}</div>
-        <p class="sub truncate mt-0.5">${esc(a.nome)} • ${esc(a.exposicao)}</p></div>
-        <div class="text-right shrink-0"><p class="text-base font-bold">${fmtBRL(m.valorAtual)}</p><span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full ${vb}">${fmtPct(m.varPct, true)}</span></div>
-      </div>
-      <div class="grid grid-cols-3 gap-2 p-2.5 tile text-xs">
-        ${rf ? `<div><span class="text-[10px] text-zinc-500 block">Aplicado</span><strong>${fmtBRL(m.custoTotal)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Taxa est.</span><strong>${fmtPct(m.taxaAnual)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Peso</span><strong>${peso.toFixed(1)}%</strong></div>`
-        : `<div><span class="text-[10px] text-zinc-500 block">Qtd / peso</span><strong>${fmtQtd(m.qtd)}</strong> <span class="text-[10px] text-zinc-500">(${peso.toFixed(1)}%)</span></div><div><span class="text-[10px] text-zinc-500 block">Preço médio</span><strong>${fmtBRL(m.pm)}</strong></div><div><span class="text-[10px] text-zinc-500 block">Cotação</span><strong>${fmtPreco(a.cotacao)}</strong> ${idade}</div>`}
-      </div>
-      <div class="flex items-center justify-between text-xs text-zinc-500">
-        <span>${rf ? (a.valorInformado ? `Saldo do banco em ${fmtDc(a.valorInformado.data)} + CDI desde então` : 'Bruto de IR, estimado') : `DY 12M: <strong class="text-zinc-900 dark:text-zinc-100">${fmtPct(a.dy12m)}</strong>${a.pvp ? ` • P/VP ${a.pvp.toFixed(2)}` : ''}`}</span>
-        <span>Renda: <strong class="text-emerald-500">${fmtBRL(m.rendaMensal)}/mês</strong></span>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" data-trade="${esc(a.ticker)}" class="btn-pri px-2">Negociar</button>
-        <button type="button" data-noticias="${esc(a.ticker)}" class="btn px-2">Detalhes</button>
-        <button type="button" data-editar="${esc(a.ticker)}" class="btn px-2">Editar</button>
-      </div>
-    </div>`;
-  }).join('') : `<div class="col-span-full p-8 text-center card text-sm text-zinc-500">Nenhum ativo neste filtro.</div>`;
-
+    const m = s.met[a.ticker]; const p = s.peso(a.ticker); const rf = a.classe === 'Renda Fixa';
+    const varDia = a.variacaoDia != null && !rf ? `<span class="${a.variacaoDia >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(a.variacaoDia, true)} hoje</span>` : '';
+    return `<button type="button" data-noticias="${esc(a.ticker)}" class="w-full text-left card p-3.5 flex items-center gap-3">
+      ${avatar(a)}
+      <span class="flex-1 min-w-0">
+        <span class="flex items-center justify-between gap-2"><span class="font-bold">${esc(a.ticker.replace(/^RF-/, ''))}</span><span class="font-bold">${fmtBRL0(m.valorAtual)}</span></span>
+        <span class="flex items-center justify-between gap-2 text-[11px] text-zinc-500 mt-0.5"><span class="truncate">${rf ? esc(a.nome) : `${fmtQtd(m.qtd)} un • PM ${fmtBRL(m.pm)}`}</span><span class="shrink-0 font-semibold ${m.varPct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(m.varPct, true)}</span></span>
+        <span class="flex items-center gap-2 mt-1.5"><span class="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800"><span class="block h-full rounded-full" style="width:${(p / maxPeso * 100).toFixed(0)}%;background:${p > state.aporte.limiteAtivo ? '#f43f5e' : CORES_CLASSE[a.classe]}"></span></span><span class="text-[10px] text-zinc-500 w-9 text-right">${p.toFixed(1)}%</span></span>
+        <span class="flex justify-between text-[10px] text-zinc-500 mt-1"><span>${varDia}</span><span class="text-emerald-500 font-semibold">${fmtBRL(m.rendaMensal)}/mês</span></span>
+      </span>
+    </button>`;
+  }).join('') : '<p class="sub text-center py-8">Nenhum ativo neste filtro.</p>';
   const tr = [...tradesOrdenados()].reverse();
   $('lista-trades').innerHTML = tr.length ? tr.map(t => `
-    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs">
-      <div class="min-w-0"><span class="chip ${t.tipo === 'V' ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${t.tipo === 'V' ? 'Venda' : 'Compra'}</span>
-      <strong class="ml-1">${esc(t.ticker)}</strong> <span class="text-zinc-500">${t.inicial ? 'posição inicial' : fmtD(t.data)}</span></div>
-      <div class="flex items-center gap-2.5 shrink-0"><span>${fmtQtd(t.qtd)} × ${fmtPreco(t.preco)}</span>
-      <button type="button" data-del-trade="${esc(t.id)}" class="text-rose-500 p-1" title="Apagar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
-    </div>`).join('') : '<p class="sub py-4 text-center">Nenhuma movimentação.</p>';
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl tile text-xs">
+      <div class="min-w-0"><span class="chip ${t.tipo === 'V' ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${t.tipo === 'V' ? 'V' : 'C'}</span> <strong>${esc(t.ticker)}</strong> <span class="text-zinc-500">${t.inicial ? 'inicial' : fmtD(t.data)}</span></div>
+      <div class="flex items-center gap-2 shrink-0"><span>${fmtQtd(t.qtd)} × ${fmtPreco(t.preco)}</span><button type="button" data-del-trade="${esc(t.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
+    </div>`).join('') : '<p class="sub text-center py-4">Nenhuma.</p>';
+  renderRadar(s);
+}
+function renderRadar(s) {
+  $('radar-lista').innerHTML = state.radar.map(r => { const rf = r.classe === 'Renda Fixa'; return `
+    <div class="flex items-center gap-3 p-3 rounded-2xl tile">
+      ${avatar(r)}
+      <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><strong>${esc(r.ticker.replace(/^TESOURO-/, 'Tesouro '))}</strong><span class="font-bold">${rf ? esc(rotuloRF(r.rf)) : fmtPreco(r.cotacao)}</span></div>
+      <p class="text-[11px] text-zinc-500 truncate">${rf ? '' : `DY ${fmtPct1(r.dy12m)}${r.pvp ? ' • P/VP ' + num(r.pvp).toFixed(2) : ''} • `}${esc(r.nota || r.exposicao)}</p></div>
+      <div class="flex flex-col gap-1">${rf ? '' : `<button type="button" data-noticias="${esc(r.ticker)}" class="text-violet-500 p-1"><i data-lucide="info" class="w-4 h-4"></i></button>`}<button type="button" data-radar-edit="${esc(r.ticker)}" class="text-zinc-500 p-1"><i data-lucide="pencil" class="w-4 h-4"></i></button></div>
+    </div>`; }).join('');
 }
 function rotuloRF(rf) { const r = rf || {}; const t = num(r.taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); return r.indexador === 'CDI' ? `${t}% do CDI` : r.indexador === 'IPCA' ? `IPCA + ${t}%` : r.indexador === 'PRE' ? `Pré ${t}%` : `Selic + ${t}%`; }
 
 // ---------------- AGENDA ----------------
 function renderAgenda(s) {
-  $('ag-kpi-fii').textContent = fmtBRL(s.rendaF);
-  $('ag-kpi-ano').textContent = fmtBRL(s.renda * 12);
   const ate30 = iso(addDias(hoje(), 30));
-  const prox = eventos(hojeISO(), ate30).filter(e => e.dataPgto && e.dataPgto >= hojeISO() && e.dataPgto <= ate30);
-  $('ag-kpi-30').textContent = fmtBRL(prox.reduce((a, e) => a + e.valor, 0));
+  $('ag-kpi-30').textContent = fmtBRL0(eventos(hojeISO(), ate30).filter(e => e.dataPgto && e.dataPgto >= hojeISO() && e.dataPgto <= ate30).reduce((a, e) => a + e.valor, 0));
   const ano = String(hoje().getFullYear());
-  $('ag-kpi-rec').textContent = fmtBRL(state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || p.mes || '').startsWith(ano)).reduce((a, p) => a + num(p.valor), 0));
-
-  const pend = pendentesConfirmar();
-  $('ag-pendentes').innerHTML = pend.length ? `
-    <div class="card space-y-3 border-emerald-500/40">
-      <div><h3 class="h3">Pagamentos só estimados</h3><p class="sub">Estes ainda não apareceram em nenhuma fonte oficial. Os anunciados entram sozinhos como recebidos.</p></div>
-      ${pend.map(e => `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
-        <div><strong>${esc(e.ticker)}</strong> <span class="text-zinc-500">pago ${fmtDc(e.dataPgto)} • ${e.fonte === 'regra' ? 'estimado' : 'anunciado'}</span></div>
-        <div class="flex items-center gap-2"><strong class="text-emerald-500">${fmtBRL(e.valor)}</strong>
-        <button type="button" class="btn-ok px-3 py-1.5" data-confirmar="${esc(e.ticker)}|${e.dataPgto}|${e.valor.toFixed(2)}">Recebi</button></div></div>`).join('')}
-    </div>` : '';
-
+  $('ag-kpi-rec').textContent = fmtBRL0(state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || p.mes || '').startsWith(ano)).reduce((a, p) => a + num(p.valor), 0));
+  const pend = pendentesConfirmar().filter(e => e.fonte === 'regra');
+  $('ag-pendentes').innerHTML = pend.length ? `<div class="card p-4 space-y-2"><p class="text-xs font-semibold">Sem confirmação oficial</p>${pend.map(e => `<div class="flex items-center justify-between text-xs"><span><strong>${esc(e.ticker)}</strong> ${fmtDc(e.dataPgto)}</span><button type="button" class="btn-ok px-3 py-1.5" data-confirmar="${esc(e.ticker)}|${e.dataPgto}|${e.valor.toFixed(2)}">Recebi ${fmtBRL(e.valor)}</button></div>`).join('')}</div>` : '';
   const itens = linhaDoTempo(90);
-  if (!itens.length) { $('ag-timeline').innerHTML = '<p class="sub">Sem eventos. Defina regras de data nos ativos (Carteira → Editar) ou lance anúncios.</p>'; }
-  else {
-    const grupos = {}; itens.forEach(i => (grupos[ym(i.data)] = grupos[ym(i.data)] || []).push(i));
-    $('ag-timeline').innerHTML = Object.entries(grupos).map(([m, its]) => {
-      const tot = its.filter(i => i.tipo === 'pgto').reduce((a, i) => a + i.e.valor, 0);
-      const porDia = {}; its.forEach(i => (porDia[i.data] = porDia[i.data] || []).push(i));
-      return `<div class="space-y-2"><div class="flex items-center justify-between text-xs font-bold pt-1"><span class="uppercase tracking-wide text-zinc-500">${fmtMes(m)}</span><span class="text-emerald-500">${fmtBRL(tot)} a receber</span></div>
-        ${Object.entries(porDia).map(([d, li]) => `<div class="flex gap-3"><div class="w-11 shrink-0 text-center pt-2"><p class="text-[10px] uppercase text-zinc-500">${DIAS[parseISO(d).getDay()]}</p><p class="text-lg font-bold leading-none">${parseISO(d).getDate()}</p></div><div class="flex-1 space-y-1.5 min-w-0">${itensTimelineHTML(li, false)}</div></div>`).join('')}
-      </div>`;
-    }).join('');
-  }
-
-  // Gráfico recebidos
-  const porMes = {};
-  state.proventos.filter(p => p.status === 'recebido').forEach(p => { const k = p.mes || ym(p.dataPgto); if (k) porMes[k] = (porMes[k] || 0) + num(p.valor); });
-  const meses = Object.keys(porMes).sort().slice(-18);
+  const porDia = {}; itens.forEach(i => (porDia[i.data] = porDia[i.data] || []).push(i));
+  $('ag-timeline').innerHTML = Object.keys(porDia).length ? Object.entries(porDia).map(([d, li]) => `<div class="flex gap-3"><div class="w-11 shrink-0 text-center pt-1.5"><p class="text-[10px] uppercase text-zinc-500">${DIAS[parseISO(d).getDay()]}</p><p class="text-lg font-bold leading-none">${parseISO(d).getDate()}</p><p class="text-[10px] text-zinc-500">${MESES[parseISO(d).getMonth()]}</p></div><div class="flex-1 space-y-1.5 min-w-0">${itensTimelineHTML(li)}</div></div>`).join('') : '<p class="sub">Sem eventos.</p>';
+  const porMes = {}; state.proventos.filter(p => p.status === 'recebido').forEach(p => { const k = p.mes || ym(p.dataPgto); if (k) porMes[k] = (porMes[k] || 0) + num(p.valor); });
+  const meses = Object.keys(porMes).sort().slice(-12);
   if (charts.div) charts.div.destroy();
-  charts.div = new Chart($('chart-dividendos'), { type: 'bar', data: { labels: meses.length ? meses.map(fmtMes) : ['Sem dados'], datasets: [{ data: meses.length ? meses.map(m => porMes[m]) : [0], backgroundColor: '#10b981', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL(c.raw) } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' } }, x: { grid: { display: false } } } } });
-
-  const hist = state.proventos.filter(p => p.status === 'recebido' || (p.status === 'anunciado' && p.fonte !== 'api'))
-    .sort((a, b) => (b.dataPgto || b.mes || '').localeCompare(a.dataPgto || a.mes || ''));
-  $('historico-prov').innerHTML = hist.length ? hist.map(p => `
-    <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs">
-      <div><span class="chip ${p.status === 'recebido' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${p.status === 'recebido' ? (p.auto ? 'Automático' : 'Recebido') : 'Anúncio'}</span>
-      <strong class="ml-1">${esc(p.ticker)}</strong> <span class="text-zinc-500">${p.status === 'recebido' ? (p.dataPgto ? fmtD(p.dataPgto) : fmtMes(p.mes)) : `com ${fmtDc(p.dataCom)} • pg ${fmtDc(p.dataPgto)}`}</span></div>
-      <div class="flex items-center gap-2.5"><strong class="${p.status === 'recebido' ? 'text-emerald-500' : ''}">${p.status === 'recebido' ? fmtBRL(p.valor) : 'R$ ' + num(p.porCota).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) + '/cota'}</strong>
-      <button type="button" data-del-prov="${esc(p.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>
-    </div>`).join('') : '<p class="sub py-6 text-center">Nada lançado ainda.</p>';
+  charts.div = new Chart($('chart-dividendos'), { type: 'bar', data: { labels: meses.length ? meses.map(fmtMes) : ['—'], datasets: [{ data: meses.length ? meses.map(m => porMes[m]) : [0], backgroundColor: '#10b981', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL(c.raw) } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : 'R$' + v } }, x: { grid: { display: false } } } } });
+  const hist = state.proventos.filter(p => p.status === 'recebido').sort((a, b) => (b.dataPgto || b.mes || '').localeCompare(a.dataPgto || a.mes || ''));
+  $('historico-prov').innerHTML = hist.length ? hist.map(p => `<div class="flex items-center justify-between p-2.5 rounded-xl tile text-xs"><span><strong>${esc(p.ticker)}</strong> <span class="text-zinc-500">${p.dataPgto ? fmtD(p.dataPgto) : fmtMes(p.mes)}${p.auto ? ' • auto' : ''}</span></span><span class="flex items-center gap-2"><strong class="text-emerald-500">${fmtBRL(p.valor)}</strong><button type="button" data-del-prov="${esc(p.id)}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></span></div>`).join('') : '<p class="sub">Nada ainda.</p>';
 }
 
-// ---------------- DECISÃO ----------------
-function infoAtivo(t) { return state.assets.find(a => a.ticker === t) || state.radar.find(r => r.ticker === t); }
+// ---------------- METAS ----------------
+function renderMetas(s) {
+  const mr = $('meta-renda'); if (document.activeElement !== mr) mr.value = num(state.metaRenda) || 3000;
+  $('lbl-meta-renda').textContent = fmtBRL0(num(state.metaRenda) || 3000) + '/mês';
+  const sa = $('sim-aporte'); if (!sa.dataset.init) { sa.value = Math.min(15000, Math.max(200, num(state.aporte.valor))); sa.dataset.init = 1; }
+  ['acoes', 'fiis', 'rf'].forEach(k => { $('range-meta-' + k).value = state.metas[k]; $('lbl-meta-' + k).textContent = state.metas[k] + '%'; });
+  const soma = state.metas.acoes + state.metas.fiis + state.metas.rf;
+  $('meta-soma').textContent = `${soma}%`; $('meta-soma').className = 'text-xs font-bold ' + (soma === 100 ? 'text-emerald-500' : 'text-amber-500');
+  document.querySelectorAll('.perfil-btn').forEach(b => { b.className = 'perfil-btn py-2 rounded-2xl text-xs font-semibold ' + (b.dataset.perfil === state.perfil ? 'bg-violet-600 text-white' : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300'); });
+  const p = { inicial: s.totalAtual, aporte: num(sa.value), anos: 25, taxa: num($('sim-taxa').value), meta: num(state.metaRenda) || 3000, cresc: num($('sim-cresc').value), ipca: Math.min(10, Math.max(2, num(state.macro.ipca) || 4.5)), real: $('sim-real').checked, reinvestir: true, dy: Math.max(6, Math.min(14, s.dy || 10)) };
+  $('lbl-sim-aporte').textContent = fmtBRL0(p.aporte) + '/mês'; $('lbl-sim-taxa').textContent = fmtPct1(p.taxa) + ' a.a.'; $('lbl-sim-cresc').textContent = fmtPct1(p.cresc);
+  const cen = [['Pessimista', simular({ ...p, taxa: p.taxa - 2.5 }), 'text-rose-500'], ['Base', simular(p), 'text-violet-500'], ['Otimista', simular({ ...p, taxa: p.taxa + 2.5 }), 'text-emerald-500']];
+  const quando = r => r.mesMeta === null ? '25a+' : r.mesMeta === 0 ? 'já!' : `${Math.floor(r.mesMeta / 12)}a ${r.mesMeta % 12}m`;
+  $('meta-resultado').innerHTML = cen.map(([n, r, c]) => `<div class="card p-3 text-center"><p class="text-[10px] text-zinc-500">${n}</p><p class="text-xl font-bold ${c}">${quando(r)}</p><p class="text-[10px] text-zinc-500">até a meta</p></div>`).join('');
+  const base = cen[1][1];
+  if (charts.pr) charts.pr.destroy();
+  charts.pr = new Chart($('chart-proj-renda'), { type: 'bar', data: { labels: base.lab, datasets: [{ data: base.ren, backgroundColor: base.ren.map(v => v >= p.meta ? '#10b981' : '#8b5cf6'), borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL0(c.raw) + '/mês' } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : (v / 1000).toFixed(0) + 'k' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 9 } } } } });
+  if (charts.pp) charts.pp.destroy();
+  charts.pp = new Chart($('chart-proj-pat'), { type: 'line', data: { labels: base.lab, datasets: [
+    { label: 'Otimista', data: cen[2][1].pat, borderColor: '#10b981', borderDash: [4, 4], pointRadius: 0, tension: .3 },
+    { label: 'Base', data: base.pat, borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.18)', fill: true, pointRadius: 0, tension: .3 },
+    { label: 'Pessimista', data: cen[0][1].pat, borderColor: '#f43f5e', borderDash: [4, 4], pointRadius: 0, tension: .3 },
+    { label: 'Do bolso', data: base.apo, borderColor: '#71717a', borderDash: [2, 4], pointRadius: 0 }
+  ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtBRL0(c.raw)}` } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : (v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : (v / 1e3).toFixed(0) + 'k') } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 9 } } } } });
+  const fundos = state.assets.filter(a => isFundo(a.classe) && num(a.ultimoDiv) > 0 && s.met[a.ticker].qtd > 0 && num(a.cotacao) > 0);
+  $('magic').innerHTML = fundos.length ? fundos.map(f => { const mg = Math.ceil(f.cotacao / f.ultimoDiv); const q = s.met[f.ticker].qtd; const falta = Math.max(0, mg - q); return `
+    <div class="text-xs"><div class="flex justify-between mb-1"><strong>${esc(f.ticker)}</strong><span class="${falta ? 'text-zinc-500' : 'text-emerald-500 font-semibold'}">${falta ? `faltam ${fmtQtd(falta)} cotas` : 'ativa'}</span></div>
+    <div class="h-2 rounded-full bg-zinc-200 dark:bg-zinc-800"><div class="h-full rounded-full ${falta ? 'bg-violet-500' : 'bg-emerald-500'}" style="width:${Math.min(100, q / mg * 100).toFixed(1)}%"></div></div></div>`; }).join('') : '<p class="sub">Sem fundos com provento.</p>';
+}
 
+function tempoRel(ms) { if (!ms) return 'nunca'; const m = Math.round((Date.now() - ms) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; return `há ${Math.round(h / 24)} d`; }
+function renderHeader() {
+  const p = [mercado && mercado.geradoEm ? 'Mercado ' + tempoRel(Date.parse(mercado.geradoEm)) : 'Sem dados de mercado'];
+  p.push(!ghToken ? 'só neste aparelho' : sync.estado === 'ok' ? 'sincronizado' : sync.estado === 'erro' ? 'erro de sincronização' : 'sincronizando');
+  $('header-status').textContent = p.join(' • ');
+}
+function badgeCor(tipo) { return tipo === 'warn' ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300' : tipo === 'bad' ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300' : tipo === 'good' ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-sky-500/10 border-sky-500/25 text-sky-700 dark:text-sky-300'; }
+function infoAtivo(t) { return state.assets.find(a => a.ticker === t) || state.radar.find(r => r.ticker === t); }
 function candidatos(chave, s) {
   const classes = chave === 'acoes' ? ['Ação'] : chave === 'fiis' ? ['FII/Fiagro', 'FI-Infra'] : ['Renda Fixa'];
   const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
@@ -1484,7 +1340,6 @@ function candidatos(chave, s) {
   ok.sort((x, y) => y.score - x.score);
   return { ok, bloq };
 }
-
 function montarRec(c, valor, s, chave) {
   const a = c.a; const rf = a.classe === 'Renda Fixa';
   const preco = rf ? 1 : num(a.cotacao);
@@ -1509,7 +1364,6 @@ function montarRec(c, valor, s, chave) {
   }
   return { ticker: a.ticker, nome: a.nome, classe: a.classe, origem: c.origem, cotas, preco, total, novoPM, renda, motivo, chave };
 }
-
 function planoAporte(s, valor) {
   const tot = s.totalAtual + valor;
   const atual = { acoes: s.porClasse['Ação'], fiis: s.porClasse['FII/Fiagro'] + s.porClasse['FI-Infra'], rf: s.porClasse['Renda Fixa'] };
@@ -1537,82 +1391,6 @@ function planoAporte(s, valor) {
   const usado = recs.reduce((a, r) => a + r.total, 0);
   return { alloc, recs, sobra: Math.max(0, valor - usado), bloqueados: [...new Set(bloqueados)] };
 }
-
-function renderDecisao(s) {
-  const c = state.caixa;
-  ['renda', 'gastos', 'reserva', 'meses'].forEach(k => { const el = $('fc-' + k); if (document.activeElement !== el) el.value = c[k] || ''; });
-  const sobra = num(c.renda) - num(c.gastos); const alvo = num(c.gastos) * num(c.meses); const falta = Math.max(0, alvo - num(c.reserva));
-  const paraReserva = falta > 0 ? Math.min(falta, Math.max(0, sobra) * 0.5) : 0;
-  const sugerido = Math.max(0, sobra - paraReserva);
-  const st = $('fc-status');
-  if (num(c.renda) <= 0) { st.className = 'chip bg-zinc-500/15 text-zinc-500'; st.textContent = 'preencha'; $('fc-resultado').innerHTML = 'Informe renda e gastos para o app calcular a sobra mensal e quanto vai para reserva antes do aporte.'; }
-  else {
-    st.className = 'chip ' + (sobra > 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'); st.textContent = sobra > 0 ? `sobra ${fmtPct1(sobra / num(c.renda) * 100)}` : 'no vermelho';
-    $('fc-resultado').innerHTML = `Sobra do mês: <strong>${fmtBRL(sobra)}</strong>. ` + (falta > 0 ? `Faltam ${fmtBRL(falta)} para a reserva de ${c.meses} meses; metade da sobra vai para ela (<strong>${fmtBRL(paraReserva)}</strong>). ` : 'Reserva completa. ') + `Aporte sugerido: <strong class="text-emerald-500">${fmtBRL(sugerido)}</strong>.`;
-  }
-  $('btn-usar-sobra').dataset.valor = Math.round(sugerido);
-  const fa = state.fluxoAuto;
-  if (fa) {
-    const nomesM = (fa.meses || []).map(m => fmtMes(m.mes)).join(', ');
-    $('fc-resultado').innerHTML += `<div class="mt-2 pt-2 border-t border-zinc-200 dark:border-iosborder text-zinc-500">${c.auto === false ? 'Você está usando valores manuais.' : 'Preenchido sozinho pelas suas contas (Open Finance).'} Média de ${esc(nomesM)}: entradas ${fmtBRL(fa.mediaEntradas)}, saídas ${fmtBRL(fa.mediaSaidas)}; saldo em conta ${fmtBRL(fa.saldoContas)}. Fatura do cartão e transferências entre contas suas não contam em dobro.${c.auto === false ? ' <button type="button" id="btn-fc-auto" class="text-violet-500 font-semibold">Voltar ao automático</button>' : ''}</div>`;
-  }
-
-  const inp = $('input-aporte'); if (document.activeElement !== inp) inp.value = state.aporte.valor;
-  ['acoes', 'fiis', 'rf'].forEach(k => { $('range-meta-' + k).value = state.metas[k]; $('lbl-meta-' + k).textContent = state.metas[k] + '%'; });
-  const soma = state.metas.acoes + state.metas.fiis + state.metas.rf;
-  $('meta-soma').textContent = `Total: ${soma}%`; $('meta-soma').className = soma === 100 ? 'font-bold text-emerald-500' : 'font-bold text-amber-500';
-  document.querySelectorAll('.perfil-btn').forEach(b => { b.className = 'perfil-btn py-2.5 px-2 rounded-2xl border text-xs font-semibold transition ' + (b.dataset.perfil === state.perfil ? 'border-violet-500 bg-violet-600 text-white' : 'border-zinc-200 dark:border-iosborder bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300'); });
-  $('perfil-desc').textContent = PROFILES[state.perfil].desc;
-
-  const prox = proximoAporteISO();
-  $('plano-titulo').textContent = `Plano para ${fmtDs(prox)}`;
-  const valor = Math.max(50, num(state.aporte.valor));
-  const plano = planoAporte(s, valor);
-  $('plano-sub').textContent = `${fmtBRL(valor)} divididos pelo que falta para cada classe chegar à meta, sem passar de ${state.aporte.limiteAtivo}% por ativo e ${state.aporte.limiteExposicao}% por exposição.`;
-  const nomes = { acoes: 'Ações', fiis: 'FIIs/Infra', rf: 'Renda Fixa' };
-  $('plano-classes').innerHTML = ['acoes', 'fiis', 'rf'].map(k => `<div class="tile p-2.5"><span class="text-[10px] text-zinc-500 block">${nomes[k]}</span><strong>${fmtBRL0(plano.alloc[k])}</strong></div>`).join('');
-  $('plano-cards').innerHTML = plano.recs.length ? plano.recs.map(r => `
-    <div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-iosborder space-y-2.5">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div><div class="flex items-center gap-2"><span class="text-sm font-bold">${esc(r.ticker)}</span><span class="chip ${r.origem === 'radar' ? 'bg-sky-500/15 text-sky-500' : 'bg-emerald-500/15 text-emerald-500'}">${r.origem === 'radar' ? 'Diversificar' : 'Reforçar'}</span></div>
-        <p class="text-xs text-zinc-500">${esc(r.nome)} • ${esc(r.classe)}</p></div>
-        <div class="text-right"><p class="text-sm font-bold text-violet-500">${fmtBRL(r.total)}</p><p class="text-[11px] text-emerald-500 font-semibold">+${fmtBRL(r.renda)}/mês</p></div>
-      </div>
-      <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${r.motivo}</p>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <span class="text-[11px] text-zinc-500">${r.classe === 'Renda Fixa' ? 'Aplicação direta' : `${r.cotas} un × ${fmtPreco(r.preco)}`}${r.novoPM ? ` • novo PM ${fmtBRL(r.novoPM)}` : ''}</span>
-        <button type="button" data-registrar="${esc(r.ticker)}|${r.cotas}|${r.preco}" class="btn-pri px-3 py-1.5">Registrar compra</button>
-      </div>
-    </div>`).join('') + (plano.sobra >= 1 ? `<p class="text-[11px] text-zinc-500">Sobra por arredondamento de cotas: ${fmtBRL(plano.sobra)} (fica em caixa ou vai para o Tesouro Selic).</p>` : '')
-    : '<p class="sub">Sem candidatos. Confira as metas, os limites e se os ativos têm cotação.</p>';
-  $('plano-bloqueados').innerHTML = plano.bloqueados.length ? `<strong>Fora deste aporte pelos limites:</strong> ${plano.bloqueados.map(esc).join(' • ')}` : '';
-
-  $('termometro').innerHTML = state.assets.filter(a => a.classe !== 'Renda Fixa' && s.met[a.ticker].qtd > 0).map(a => {
-    const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const pe = s.pesoExp[a.exposicao] || 0;
-    let v, b;
-    if (peso > state.aporte.limiteAtivo) { v = `Concentrado (${peso.toFixed(1)}%), aguardar`; b = 'bg-rose-500/15 text-rose-500'; }
-    else if (pe > state.aporte.limiteExposicao) { v = `${a.exposicao} acima do limite`; b = 'bg-rose-500/15 text-rose-500'; }
-    else if (m.varPct < -1) { v = 'Abaixo do PM, baixa custo'; b = 'bg-emerald-500/15 text-emerald-500'; }
-    else if (m.varPct <= 5) { v = 'Perto do PM, neutro'; b = 'bg-sky-500/15 text-sky-500'; }
-    else { v = 'Acima do PM'; b = 'bg-amber-500/15 text-amber-500'; }
-    return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 tile text-xs"><div><strong>${esc(a.ticker)}</strong><span class="text-zinc-500 ml-1.5">PM ${fmtBRL(m.pm)} → ${fmtPreco(a.cotacao)} (${fmtPct(m.varPct, true)})</span></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${b}">${esc(v)}</span></div>`;
-  }).join('') || '<p class="sub">Sem posições em renda variável.</p>';
-
-  $('radar-lista').innerHTML = state.radar.map(r => {
-    const tem = state.assets.some(a => a.ticker === r.ticker); const rf = r.classe === 'Renda Fixa';
-    return `<div class="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-iosborder flex flex-col justify-between gap-3">
-      <div class="space-y-1.5"><div class="flex items-start justify-between gap-2">
-        <div><span class="font-bold text-sm">${esc(r.ticker)}</span><span class="chip ml-1.5 bg-violet-500/15 text-violet-400">${esc(r.classe)}</span>${tem ? '<span class="chip ml-1 bg-emerald-500/15 text-emerald-500">na carteira</span>' : ''}<p class="text-xs text-zinc-500">${esc(r.nome)} • ${esc(r.exposicao)}</p></div>
-        <div class="text-right">${rf ? `<p class="text-sm font-bold">${esc(rotuloRF(r.rf))}</p><p class="text-[11px] text-emerald-500 font-semibold">≈ ${fmtPct1(taxaRFAnual(r.rf) * 100)} a.a.</p>` : `<p class="text-sm font-bold">${fmtPreco(r.cotacao)}</p><p class="text-[11px] font-semibold text-emerald-500">DY ${fmtPct(r.dy12m)}</p>`}</div>
-      </div><p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${esc(r.nota)}</p></div>
-      <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-2 border-t border-zinc-200 dark:border-iosborder">
-        <span>${r.pvp ? `P/VP <strong>${r.pvp.toFixed(2)}</strong> • ` : ''}${r.cotacaoEm ? 'cot. ' + tempoRel(new Date(r.cotacaoEm).getTime()) : rf ? (r.tesouroInfo ? `Tesouro ${fmtDc(r.tesouroInfo.data)}` : 'taxa de referência') : 'cot. de referência'}</span>
-        <span class="flex gap-1.5">${rf ? '' : `<button type="button" data-noticias="${esc(r.ticker)}" class="btn px-3 py-1.5">Detalhes</button>`}<button type="button" data-radar-edit="${esc(r.ticker)}" class="btn px-3 py-1.5">Editar</button></span>
-      </div></div>`;
-  }).join('');
-}
-
-// ---------------- FUTURO ----------------
 function simular({ inicial, aporte, anos, taxa, dy, reinvestir, cresc, ipca, real, meta }) {
   const tm = Math.pow(1 + taxa / 100, 1 / 12) - 1, td = dy / 100 / 12, tc = Math.max(0, tm - td), infl = Math.pow(1 + ipca / 100, 1 / 12);
   let saldo = inicial, aportado = inicial, ap = aporte, mesMeta = null, defl = 1;
@@ -1626,37 +1404,233 @@ function simular({ inicial, aporte, anos, taxa, dy, reinvestir, cresc, ipca, rea
   }
   return { lab, pat, apo, ren, mesMeta, saldo: saldo / defl, aportado: aportado / defl, renda: saldo * td / defl };
 }
-function renderFuturo(s) {
-  const sa = $('sim-aporte'); if (!sa.dataset.init) { sa.value = Math.min(15000, Math.max(200, num(state.aporte.valor))); sa.dataset.init = 1; $('sim-ipca').value = Math.min(10, Math.max(2, Math.round(num(state.macro.ipca) * 4) / 4)); }
-  const p = { inicial: s.totalAtual, aporte: num(sa.value), anos: num($('sim-anos').value), taxa: num($('sim-taxa').value), meta: num($('sim-meta').value), cresc: num($('sim-cresc').value), ipca: num($('sim-ipca').value), real: $('sim-real').checked, reinvestir: $('sim-reinvestir').checked, dy: Math.max(6, Math.min(14, s.dy || 10)) };
-  $('lbl-sim-aporte').textContent = fmtBRL0(p.aporte); $('lbl-sim-anos').textContent = `${p.anos} ${p.anos === 1 ? 'ano' : 'anos'}`;
-  $('lbl-sim-taxa').textContent = fmtPct1(p.taxa) + ' a.a.'; $('lbl-sim-meta').textContent = fmtBRL0(p.meta) + '/mês';
-  $('lbl-sim-cresc').textContent = fmtPct1(p.cresc); $('lbl-sim-ipca').textContent = fmtPct(p.ipca) + ' a.a.';
-  const base = simular(p), pess = simular({ ...p, taxa: p.taxa - 2.5 }), oti = simular({ ...p, taxa: p.taxa + 2.5 });
-  const quando = r => r.mesMeta === null ? 'não atinge' : r.mesMeta === 0 ? 'já atingida' : `${Math.floor(r.mesMeta / 12)}a ${r.mesMeta % 12}m`;
-  $('sim-cenarios').innerHTML = [['Pessimista', pess, p.taxa - 2.5, 'text-rose-500'], ['Base', base, p.taxa, 'text-violet-500'], ['Otimista', oti, p.taxa + 2.5, 'text-emerald-500']].map(([n, r, t, c]) => `
-    <div class="tile p-3"><p class="text-[10px] text-zinc-500">${n} (${fmtPct1(t)})</p><p class="font-bold ${c}">Meta: ${quando(r)}</p><p class="text-[11px] text-zinc-500">${fmtBRL0(r.renda)}/mês</p></div>`).join('');
-  $('sim-kpi-pat').textContent = fmtBRL(base.saldo); $('sim-kpi-juros').textContent = `+ ${fmtBRL(Math.max(0, base.saldo - base.aportado))} de rendimentos`;
-  $('sim-kpi-renda').textContent = fmtBRL(base.renda) + '/mês'; $('sim-kpi-dy').textContent = `DY médio usado: ${fmtPct1(p.dy)} a.a.${p.real ? ' • em reais de hoje' : ''}`;
-  $('sim-kpi-aport').textContent = fmtBRL(base.aportado);
-  $('sim-unid').textContent = p.real ? `Valores em reais de hoje (inflação de ${fmtPct(p.ipca)} a.a.)` : 'Valores nominais';
-  if (charts.pp) charts.pp.destroy();
-  charts.pp = new Chart($('chart-proj-pat'), { type: 'line', data: { labels: base.lab, datasets: [
-    { label: 'Otimista', data: oti.pat, borderColor: '#10b981', borderDash: [4, 4], pointRadius: 0, fill: false, tension: .3 },
-    { label: 'Base', data: base.pat, borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.18)', fill: true, tension: .3, pointRadius: 0 },
-    { label: 'Pessimista', data: pess.pat, borderColor: '#f43f5e', borderDash: [4, 4], pointRadius: 0, fill: false, tension: .3 },
-    { label: 'Aportado', data: base.apo, borderColor: '#71717a', borderDash: [2, 4], pointRadius: 0, fill: false }
-  ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtBRL0(c.raw)}` } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : (v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : (v / 1e3).toFixed(0) + 'k') } }, x: { grid: { display: false } } } } });
-  if (charts.pr) charts.pr.destroy();
-  charts.pr = new Chart($('chart-proj-renda'), { type: 'bar', data: { labels: base.lab, datasets: [{ data: base.ren, backgroundColor: base.ren.map(v => v >= p.meta ? '#10b981' : '#8b5cf6'), borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL0(c.raw) + '/mês' } } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' } }, x: { grid: { display: false } } } } });
 
-  const fundos = state.assets.filter(a => isFundo(a.classe) && num(a.ultimoDiv) > 0 && s.met[a.ticker].qtd > 0 && num(a.cotacao) > 0);
-  $('magic').innerHTML = fundos.length ? fundos.map(f => {
-    const mg = Math.ceil(f.cotacao / f.ultimoDiv); const q = s.met[f.ticker].qtd; const pct = Math.min(100, q / mg * 100); const falta = Math.max(0, mg - q);
-    return `<div class="p-3.5 tile space-y-2 text-xs"><div class="flex items-center justify-between"><strong class="text-sm">${esc(f.ticker)}</strong><span class="font-semibold ${falta ? 'text-violet-400' : 'text-emerald-500'}">${falta ? `Faltam ${fmtQtd(falta)} cotas (${fmtBRL0(falta * f.cotacao)})` : 'Bola de neve ativa'}</span></div>
-      <div class="w-full h-2 rounded-full bg-zinc-300 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${falta ? 'bg-violet-500' : 'bg-emerald-500'}" style="width:${pct.toFixed(1)}%"></div></div>
-      <div class="flex justify-between text-[11px] text-zinc-500"><span>Você tem ${fmtQtd(q)}</span><span>Número mágico: ${mg}</span></div></div>`;
-  }).join('') : '<p class="sub">Cadastre FIIs/FI-Infra com o último provento por cota.</p>';
+// =====================================================================
+// ASSISTENTE DE IA (Gemini) — contexto completo do app, plano, ações e memória
+// =====================================================================
+const IA = { modeloPadrao: 'gemini-4-neon' };
+const lerLS = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+const gravarLS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* cheio */ } };
+let iaKey = lerLS('carteirapro_gemini', '');
+let iaModelo = lerLS('carteirapro_gemini_modelo', IA.modeloPadrao);
+let iaWeb = lerLS('carteirapro_gemini_web', '1') === '1';
+let chat = []; try { chat = JSON.parse(lerLS('carteirapro_chat', '[]')) || []; } catch (e) { chat = []; }
+let iaOcupada = false;
+function salvarChat() { gravarLS('carteirapro_chat', JSON.stringify(chat.slice(-40))); }
+function ultimoPlano() { return (state.planosIA || []).slice(-1)[0] || null; }
+
+function historicoAportes() {
+  const porMes = {};
+  state.trades.filter(t => !t.inicial && t.data >= iso(addDias(hoje(), -400))).forEach(t => {
+    const k = ym(t.data); const m = porMes[k] || (porMes[k] = { mes: k, compras: {}, vendas: {}, total: 0 });
+    const v = num(t.qtd) * num(t.preco); const alvo = t.tipo === 'V' ? m.vendas : m.compras;
+    alvo[t.ticker] = round2((alvo[t.ticker] || 0) + v); if (t.tipo !== 'V') m.total = round2(m.total + v);
+  });
+  return Object.values(porMes).sort((a, b) => a.mes.localeCompare(b.mes));
+}
+function planosAnteriores() {
+  return (state.planosIA || []).slice(-4).map(p => {
+    const depois = state.trades.filter(t => !t.inicial && t.tipo !== 'V' && t.data >= iso(new Date(p.em)).slice(0, 10));
+    return { em: iso(new Date(p.em)), valor: p.valor, recomendou: (p.plano.compras || []).map(c => `${c.ticker} ${fmtPreco(c.valor)}`),
+      seguido: (p.plano.compras || []).filter(c => depois.some(t => t.ticker === c.ticker)).map(c => c.ticker) };
+  });
+}
+function contextoIA(valor) {
+  const s = resumo(); const pct = v => round2(v);
+  const proxEv = eventos(hojeISO(), iso(addDias(hoje(), 60)));
+  const carteira = state.assets.filter(a => s.met[a.ticker].valorAtual > 0).map(a => {
+    const m = s.met[a.ticker]; const x = mercado && mercado.ativos[a.ticker] || {};
+    return { ticker: a.ticker, nome: a.nome, classe: a.classe, exposicao: a.exposicao, qtd: m.qtd, precoMedio: round2(m.pm), cotacao: a.classe === 'Renda Fixa' ? null : a.cotacao,
+      variacaoDia: a.variacaoDia ?? null, valor: round2(m.valorAtual), pesoPct: pct(s.peso(a.ticker)), resultadoPct: pct(m.varPct), rendaMensal: round2(m.rendaMensal),
+      dy12m: a.dy12m || null, pvp: a.pvp || null, vpCota: x.vpCota || null, ultimoProvento: x.ultimoProvento || null, rf: a.rf || null,
+      proximosProventos: proxEv.filter(e => e.ticker === a.ticker).map(e => ({ dataCom: e.dataCom, pagamento: e.dataPgto, porCota: e.porCota, estimado: e.fonte === 'regra' })) };
+  });
+  const radar = state.radar.map(r => { const x = mercado && mercado.ativos[r.ticker] || {}; return { ticker: r.ticker, nome: r.nome, classe: r.classe, exposicao: r.exposicao, cotacao: r.classe === 'Renda Fixa' ? null : r.cotacao, dy12m: r.dy12m || null, pvp: r.pvp || null, rf: r.rf || null, nota: r.nota, ultimoProvento: x.ultimoProvento || null }; });
+  const noticias = {};
+  [...carteira, ...radar].forEach(a => { const n = itensNoticias([a.ticker], 5); if (n.length) noticias[a.ticker] = n.map(x => ({ titulo: x.titulo, fonte: x.fonte, data: String(x.data || '').slice(0, 10), oficial: !!x.oficial })); });
+  const tes = mercado && mercado.tesouro ? { data: mercado.tesouro.data, titulos: mercado.tesouro.titulos.filter(t => /Selic|IPCA\+ com Juros|^Tesouro IPCA\+$|^Tesouro Prefixado$/.test(t.titulo)).map(t => ({ titulo: t.titulo, vencimento: t.vencimento, taxaCompra: t.taxaCompra })) } : null;
+  const sim = simular({ inicial: s.totalAtual, aporte: valor, anos: 25, taxa: 11.5, meta: num(state.metaRenda) || 3000, cresc: 0, ipca: num(state.macro.ipca) || 4.5, real: true, reinvestir: true, dy: Math.max(6, Math.min(14, s.dy || 10)) });
+  const regras = planoAporte(s, valor);
+  return {
+    hoje: hojeISO(), proximoAporte: proximoAporteISO(), valorDisponivelParaAporte: valor,
+    perfil: { nome: state.perfil, divisaoAlvoPct: state.metas, limitePorAtivoPct: state.aporte.limiteAtivo, limitePorExposicaoPct: state.aporte.limiteExposicao, metaRendaMensal: num(state.metaRenda) || 3000, aporteMensalPadrao: state.aporte.valor },
+    memoriaSobreOInvestidor: state.iaMemoria || [],
+    resumo: { patrimonio: round2(s.totalAtual), custo: round2(s.totalCusto), resultadoPct: pct(s.varPct), rendaMensal: round2(s.renda), yocPct: pct(s.yoc), alocacaoAtualPct: { acoes: pct(s.pctAcoes), fiisInfra: pct(s.pctFiis), rendaFixa: pct(s.pctRF) }, exposicoesPct: Object.fromEntries(Object.entries(s.pesoExp).map(([k, v]) => [k, pct(v)])), alertas: alertas(s).map(a => a.txt) },
+    projecao: { metaAtingidaEmMeses: sim.mesMeta, rendaEm10Anos: Math.round(sim.ren[10] || 0), premissas: 'reais de hoje, 11,5% a.a. nominal, reinvestindo, aporte mensal = valor informado' },
+    historicoDeAportes: historicoAportes(), planosAnterioresDaIA: planosAnteriores(),
+    proventosRecebidos12m: round2(state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || (p.mes || '') + '-15') >= iso(addDias(hoje(), -365))).reduce((a, p) => a + num(p.valor), 0)),
+    macro: { selic: state.macro.selic, cdi: state.macro.cdi, ipca12m: state.macro.ipca }, tesouro: tes,
+    carteira, radar, noticiasEDocumentos: noticias,
+    planoPorRegrasDoApp: regras.recs.map(r => ({ ticker: r.ticker, valor: round2(r.total), motivo: r.motivo.replace(/<[^>]+>/g, '') })),
+    dadosDeMercadoColetadosEm: mercado ? mercado.geradoEm : null
+  };
+}
+
+const SISTEMA = `Você é o analista de investimentos pessoal do Gabriel, embutido no app CarteiraPro. Responda em português do Brasil, direto e humano, com frases curtas.
+Você tem visão completa do app no JSON de contexto: perfil, metas, limites, carteira, histórico de aportes, planos que você fez antes (e se ele seguiu), proventos, agenda, projeção, mercado, Tesouro e notícias. Use isso de forma coerente:
+- Respeite a divisão alvo por classe e os limites por ativo e por exposição. Não aumente o que já passou do limite.
+- Valor total das compras <= valorDisponivelParaAporte. Use a cotação do contexto e cotas inteiras (renda fixa em reais).
+- Prefira ativos da carteira e do radar. Só sugira ativo novo fora deles se for claramente melhor; nesse caso proponha incluí-lo no radar em "acoes".
+- Leve em conta notícias e fatos relevantes: se algo negativo pesa sobre um ativo, diga e evite ou reduza.
+- Considere a Data-Com: comprar antes dela antecipa a renda, mas não é ganho extra.
+- Considere o histórico: se ele não seguiu um plano anterior, entenda por quê pela memória e ajuste.
+- Seja coerente com a memoriaSobreOInvestidor. Quando perceber algo novo e duradouro sobre as preferências dele, devolva em "memoria" (frases curtas). Nunca guarde dados sensíveis.
+- Em "acoes", proponha só mudanças úteis no app, que ele aprova com um toque: radar_add {ticker, classe, nota}, metas {acoes, fiis, rf} somando 100, meta_renda {valor}, aporte_valor {valor}, limite_ativo {valor}.
+- Não invente números: se faltar dado, diga.
+- Isto é apoio à decisão, não recomendação formal; não repita esse aviso, o app já mostra.
+Responda SEMPRE no JSON do schema. Para um plano de aporte, preencha "compras". Para outras perguntas, use "resposta" (markdown simples: **negrito** e listas com "- ") e deixe "compras" vazio se não couber.`;
+
+const SCHEMA = { type: 'OBJECT', properties: {
+  resposta: { type: 'STRING' },
+  compras: { type: 'ARRAY', items: { type: 'OBJECT', properties: { ticker: { type: 'STRING' }, classe: { type: 'STRING' }, valor: { type: 'NUMBER' }, cotas: { type: 'NUMBER' }, preco: { type: 'NUMBER' }, motivo: { type: 'STRING' } }, required: ['ticker', 'valor', 'motivo'] } },
+  riscos: { type: 'ARRAY', items: { type: 'STRING' } },
+  acoes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tipo: { type: 'STRING' }, descricao: { type: 'STRING' }, ticker: { type: 'STRING' }, classe: { type: 'STRING' }, nota: { type: 'STRING' }, valor: { type: 'NUMBER' }, acoes: { type: 'NUMBER' }, fiis: { type: 'NUMBER' }, rf: { type: 'NUMBER' } }, required: ['tipo', 'descricao'] } },
+  memoria: { type: 'ARRAY', items: { type: 'STRING' } }
+}, required: ['resposta'] };
+
+async function chamarGemini(pergunta, ehPlano, valor) {
+  const ctx = contextoIA(valor);
+  const hist = chat.slice(-8).filter(m => m.texto).map(m => ({ role: m.de === 'eu' ? 'user' : 'model', parts: [{ text: m.de === 'eu' ? m.texto : JSON.stringify(m.json || { resposta: m.texto }) }] }));
+  const pedido = ehPlano ? `Monte o plano de aporte para ${fmtDs(proximoAporteISO())} com ${fmtPreco(valor)}. Explique em "resposta" a lógica em 2 a 4 frases e liste as compras.` : pergunta;
+  const contents = [...hist, { role: 'user', parts: [{ text: `CONTEXTO DO APP (JSON):\n${JSON.stringify(ctx)}\n\nPEDIDO: ${pedido}` }] }];
+  const corpo = (comWeb) => ({ systemInstruction: { parts: [{ text: SISTEMA }] }, contents, generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0.4 }, ...(comWeb ? { tools: [{ google_search: {} }] } : {}) });
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(iaModelo)}:generateContent`;
+  const enviar = async (comWeb) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': iaKey }, body: JSON.stringify(corpo(comWeb)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error((j.error && j.error.message) || 'HTTP ' + r.status); e.status = r.status; throw e; }
+    return j;
+  };
+  let j;
+  try { j = await enviar(iaWeb && !ehPlano); } catch (e) { if (e.status === 400 && iaWeb) j = await enviar(false); else throw e; }
+  const txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  let out; try { out = JSON.parse(txt.replace(/^```json\s*|```$/g, '')); } catch (e) { out = { resposta: txt || 'Sem resposta.' }; }
+  return out;
+}
+
+// Confere o plano da IA com os dados do app (preço, cotas, renda) antes de mostrar.
+function validarPlano(out, valor) {
+  const s = resumo(); const lim = num(state.aporte.limiteAtivo);
+  const compras = (out.compras || []).map(c => {
+    const t = String(c.ticker || '').toUpperCase().trim(); const a = infoAtivo(t);
+    const rf = (a && a.classe === 'Renda Fixa') || /tesouro|cdb|rf-/i.test(t);
+    const preco = rf ? 1 : num(a && a.cotacao) || num(c.preco);
+    let cotas = rf ? round2(num(c.valor)) : Math.max(0, Math.floor(num(c.valor) / (preco || 1)));
+    const total = rf ? cotas : round2(cotas * preco);
+    const renda = rf ? total * taxaRFAnual(a && a.rf) / 12 : a && isFundo(a.classe) && num(a.ultimoDiv) ? cotas * num(a.ultimoDiv) : total * num(a && a.dy12m) / 100 / 12;
+    const pesoDepois = s.totalAtual + valor > 0 ? ((s.met[t] ? s.met[t].valorAtual : 0) + total) / (s.totalAtual + valor) * 100 : 0;
+    return { ticker: t, nome: a ? a.nome : t, classe: a ? a.classe : (c.classe || ''), conhecido: !!a, preco, cotas, valor: total, renda, motivo: c.motivo, acimaLimite: pesoDepois > lim, pesoDepois };
+  }).filter(c => c.valor > 0);
+  const usado = compras.reduce((x, c) => x + c.valor, 0);
+  return { ...out, compras, total: round2(usado), sobra: round2(Math.max(0, valor - usado)), rendaExtra: compras.reduce((x, c) => x + c.renda, 0), estourou: usado > valor + 1 };
+}
+
+async function perguntarIA(pergunta, ehPlano) {
+  if (iaOcupada) return;
+  const valor = Math.max(50, num($('ia-valor').value) || num(state.aporte.valor));
+  if (!iaKey) {
+    const regras = planoAporte(resumo(), valor);
+    chat.push({ de: 'eu', texto: ehPlano ? `Plano do mês com ${fmtPreco(valor)}` : pergunta, em: Date.now() });
+    chat.push({ de: 'ia', em: Date.now(), plano: ehPlano, valor, json: validarPlano({ resposta: 'Sem chave do Gemini ainda: este é o plano pelas regras do app (metas e limites). Configure a chave para a análise completa com notícias.', compras: regras.recs.map(r => ({ ticker: r.ticker, valor: r.total, motivo: r.motivo.replace(/<[^>]+>/g, '') })) }, valor), offline: true });
+    salvarChat(); renderAll(); rolarChat(); return;
+  }
+  iaOcupada = true;
+  chat.push({ de: 'eu', texto: ehPlano ? `Plano do mês com ${fmtPreco(valor)}` : pergunta, em: Date.now() });
+  chat.push({ de: 'ia', pensando: true, em: Date.now() });
+  renderAll(); rolarChat();
+  try {
+    const out = await chamarGemini(pergunta, ehPlano, valor);
+    const v = validarPlano(out, valor);
+    chat.pop(); chat.push({ de: 'ia', em: Date.now(), plano: ehPlano || v.compras.length > 0, valor, json: v });
+    if (v.compras.length) { state.planosIA = (state.planosIA || []).concat({ em: Date.now(), valor, plano: { compras: v.compras.map(c => ({ ticker: c.ticker, valor: c.valor, cotas: c.cotas })) } }).slice(-12); }
+    if ((out.memoria || []).length) { state.iaMemoria = [...new Set([...(state.iaMemoria || []), ...out.memoria.map(String)])].slice(-30); }
+    saveState();
+  } catch (e) {
+    chat.pop(); chat.push({ de: 'ia', em: Date.now(), erro: e.status === 400 || e.status === 403 ? `A chave ou o modelo (${iaModelo}) não foi aceito: ${e.message}` : e.status === 429 ? 'Limite de uso da API atingido. Tente mais tarde.' : 'Não consegui falar com o Gemini: ' + e.message });
+  } finally { iaOcupada = false; salvarChat(); renderAll(); rolarChat(); }
+}
+function rolarChat() { if (activeTab === 'ia') setTimeout(() => { const c = $('chat'); if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+
+function mdSimples(t) {
+  return esc(t || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').split('\n').map(l => /^\s*[-•]\s+/.test(l) ? `<li class="ml-4 list-disc">${l.replace(/^\s*[-•]\s+/, '')}</li>` : l ? `<p>${l}</p>` : '').join('');
+}
+function aplicarAcao(a) {
+  const t = a.tipo;
+  if (t === 'radar_add' && a.ticker) { const tk = String(a.ticker).toUpperCase(); if (!state.radar.some(r => r.ticker === tk)) state.radar.push(normalizarAtivo({ ticker: tk, classe: CLASSES.includes(a.classe) ? a.classe : /11$/.test(tk) ? 'FII/Fiagro' : 'Ação', nome: tk, exposicao: 'Outros', nota: a.nota || a.descricao })); sincronizarTickers(); }
+  else if (t === 'metas' && num(a.acoes) + num(a.fiis) + num(a.rf) === 100) state.metas = { acoes: num(a.acoes), fiis: num(a.fiis), rf: num(a.rf) };
+  else if (t === 'meta_renda' && num(a.valor) > 0) state.metaRenda = num(a.valor);
+  else if (t === 'aporte_valor' && num(a.valor) > 0) { state.aporte.valor = num(a.valor); $('ia-valor').value = num(a.valor); }
+  else if (t === 'limite_ativo' && num(a.valor) >= 5) state.aporte.limiteAtivo = num(a.valor);
+  else return toast('Ação não reconhecida.');
+  saveState(); renderAll(); toast('Aplicado: ' + a.descricao);
+}
+
+function planoHTML(v, idx, msg) {
+  const s = resumo(); const valor = msg.valor || num(state.aporte.valor);
+  const p = { inicial: s.totalAtual, aporte: valor, anos: 10, taxa: 11.5, meta: num(state.metaRenda) || 3000, cresc: 0, ipca: num(state.macro.ipca) || 4.5, real: true, reinvestir: true, dy: Math.max(6, Math.min(14, s.dy || 10)) };
+  const comAporte = simular({ ...p, inicial: s.totalAtual + v.total }); const sem = simular({ ...p, aporte: 0 });
+  const id = `proj-${msg.em}`;
+  return `
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="tile p-2.5"><p class="text-[10px] text-zinc-500">Investe</p><p class="font-bold">${fmtBRL0(v.total)}</p></div>
+      <div class="tile p-2.5"><p class="text-[10px] text-zinc-500">Renda extra</p><p class="font-bold text-emerald-500">+${fmtBRL(v.rendaExtra)}</p></div>
+      <div class="tile p-2.5"><p class="text-[10px] text-zinc-500">Sobra</p><p class="font-bold">${fmtBRL0(v.sobra)}</p></div>
+    </div>
+    <div class="space-y-2">${v.compras.map(c => `
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900">
+        ${avatar({ ticker: c.ticker, classe: c.classe })}
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2"><span class="font-bold">${esc(c.ticker)}${c.conhecido ? '' : ' <span class="chip bg-sky-500/15 text-sky-500">novo</span>'}</span><span class="font-bold text-violet-500">${fmtBRL0(c.valor)}</span></div>
+          <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-500"><span>${c.classe === 'Renda Fixa' ? 'aplicação' : `${c.cotas} × ${fmtPreco(c.preco)}`}</span><span class="text-emerald-500 font-semibold">+${fmtBRL(c.renda)}/mês</span></div>
+          <p class="text-[11px] text-zinc-600 dark:text-zinc-300 mt-1 leading-snug">${esc(c.motivo)}</p>
+          ${c.acimaLimite ? `<p class="text-[10px] text-rose-500 font-semibold mt-1">Passa do limite por ativo (${c.pesoDepois.toFixed(0)}%)</p>` : ''}
+        </div>
+      </div>`).join('')}</div>
+    <div class="tile p-3">
+      <div class="flex items-baseline justify-between"><p class="text-xs font-semibold">Projeção em 10 anos</p><p class="text-[10px] text-zinc-500">reais de hoje, ${fmtBRL0(valor)}/mês</p></div>
+      <div class="relative h-36 mt-2"><canvas id="${id}"></canvas></div>
+      <p class="text-[11px] text-zinc-500 mt-1">Renda em 10 anos: <strong class="text-emerald-500">${fmtBRL0(comAporte.ren[10])}/mês</strong> aportando todo mês, contra ${fmtBRL0(sem.ren[10])} parando hoje.</p>
+    </div>`;
+}
+function desenharProjecoes() {
+  chat.forEach(m => {
+    if (!m.json || !(m.json.compras || []).length) return;
+    const el = $(`proj-${m.em}`); if (!el || el.dataset.ok) return; el.dataset.ok = 1;
+    const s = resumo(); const valor = m.valor || num(state.aporte.valor);
+    const p = { inicial: s.totalAtual + m.json.total, aporte: valor, anos: 10, taxa: 11.5, meta: num(state.metaRenda) || 3000, cresc: 0, ipca: num(state.macro.ipca) || 4.5, real: true, reinvestir: true, dy: Math.max(6, Math.min(14, s.dy || 10)) };
+    const r = simular(p); const anos = [0, 1, 3, 5, 10];
+    new Chart(el, { type: 'bar', data: { labels: anos.map(a => a ? a + 'a' : 'hoje'), datasets: [{ data: anos.map(a => r.ren[a]), backgroundColor: anos.map(a => r.ren[a] >= p.meta ? '#10b981' : '#8b5cf6'), borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmtBRL0(c.raw) + '/mês' } } }, scales: { y: { display: false, beginAtZero: true }, x: { grid: { display: false } } } } });
+  });
+}
+
+function renderIA(s) {
+  const iv = $('ia-valor'); if (document.activeElement !== iv && !iv.value) iv.value = state.aporte.valor;
+  $('ia-data').textContent = fmtDs(proximoAporteISO());
+  $('ia-modelo').textContent = iaKey ? iaModelo : 'sem chave';
+  $('ia-sem-chave').innerHTML = iaKey ? '' : `<button type="button" data-open="modal-config" class="w-full flex items-center gap-3 p-4 rounded-3xl border ${badgeCor('info')} text-left"><i data-lucide="key-round" class="w-5 h-5 shrink-0"></i><span class="text-xs"><strong class="block text-sm">Conecte o Gemini</strong>Cole sua chave da API nas configurações. Sem ela, uso só as regras do app.</span></button>`;
+  $('chat').innerHTML = chat.length ? chat.map((m, i) => {
+    if (m.de === 'eu') return `<div class="flex justify-end"><div class="max-w-[85%] px-4 py-2.5 rounded-3xl rounded-br-lg bg-violet-600 text-white text-sm">${esc(m.texto)}</div></div>`;
+    if (m.pensando) return `<div class="card p-4 flex items-center gap-3 text-xs text-zinc-500"><i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-500 spin"></i>Lendo sua carteira, o mercado e as notícias…</div>`;
+    if (m.erro) return `<div class="p-4 rounded-3xl border ${badgeCor('bad')} text-xs">${esc(m.erro)}</div>`;
+    const v = m.json || {};
+    return `<div class="card p-4 space-y-3">
+      <div class="flex items-center gap-2 text-[11px] text-zinc-500"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-fuchsia-500"></i>${m.offline ? 'Regras do app' : esc(iaModelo)} • ${tempoRel(m.em)}</div>
+      ${v.resposta ? `<div class="text-sm leading-relaxed space-y-1.5">${mdSimples(v.resposta)}</div>` : ''}
+      ${(v.compras || []).length ? planoHTML(v, i, m) : ''}
+      ${(v.riscos || []).length ? `<div class="flex flex-wrap gap-1.5">${v.riscos.map(r => `<span class="inline-flex items-start gap-1 px-2.5 py-1 rounded-xl border text-[11px] ${badgeCor('warn')}"><i data-lucide="alert-triangle" class="w-3 h-3 mt-0.5 shrink-0"></i>${esc(r)}</span>`).join('')}</div>` : ''}
+      ${(v.acoes || []).length ? `<div class="space-y-1.5">${v.acoes.map((a, k) => `<button type="button" data-acao="${i}|${k}" class="w-full flex items-center justify-between gap-2 p-3 rounded-2xl bg-violet-500/10 border border-violet-500/25 text-left text-xs"><span><strong class="text-violet-500">Sugestão:</strong> ${esc(a.descricao)}</span><span class="chip bg-violet-600 text-white">Aplicar</span></button>`).join('')}</div>` : ''}
+    </div>`;
+  }).join('') + `<p class="text-[10px] text-zinc-500 text-center pt-1">Apoio à decisão, não é recomendação formal de investimento.</p>`
+    : `<div class="text-center py-6 space-y-2"><span class="inline-flex w-16 h-16 rounded-3xl bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white items-center justify-center shadow-lg shadow-violet-600/30"><i data-lucide="sparkles" class="w-8 h-8"></i></span><p class="text-sm font-semibold">Toque em "Plano do mês"</p><p class="sub">Analiso sua carteira, metas, histórico e as notícias.</p></div>`;
+  setTimeout(desenharProjecoes, 0);
+}
+
+// Autonomia: perto do dia do aporte, prepara o plano sozinha ao abrir o app.
+function planoAutomatico() {
+  if (!iaKey || !state.assets.length) return;
+  const prox = proximoAporteISO(); const falta = diasEntre(hojeISO(), prox);
+  const up = ultimoPlano();
+  if (falta <= 5 && (!up || diasEntre(iso(new Date(up.em)), prox) > 7)) { toast('Preparando o plano do mês com a IA…'); perguntarIA('', true); }
 }
 
 // =====================================================================
@@ -1914,6 +1888,9 @@ function abrirConfig() {
   $('cfg-token').value = state.brapiToken || ''; $('cfg-auto').checked = !!state.autoRefresh;
   $('cfg-dia').value = state.aporte.dia; $('cfg-lim').value = state.aporte.limiteAtivo; $('cfg-lime').value = state.aporte.limiteExposicao;
   $('cfg-gh').value = ghToken; renderSyncInfo();
+  $('cfg-gemini').value = iaKey; $('cfg-gemini-modelo').value = iaModelo; $('cfg-gemini-web').checked = iaWeb;
+  $('cfg-gemini-status').textContent = iaKey ? `Usando ${iaModelo}.` : 'Sem chave: a IA usa só as regras do app.';
+  $('cfg-memoria').innerHTML = (state.iaMemoria || []).length ? state.iaMemoria.map(m => `<p class="text-xs p-2 rounded-xl bg-white dark:bg-ioscard">${esc(m)}</p>`).join('') : '<p class="sub">Nada ainda. A IA anota suas preferências conforme vocês conversam.</p>';
   const f = (mercado && mercado.fontes) || {}; const nomes = { yahoo: 'Cotações', bcb: 'Banco Central', fnet: 'Proventos B3', cvm: 'CVM fundos', ipe: 'CVM fatos relevantes', tesouro: 'Tesouro', noticias: 'Notícias' };
   $('cfg-status').textContent = mercado ? `Última coleta automática ${tempoRel(Date.parse(mercado.geradoEm))}. ` + Object.entries(nomes).filter(([k]) => f[k]).map(([k, n]) => `${n}: ${f[k].ok ? 'ok' : 'falhou'}${f[k].ok && f[k].detalhe ? ' (' + f[k].detalhe + ')' : ''}`).join(' • ') : 'Ainda sem coleta automática.';
   $('cfg-backup-info').textContent = state.lastBackup ? `Último backup: ${new Date(state.lastBackup).toLocaleDateString('pt-BR')}.` : 'Nenhum backup exportado ainda.';
@@ -1968,7 +1945,7 @@ function importarArquivo(ev) { const f = ev.target.files[0]; if (!f) return; con
 // =====================================================================
 // EVENTOS DE INTERFACE
 // =====================================================================
-function irPara(tab) { activeTab = tab; window.scrollTo({ top: 0 }); renderAll(); }
+function irPara(tab) { activeTab = tab; window.scrollTo({ top: 0 }); renderAll(); if (tab === 'ia') rolarChat(); }
 
 document.addEventListener('click', ev => {
   const el = ev.target.closest('button, label, [data-goto], [data-open]'); if (!el) return;
@@ -1977,61 +1954,76 @@ document.addEventListener('click', ev => {
   if (d.goto) return irPara(d.goto);
   if (d.open === 'modal-config') return abrirConfig();
   if (d.close) return fechar(d.close);
-  if (d.filtro) { filtroClasse = d.filtro; return renderCarteira(resumo()), lucide.createIcons(); }
+  if (d.filtro) { filtroClasse = d.filtro; renderCarteira(resumo()); return lucide.createIcons(); }
   if (d.trade) return abrirTrade(d.trade);
   if (d.editar) return abrirAtivo(d.editar);
+  if (d.noticias) return abrirDetalhes(d.noticias);
   if (d.delTrade) { (state.removidos = state.removidos || []).push(String(d.delTrade)); state.trades = state.trades.filter(t => t.id !== d.delTrade); saveState(); renderAll(); return toast('Movimentação apagada.'); }
   if (d.delProv) { (state.removidos = state.removidos || []).push(String(d.delProv)); state.proventos = state.proventos.filter(p => p.id !== d.delProv); saveState(); renderAll(); return toast('Lançamento apagado.'); }
   if (d.confirmar) { const [t, dt, v] = d.confirmar.split('|'); return abrirProv('recebido', t, v, dt); }
-  if (d.registrar) { const [t, q, p] = d.registrar.split('|'); const a = infoAtivo(t); return abrirTrade(t, a && a.classe === 'Renda Fixa' ? q : q, a && a.classe === 'Renda Fixa' ? 1 : p); }
   if (d.radarEdit) return abrirRadar(d.radarEdit);
-  if (d.noticias) return abrirDetalhes(d.noticias);
-  if (d.quick) { state.aporte.valor = num(d.quick); saveState(); return renderAll(); }
+  if (d.valor) { $('ia-valor').value = d.valor; return; }
   if (d.perfil) { state.perfil = d.perfil; state.metas = { ...PROFILES[d.perfil].metas }; saveState(); return renderAll(); }
   if (d.tipo) { tradeTipo = d.tipo; return atualizarTradeUI(); }
+  if (d.pergunta) return d.pergunta === 'plano' ? perguntarIA('', true) : perguntarIA(d.pergunta, false);
+  if (d.acao) { const [i, k] = d.acao.split('|').map(Number); const a = chat[i] && chat[i].json && chat[i].json.acoes && chat[i].json.acoes[k]; if (a) aplicarAcao(a); return; }
 });
 
 $('btn-refresh').addEventListener('click', () => atualizarDados(true));
 $('btn-toggle-privacy').addEventListener('click', () => { state.privacyMode = !state.privacyMode; saveState(); renderAll(); });
 $('btn-open-config').addEventListener('click', abrirConfig);
-$('qa-compra').addEventListener('click', () => abrirTrade());
+$('cta-ia').addEventListener('click', () => { irPara('ia'); const up = ultimoPlano(); if (!up || Date.now() - up.em > 3 * 864e5) perguntarIA('', true); });
 $('btn-novo-ativo').addEventListener('click', () => abrirAtivo());
 $('btn-nova-compra').addEventListener('click', () => abrirTrade());
-$('busca').addEventListener('input', e => { busca = e.target.value; renderCarteira(resumo()); lucide.createIcons(); });
 $('form-ativo').addEventListener('submit', salvarAtivo);
 $('at-classe').addEventListener('change', toggleBlocosAtivo); $('at-rf-idx').addEventListener('change', toggleBlocosAtivo);
 $('btn-at-excluir').addEventListener('click', e => {
   const b = e.currentTarget; const t = $('at-orig').value;
-  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo: apaga ativo e movimentações'; return; }
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Toque de novo para apagar'; return; }
   state.removidos = (state.removidos || []).concat('asset:' + t, state.trades.filter(x => x.ticker === t).map(x => String(x.id)));
   state.assets = state.assets.filter(a => a.ticker !== t); state.trades = state.trades.filter(x => x.ticker !== t); state.proventos = state.proventos.filter(x => x.ticker !== t || x.status === 'recebido');
   saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} removido.`);
 });
 $('form-trade').addEventListener('submit', salvarTrade);
 ['tr-ticker', 'tr-qtd', 'tr-preco', 'tr-taxas'].forEach(id => $(id).addEventListener('input', atualizarTradeUI));
-$('tr-ticker').addEventListener('change', () => { const a = infoAtivo($('tr-ticker').value.trim().toUpperCase()); if (a && a.classe !== 'Renda Fixa' && !$('tr-preco').value) $('tr-preco').value = a.cotacao || ''; atualizarTradeUI(); });
 $('btn-anuncio').addEventListener('click', () => abrirProv('anuncio'));
-$('btn-recebido').addEventListener('click', () => abrirProv('recebido'));
 $('form-prov').addEventListener('submit', salvarProv);
 $('btn-ics').addEventListener('click', gerarICS);
 $('btn-radar-add').addEventListener('click', () => abrirRadar());
 $('form-radar').addEventListener('submit', salvarRadar);
 $('btn-rd-excluir').addEventListener('click', () => { const t = $('rd-orig').value; state.radar = state.radar.filter(r => r.ticker !== t); saveState(); fechar('modal-radar'); renderAll(); });
+$('input-b3').addEventListener('change', importarB3);
 
-['renda', 'gastos', 'reserva', 'meses'].forEach(k => $('fc-' + k).addEventListener('input', e => { state.caixa[k] = num(e.target.value); if (k !== 'meses' && state.fluxoAuto) state.caixa.auto = false; saveState(); renderDecisao(resumo()); }));
-document.addEventListener('click', e => { if (!e.target.closest('#btn-fc-auto')) return; const fa = state.fluxoAuto; if (!fa) return; state.caixa = { ...state.caixa, auto: true, renda: Math.round(fa.mediaEntradas), gastos: Math.round(fa.mediaSaidas), reserva: Math.round(fa.saldoContas) }; saveState(); renderAll(); });
-$('fc-renda').addEventListener('change', () => renderAll()); $('fc-gastos').addEventListener('change', () => renderAll());
-$('input-aporte').addEventListener('input', e => { state.aporte.valor = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); });
-$('btn-usar-sobra').addEventListener('click', e => { const v = num(e.currentTarget.dataset.valor); if (v <= 0) return toast('Preencha renda e gastos primeiro.'); state.aporte.valor = v; saveState(); renderAll(); });
-['acoes', 'fiis', 'rf'].forEach(k => $('range-meta-' + k).addEventListener('input', e => { state.metas[k] = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); }));
-['sim-aporte', 'sim-anos', 'sim-taxa', 'sim-meta', 'sim-cresc', 'sim-ipca', 'sim-real', 'sim-reinvestir'].forEach(id => $(id).addEventListener('input', () => renderFuturo(resumo())));
+// IA
+$('form-chat').addEventListener('submit', e => { e.preventDefault(); const t = $('chat-texto').value.trim(); if (!t) return; $('chat-texto').value = ''; perguntarIA(t, /plano|aport/i.test(t) && t.length < 40); });
+$('chat-texto').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('form-chat').requestSubmit(); } });
+$('ia-valor').addEventListener('change', e => { const v = num(e.target.value); if (v > 0) { state.aporte.valor = v; saveState(); renderInicio(resumo()); } });
 
+// Metas
+$('meta-renda').addEventListener('input', e => { state.metaRenda = num(e.target.value); saveState(); renderMetas(resumo()); renderInicio(resumo()); });
+['acoes', 'fiis', 'rf'].forEach(k => $('range-meta-' + k).addEventListener('input', e => { state.metas[k] = num(e.target.value); saveState(); renderMetas(resumo()); }));
+['sim-aporte', 'sim-taxa', 'sim-cresc', 'sim-real'].forEach(id => $(id).addEventListener('input', () => renderMetas(resumo())));
+
+// Configurações
 $('btn-gh-ver').addEventListener('click', () => { const i = $('cfg-gh'); i.type = i.type === 'password' ? 'text' : 'password'; });
 $('btn-gh-conectar').addEventListener('click', conectarGitHub);
-$('input-b3').addEventListener('change', importarB3);
 $('btn-token-ver').addEventListener('click', () => { const i = $('cfg-token'); i.type = i.type === 'password' ? 'text' : 'password'; });
 $('btn-cfg-testar').addEventListener('click', () => { salvarConfig(); atualizarDados(true).then(abrirConfig); });
 ['cfg-dia', 'cfg-lim', 'cfg-lime', 'cfg-auto', 'cfg-token'].forEach(id => $(id).addEventListener('change', () => { salvarConfig(); renderAll(); }));
+$('btn-gemini-ver').addEventListener('click', () => { const i = $('cfg-gemini'); i.type = i.type === 'password' ? 'text' : 'password'; });
+$('btn-gemini-salvar').addEventListener('click', async () => {
+  iaKey = $('cfg-gemini').value.trim(); iaModelo = $('cfg-gemini-modelo').value.trim() || IA.modeloPadrao; iaWeb = $('cfg-gemini-web').checked;
+  gravarLS('carteirapro_gemini', iaKey); gravarLS('carteirapro_gemini_modelo', iaModelo); gravarLS('carteirapro_gemini_web', iaWeb ? '1' : '0');
+  if (!iaKey) { $('cfg-gemini-status').textContent = 'Sem chave: a IA usa só as regras do app.'; return renderAll(); }
+  $('cfg-gemini-status').textContent = 'Testando…';
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(iaModelo)}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': iaKey }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Responda só: ok' }] }] }) });
+    const j = await r.json().catch(() => ({}));
+    $('cfg-gemini-status').textContent = r.ok ? `Conectado ao ${iaModelo}.` : `Não aceitou: ${(j.error && j.error.message) || r.status}`;
+  } catch (e) { $('cfg-gemini-status').textContent = 'Sem conexão: ' + e.message; }
+  renderAll();
+});
+$('btn-memoria-limpar').addEventListener('click', () => { state.iaMemoria = []; saveState(); abrirConfig(); toast('Memória da IA apagada.'); });
 $('btn-tema').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); });
 $('btn-exportar').addEventListener('click', exportar);
 $('input-importar').addEventListener('change', importarArquivo);
@@ -2042,7 +2034,6 @@ $('btn-apagar').addEventListener('click', e => {
   const tk = state.brapiToken; state = novoEstado(); state.brapiToken = tk; saveState(); fechar('modal-config'); renderAll(); toast('Dados apagados.');
 });
 document.addEventListener('change', e => { if (e.target.id === 'onb-import') importarArquivo(e); });
-document.addEventListener('click', e => { if (e.target.closest('#onb-novo')) abrirAtivo(); });
 document.querySelectorAll('.sheet').forEach(m => m.addEventListener('click', e => { if (e.target === m) fechar(m.id); }));
 
 // Puxar para atualizar
@@ -2062,7 +2053,8 @@ sync.hash = hashPessoal();
 renderAll();
 (async () => {
   if (ghToken) await pullPessoal();
-  if (state.autoRefresh && precisaAtualizar()) atualizarDados(false); else sincronizarTickers();
+  if (state.autoRefresh && precisaAtualizar()) await atualizarDados(false); else sincronizarTickers();
+  planoAutomatico();
 })();
 setInterval(renderHeader, 60000);
 }
