@@ -160,6 +160,12 @@
         </div>
       </div>
 
+      <div class="card space-y-3">
+        <div><h3 class="h3 flex items-center gap-2"><i data-lucide="newspaper" class="w-4 h-4 text-sky-500"></i>Notícias e comunicados</h3>
+        <p class="sub">Manchetes do Google Notícias e documentos oficiais (CVM e B3) dos seus ativos</p></div>
+        <div id="resumo-noticias" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+
       <div class="card">
         <div class="flex items-center justify-between mb-3">
           <div><h3 class="h3">Próximos 30 dias</h3><p class="sub">Aportes, Data-Com e pagamentos</p></div>
@@ -176,7 +182,8 @@
           <h2 class="text-xl font-bold tracking-tight">Meus ativos</h2>
           <p id="carteira-count" class="sub">0 ativos</p>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
+          <label class="btn cursor-pointer"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Importar B3<input id="input-b3" type="file" accept=".xlsx,.xls,.csv" class="hidden" /></label>
           <button id="btn-novo-ativo" type="button" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Ativo</button>
           <button id="btn-nova-compra" type="button" class="btn-pri shadow-lg shadow-violet-600/25"><i data-lucide="shopping-cart" class="w-4 h-4"></i>Compra/Venda</button>
         </div>
@@ -190,7 +197,7 @@
       </div>
       <div id="lista-ativos" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       <div class="card space-y-3">
-        <div><h3 class="h3">Movimentações</h3><p class="sub">Cada compra e venda registrada. O preço médio sai daqui.</p></div>
+        <div><h3 class="h3">Movimentações</h3><p class="sub">Cada compra e venda registrada. O preço médio sai daqui. Para importar: Área do Investidor B3 → Extratos → Negociação ou Movimentação → baixar Excel → botão Importar B3.</p></div>
         <div id="lista-trades" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
@@ -559,6 +566,17 @@
     </div>
   </div>
 
+  <!-- ===== MODAL NOTÍCIAS / DETALHE ===== -->
+  <div id="modal-noticias" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between">
+        <h3 id="nt-titulo" class="text-base font-bold">Ativo</h3>
+        <button type="button" data-close="modal-noticias" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="nt-corpo" class="space-y-4"></div>
+    </div>
+  </div>
+
   <!-- ===== MODAL CONFIG ===== -->
   <div id="modal-config" class="sheet hidden ios-blur">
     <div class="sheet-body">
@@ -568,15 +586,26 @@
       </div>
 
       <div class="space-y-2.5">
-        <p class="font-bold text-sm">Dados ao vivo</p>
-        <label class="lbl" for="cfg-token">Token da brapi.dev (plano gratuito serve)</label>
+        <p class="font-bold text-sm">Conta GitHub (sincronização e coleta)</p>
+        <p class="text-zinc-500 leading-relaxed">Cole a chave <code>github_pat_…</code> que você gerou. Ela fica só neste aparelho e dá acesso apenas aos repositórios carteirapro e carteirapro-dados.</p>
         <div class="flex gap-2">
-          <input id="cfg-token" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui o token" class="inp flex-1" />
-          <button id="btn-token-ver" type="button" class="btn px-3"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          <input id="cfg-gh" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." class="inp flex-1" />
+          <button id="btn-gh-ver" type="button" class="btn px-3"><i data-lucide="eye" class="w-4 h-4"></i></button>
         </div>
-        <label class="inline-flex items-center gap-2.5 font-semibold"><input id="cfg-auto" type="checkbox" class="w-4 h-4 accent-violet-600" />Atualizar sozinho ao abrir (se passou de 30 min)</label>
-        <button id="btn-cfg-testar" type="button" class="btn-pri w-full"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Salvar e atualizar agora</button>
+        <button id="btn-gh-conectar" type="button" class="btn-pri w-full"><i data-lucide="link" class="w-4 h-4"></i>Conectar e sincronizar</button>
+        <p id="cfg-gh-status" class="text-zinc-500 leading-relaxed"></p>
         <p id="cfg-status" class="text-zinc-500 leading-relaxed"></p>
+        <a href="https://github.com/Ggmata7/carteirapro/actions" target="_blank" rel="noopener" class="text-violet-500 font-semibold">Ver as coletas automáticas no GitHub</a>
+        <details class="tile p-3">
+          <summary class="font-semibold cursor-pointer">Avançado</summary>
+          <label class="inline-flex items-center gap-2.5 font-semibold mt-2"><input id="cfg-auto" type="checkbox" class="w-4 h-4 accent-violet-600" />Atualizar sozinho ao abrir (se passou de 30 min)</label>
+          <label class="lbl mt-3" for="cfg-token">Token da brapi.dev (opcional: cotação direto no aparelho)</label>
+          <div class="flex gap-2">
+            <input id="cfg-token" type="password" autocomplete="off" spellcheck="false" placeholder="opcional" class="inp flex-1" />
+            <button id="btn-token-ver" type="button" class="btn px-3"><i data-lucide="eye" class="w-4 h-4"></i></button>
+          </div>
+          <button id="btn-cfg-testar" type="button" class="btn w-full mt-2">Salvar e atualizar agora</button>
+        </details>
       </div>
 
       <div class="space-y-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder">
@@ -787,7 +816,14 @@ function loadState() {
   try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return migrar(JSON.parse(raw)); } catch (e) { /* ignora */ }
   return novoEstado();
 }
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* armazenamento bloqueado */ } }
+function persistir() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* armazenamento bloqueado */ } }
+function saveState() {
+  if (typeof sync !== 'undefined' && sync.hash !== null) {
+    const h = hashPessoal();
+    if (h !== sync.hash) { state.atualizadoEm = Date.now(); if (ghToken && state.syncOk) agendarPush(); else sync.hash = h; }
+  }
+  persistir();
+}
 
 let state = loadState();
 let activeTab = 'resumo', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
@@ -871,15 +907,18 @@ function recebidoExiste(ticker, pgtoISO) { return state.proventos.some(p => p.st
 
 function eventos(deISO, ateISO) {
   const out = []; const hj = hojeISO(); const posAtual = posicoes();
-  const anunciados = state.proventos.filter(p => p.status === 'anunciado');
+  const _vistosAn = new Set();
+  const anunciados = state.proventos.filter(p => p.status === 'anunciado' && p.dataCom).filter(p => { const k = p.ticker + '|' + p.dataCom + '|' + num(p.porCota).toFixed(4); if (_vistosAn.has(k)) return false; _vistosAn.add(k); return true; });
   anunciados.forEach(p => {
     const ref = p.dataPgto || p.dataCom;
     if (!ref) return;
-    if (!((p.dataCom && p.dataCom >= deISO && p.dataCom <= ateISO) || (p.dataPgto && p.dataPgto >= deISO && p.dataPgto <= ateISO))) return;
     const asset = state.assets.find(a => a.ticker === p.ticker); if (!asset) return;
+    const pgR = p.dataPgto || (p.dataCom && pgtoRegra(asset, parseISO(p.dataCom)) ? iso(pgtoRegra(asset, parseISO(p.dataCom))) : null);
+    if (!((p.dataCom && p.dataCom >= deISO && p.dataCom <= ateISO) || (pgR && pgR >= deISO && pgR <= ateISO))) return;
     const q = p.dataCom && p.dataCom <= hj ? qtdEm(p.ticker, p.dataCom) : (posAtual[p.ticker] || {}).qtd || 0;
     if (q <= 0) return;
-    out.push({ ticker: p.ticker, dataCom: p.dataCom, dataEx: p.dataCom ? iso(addDU(parseISO(p.dataCom), 1)) : null, dataPgto: p.dataPgto, porCota: num(p.porCota), qtd: q, valor: q * num(p.porCota), fonte: p.fonte === 'api' ? 'api' : 'anunciado', label: p.label || '', id: p.id });
+    const pgEst = !p.dataPgto && p.dataCom ? pgtoRegra(asset, parseISO(p.dataCom)) : null;
+    out.push({ ticker: p.ticker, dataCom: p.dataCom, dataEx: p.dataCom ? iso(addDU(parseISO(p.dataCom), 1)) : null, dataPgto: p.dataPgto || (pgEst ? iso(pgEst) : null), pgtoEstimado: !p.dataPgto && !!pgEst, porCota: num(p.porCota), qtd: q, valor: q * num(p.porCota), fonte: p.fonte === 'api' ? 'api' : 'anunciado', origem: p.origem || '', label: p.label || '', id: p.id });
   });
   const de = parseISO(deISO), ate = parseISO(ateISO);
   state.assets.forEach(a => {
@@ -917,8 +956,13 @@ function linhaDoTempo(dias) {
 }
 
 // =====================================================================
-// ATUALIZAÇÃO AO VIVO (brapi + Banco Central)
+// DADOS DE MERCADO (coleta automática no GitHub) + BANCO CENTRAL AO VIVO
 // =====================================================================
+const GH = { dono: 'Ggmata7', pub: 'carteirapro', priv: 'carteirapro-dados', arq: 'carteira.json' };
+const MERCADO_URLS = [`https://raw.githubusercontent.com/${GH.dono}/${GH.pub}/main/dados/mercado.json`, 'dados/mercado.json'];
+let mercado = null; try { mercado = JSON.parse(localStorage.getItem('carteirapro_mercado') || 'null'); } catch (e) { /* sem cache */ }
+let ghToken = ''; try { ghToken = localStorage.getItem('carteirapro_gh') || ''; } catch (e) { /* sem storage */ }
+
 async function fetchJSON(url, ms = 12000) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
   try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); return r; } finally { clearTimeout(t); }
@@ -932,87 +976,195 @@ async function serieBCB(cod) {
   return { valor: Number(String(it.valor).replace(',', '.')), data: brToISO(it.data) };
 }
 
-function aplicarDividendos(ticker, cash) {
-  if (!Array.isArray(cash)) return 0;
-  const hj = hoje(); const lim0 = iso(addDias(hj, -120)), lim1 = iso(addDias(hj, 120)), ano = iso(addDias(hj, -365));
-  let n = 0, soma12 = 0, ultimo = null;
-  cash.forEach(c => {
-    const dc = c.lastDatePrior ? String(c.lastDatePrior).slice(0, 10) : null; const pg = c.paymentDate ? String(c.paymentDate).slice(0, 10) : null; const rate = num(c.rate);
-    if (!dc || rate <= 0) return;
-    if (dc >= ano && dc <= hojeISO()) { soma12 += rate; if (!ultimo || dc > ultimo.dc) ultimo = { dc, pg, rate }; }
-    if (dc < lim0 || dc > lim1) return;
-    const id = `api_${ticker}_${dc}_${(c.label || 'D').replace(/\W/g, '')}_${rate}`;
-    const ex = state.proventos.find(p => p.id === id);
-    const reg = { id, ticker, status: 'anunciado', fonte: 'api', dataCom: dc, dataPgto: pg, porCota: rate, label: c.label || '' };
-    if (ex) Object.assign(ex, reg); else { state.proventos.push(reg); n++; }
-  });
-  const a = state.assets.find(x => x.ticker === ticker);
-  if (a && a.classe === 'Ação' && a.cotacao > 0 && soma12 > 0) a.dy12m = round2(soma12 / a.cotacao * 100);
-  if (a && ultimo) a.ultimo = { dataCom: ultimo.dc, dataPgto: ultimo.pg, porCota: ultimo.rate };
-  return n;
+async function carregarMercado() {
+  for (const u of MERCADO_URLS) {
+    try {
+      const r = await fetchJSON(u + '?t=' + Date.now(), 15000);
+      if (!r.ok) continue;
+      const m = await r.json();
+      if (m && m.ativos) return m;
+    } catch (e) { /* tenta a próxima */ }
+  }
+  return null;
 }
 
-async function cotar(ticker, token, comDiv, tentativa = 0) {
-  const teste = TEST_TICKERS.includes(ticker);
-  const qs = [];
-  if (token && !teste) qs.push('token=' + encodeURIComponent(token));
-  if (comDiv) qs.push('dividends=true');
-  const r = await fetchJSON(`https://brapi.dev/api/quote/${encodeURIComponent(ticker)}${qs.length ? '?' + qs.join('&') : ''}`);
-  if ((r.status === 403 || r.status === 402) && comDiv) { if (!teste) state.planoDividendos = false; return cotar(ticker, token, false, tentativa); }
-  if (r.status === 429 && tentativa < 2) { await new Promise(ok => setTimeout(ok, 3500 * (tentativa + 1))); return cotar(ticker, token, comDiv, tentativa + 1); }
-  if (r.status === 401) throw new Error('token');
-  if (r.status === 429) throw new Error('limite');
+function acharTesouro(nome, lista) {
+  const n = String(nome || '').toLowerCase(); const ano = (n.match(/20\d\d/) || [])[0];
+  const tipo = n.includes('selic') ? 'Tesouro Selic' : n.includes('renda+') ? 'Tesouro Renda+ Aposentadoria Extra' : n.includes('educa') ? 'Tesouro Educa+'
+    : n.includes('ipca') ? (n.includes('juros') ? 'Tesouro IPCA+ com Juros Semestrais' : 'Tesouro IPCA+')
+    : (n.includes('prefixado') || n.includes('pré')) ? (n.includes('juros') ? 'Tesouro Prefixado com Juros Semestrais' : 'Tesouro Prefixado') : null;
+  if (!tipo) return null;
+  return lista.filter(t => t.titulo === tipo && (!ano || String(t.vencimento || '').startsWith(ano))).sort((a, b) => String(b.vencimento).localeCompare(String(a.vencimento)))[0] || null;
+}
+
+function aplicarMercado(m) {
+  mercado = m; try { localStorage.setItem('carteirapro_mercado', JSON.stringify(m)); } catch (e) { /* cheio */ }
+  if (m.macro && m.macro.selic && (!state.macro.cdiData || String(m.macro.cdiData || '') >= String(state.macro.cdiData || ''))) state.macro = { ...state.macro, ...m.macro, em: Date.parse(m.geradoEm) };
+  [...state.assets, ...state.radar].forEach(a => {
+    const x = m.ativos[a.ticker]; if (!x || a.classe === 'Renda Fixa') return;
+    if (x.cotacao) { a.cotacao = x.cotacao; a.cotacaoEm = x.cotacaoEm; }
+    if (x.variacaoDia != null) a.variacaoDia = x.variacaoDia;
+    if (x.dy12m) a.dy12m = x.dy12m;
+    if (x.pvp) a.pvp = x.pvp;
+    if ((!a.nome || a.nome === a.ticker) && x.nome) a.nome = x.nome;
+    if (x.ultimoProvento) { a.ultimo = { dataCom: x.ultimoProvento.dataCom, dataPgto: x.ultimoProvento.dataPgto, porCota: x.ultimoProvento.valor }; if (isFundo(a.classe)) a.ultimoDiv = x.ultimoProvento.valor; }
+  });
+  const lim0 = iso(addDias(hoje(), -150)), lim1 = iso(addDias(hoje(), 150)); const novos = [];
+  state.assets.forEach(a => {
+    const x = m.ativos[a.ticker]; if (!x) return;
+    (x.proventos || []).forEach(p => { if (p.dataCom < lim0 || p.dataCom > lim1 || p.tipo === 'Amortização') return; novos.push({ id: `mk_${a.ticker}_${p.dataCom}_${p.valor}`, ticker: a.ticker, status: 'anunciado', fonte: 'api', origem: p.fonte, dataCom: p.dataCom, dataPgto: p.dataPgto || null, porCota: p.valor, label: p.tipo || '' }); });
+  });
+  state.proventos = state.proventos.filter(p => p.fonte !== 'api').concat(novos);
+  if (m.tesouro && Array.isArray(m.tesouro.titulos)) state.radar.filter(r => r.classe === 'Renda Fixa').forEach(r => {
+    const t = acharTesouro(r.nome, m.tesouro.titulos);
+    if (t && t.taxaCompra != null) { r.rf = { ...(r.rf || {}), taxa: t.taxaCompra }; r.tesouroInfo = { titulo: t.titulo, vencimento: t.vencimento, pu: t.puCompra, data: m.tesouro.data }; }
+  });
+}
+
+async function cotarBrapi(ticker, token) {
+  const r = await fetchJSON(`https://brapi.dev/api/quote/${encodeURIComponent(ticker)}?token=${encodeURIComponent(token)}`);
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  const j = await r.json(); const q = j && j.results && j.results[0];
-  if (!q || !num(q.regularMarketPrice)) throw new Error('sem cotação');
-  if (comDiv && q.dividendsData && !teste) state.planoDividendos = true;
+  const q = ((await r.json()).results || [])[0]; if (!q || !num(q.regularMarketPrice)) throw new Error('sem cotação');
   return q;
+}
+
+async function pedirColeta() {
+  if (!ghToken) return false;
+  let ult = 0; try { ult = num(localStorage.getItem('carteirapro_pedido')); } catch (e) { /* */ }
+  if (Date.now() - ult < 8 * 60000) return 'recente';
+  try {
+    const r = await gh('POST', `/repos/${GH.dono}/${GH.pub}/actions/workflows/coletar.yml/dispatches`, { ref: 'main' });
+    if (r.status === 204) { try { localStorage.setItem('carteirapro_pedido', String(Date.now())); } catch (e) { /* */ } return true; }
+  } catch (e) { /* sem rede */ }
+  return false;
+}
+let _espera = null;
+function aguardarColeta(antes) {
+  clearInterval(_espera); let n = 0;
+  _espera = setInterval(async () => {
+    n++; const m = await carregarMercado();
+    if (m && m.geradoEm !== antes) { clearInterval(_espera); aplicarMercado(m); saveState(); renderAll(); toast('Coleta nova chegou: cotações, proventos e notícias atualizados.'); }
+    else if (n >= 16) clearInterval(_espera);
+  }, 30000);
 }
 
 async function atualizarDados(manual = false) {
   if (refreshing) return; refreshing = true; setRefreshUI(true);
-  const info = { macro: false, ok: 0, total: 0, falhas: [], semToken: [], novosProv: 0, erroToken: false };
   try {
     try {
       const [s, c, i] = await Promise.all([serieBCB(432), serieBCB(4389), serieBCB(13522)]);
-      state.macro = { selic: s.valor, cdi: c.valor, ipca: i.valor, selicData: s.data, cdiData: c.data, ipcaData: i.data, em: Date.now() };
-      info.macro = true;
-    } catch (e) { /* mantém último valor */ }
-
-    const token = (state.brapiToken || '').trim();
-    const mapa = new Map();
-    state.assets.filter(a => a.classe !== 'Renda Fixa').forEach(a => mapa.set(a.ticker, a));
-    state.radar.filter(r => r.classe !== 'Renda Fixa' && !mapa.has(r.ticker)).forEach(r => mapa.set(r.ticker, r));
-    const tickers = [...mapa.keys()];
-    const diaDiv = state.divDia !== hojeISO();
-    await pool(tickers, 3, async t => {
-      const teste = TEST_TICKERS.includes(t);
-      if (!token && !teste) { info.semToken.push(t); return; }
-      info.total++;
-      const naCarteira = state.assets.some(a => a.ticker === t);
-      const comDiv = naCarteira && diaDiv && (teste || state.planoDividendos !== false);
-      try {
-        const q = await cotar(t, token, comDiv);
-        const preco = round2(num(q.regularMarketPrice)); const quando = q.regularMarketTime || new Date().toISOString();
-        [state.assets.find(a => a.ticker === t), state.radar.find(r => r.ticker === t)].forEach(o => { if (o) { o.cotacao = preco; o.cotacaoEm = quando; if (!o.nome || o.nome === t) o.nome = q.longName || q.shortName || t; } });
-        if (q.dividendsData) info.novosProv += aplicarDividendos(t, q.dividendsData.cashDividends);
-        info.ok++;
-      } catch (e) { if (e.message === 'token') info.erroToken = true; info.falhas.push(t); }
+      state.macro = { ...state.macro, selic: s.valor, cdi: c.valor, ipca: i.valor, selicData: s.data, cdiData: c.data, ipcaData: i.data, em: Date.now() };
+    } catch (e) { /* mantém último */ }
+    const m = await carregarMercado(); if (m) aplicarMercado(m);
+    const token = (state.brapiToken || '').trim(); let okB = 0;
+    if (token) await pool(state.assets.concat(state.radar).filter(a => a.classe !== 'Renda Fixa').map(a => a.ticker), 3, async t => {
+      try { const q = await cotarBrapi(t, token); [state.assets.find(a => a.ticker === t), state.radar.find(r => r.ticker === t)].forEach(o => { if (o) { o.cotacao = round2(num(q.regularMarketPrice)); o.cotacaoEm = q.regularMarketTime || new Date().toISOString(); } }); okB++; } catch (e) { /* segue */ }
     });
-    if (diaDiv && info.ok > 0) state.divDia = hojeISO();
+    const pedido = manual ? await pedirColeta() : false;
     state.lastRefresh = Date.now();
-    const partes = [];
-    partes.push(info.total ? `${info.ok}/${info.total} cotações` : 'sem cotações');
-    if (info.semToken.length) partes.push(`${info.semToken.length} sem token`);
-    if (!info.macro) partes.push('BCB indisponível');
-    if (info.erroToken) partes.push('token inválido');
-    state.refreshInfo = partes.join(' • ');
+    state.refreshInfo = (m ? 'mercado ok' : 'mercado indisponível') + (token ? ` • brapi ${okB}` : '');
     saveState(); renderAll();
-    if (manual) toast(info.erroToken ? 'Token da brapi inválido. Confira nas configurações.' : `Atualizado: ${state.refreshInfo}${info.novosProv ? ` • ${info.novosProv} proventos anunciados` : ''}`);
+    if (manual) toast(pedido === true ? 'Atualizado. Pedi uma coleta nova ao GitHub; chega em ~3 min.' : pedido === 'recente' ? 'Atualizado. Já tem uma coleta nova a caminho.' : m ? `Atualizado com a coleta de ${tempoRel(Date.parse(m.geradoEm))}.` : 'Sem conexão com os dados de mercado.');
+    if (pedido === true) aguardarColeta(m ? m.geradoEm : null);
+    sincronizarTickers();
   } finally { refreshing = false; setRefreshUI(false); }
 }
 function setRefreshUI(on) { const i = $('refresh-icon'); if (i) i.classList.toggle('spin', on); const p = $('ptr-icon'); if (p) p.classList.toggle('spin', on); if (!on) { const el = $('ptr'); el.style.opacity = 0; el.style.transform = 'translate(-50%,0)'; } }
 function precisaAtualizar() { return !state.lastRefresh || Date.now() - state.lastRefresh > 30 * 60 * 1000; }
+
+// =====================================================================
+// GITHUB: CARTEIRA NO REPOSITÓRIO PRIVADO
+// =====================================================================
+function b64enc(str) { const b = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin); }
+function b64dec(b64) { const bin = atob(String(b64).replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+async function gh(metodo, caminho, corpo) {
+  return fetch('https://api.github.com' + caminho, { method: metodo, cache: 'no-store', headers: { Authorization: 'Bearer ' + ghToken, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(corpo ? { 'Content-Type': 'application/json' } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
+}
+async function ghLer(repo, arq) {
+  const r = await gh('GET', `/repos/${GH.dono}/${repo}/contents/${arq}?ref=main`);
+  if (r.status === 404) return { json: null, sha: null };
+  if (r.status === 401) throw new Error('chave inválida ou expirada');
+  if (r.status === 403) throw new Error('chave sem permissão para ' + repo);
+  if (!r.ok) throw new Error('GitHub ' + r.status);
+  const j = await r.json(); return { json: JSON.parse(b64dec(j.content)), sha: j.sha };
+}
+async function ghGravar(repo, arq, obj, sha, msg) {
+  const r = await gh('PUT', `/repos/${GH.dono}/${repo}/contents/${arq}`, { message: msg, content: b64enc(JSON.stringify(obj, null, 1) + '\n'), branch: 'main', ...(sha ? { sha } : {}) });
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return (await r.json()).content.sha;
+}
+
+const sync = { sha: null, hash: null, timer: null, estado: ghToken ? 'pendente' : 'off', erro: '', quando: null };
+const VOLATEIS = ['cotacao', 'cotacaoEm', 'variacaoDia', 'dy12m', 'pvp', 'ultimo', 'ultimoDiv', 'tesouroInfo', 'nome'];
+function dadosPessoais() {
+  return { version: 2, atualizadoEm: state.atualizadoEm || null, desde: state.desde, perfil: state.perfil, metas: state.metas, aporte: state.aporte, caixa: state.caixa,
+    assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup };
+}
+function hashPessoal() {
+  const limpa = a => { const c = { ...a }; VOLATEIS.forEach(k => delete c[k]); if (c.rf && a.classe === 'Renda Fixa' && state.radar.includes(a)) c.rf = { indexador: c.rf.indexador }; return c; };
+  const d = dadosPessoais(); delete d.atualizadoEm; delete d.lastBackup;
+  d.assets = d.assets.map(limpa); d.radar = d.radar.map(limpa);
+  return JSON.stringify(d);
+}
+function agendarPush() { if (!ghToken) return; clearTimeout(sync.timer); sync.estado = 'pendente'; sync.timer = setTimeout(pushPessoal, 2500); }
+async function pushPessoal() {
+  if (!ghToken) return; sync.estado = 'enviando'; renderSyncInfo();
+  try {
+    const d = dadosPessoais();
+    try { sync.sha = await ghGravar(GH.priv, GH.arq, d, sync.sha, 'app: carteira atualizada'); }
+    catch (e) { if (e.status === 409 || e.status === 422) { sync.sha = (await ghLer(GH.priv, GH.arq)).sha; sync.sha = await ghGravar(GH.priv, GH.arq, d, sync.sha, 'app: carteira atualizada'); } else throw e; }
+    sync.hash = hashPessoal(); sync.estado = 'ok'; sync.quando = Date.now(); sync.erro = '';
+  } catch (e) { sync.estado = 'erro'; sync.erro = e.message; }
+  renderSyncInfo();
+}
+async function pullPessoal() {
+  if (!ghToken) return; sync.estado = 'baixando'; renderSyncInfo();
+  try {
+    const r = await ghLer(GH.priv, GH.arq); sync.sha = r.sha; const rem = r.json;
+    if (!rem) { state.syncOk = true; persistir(); await pushPessoal(); return; }
+    const remT = num(rem.atualizadoEm), locT = num(state.atualizadoEm);
+    if (state.assets.length === 0 || !state.syncOk || remT > locT) {
+      const novo = migrar({ ...rem, version: 2 });
+      ['brapiToken', 'autoRefresh', 'lastRefresh', 'refreshInfo', 'privacyMode', 'theme', 'macro'].forEach(k => { novo[k] = state[k]; });
+      novo.proventos = novo.proventos.concat(state.proventos.filter(p => p.fonte === 'api'));
+      novo.atualizadoEm = remT || Date.now(); novo.syncOk = true;
+      state = novo; if (mercado) aplicarMercado(mercado);
+      sync.hash = hashPessoal(); persistir(); renderAll();
+    } else if (locT > remT) { state.syncOk = true; persistir(); await pushPessoal(); return; }
+    else { state.syncOk = true; sync.hash = hashPessoal(); persistir(); }
+    sync.estado = 'ok'; sync.quando = Date.now(); sync.erro = '';
+  } catch (e) { sync.estado = 'erro'; sync.erro = e.message; }
+  renderSyncInfo();
+}
+async function sincronizarTickers() {
+  if (!ghToken || sincronizarTickers.rodando) return;
+  const precisa = new Map(); state.assets.concat(state.radar).filter(a => a.classe !== 'Renda Fixa').forEach(a => precisa.set(a.ticker, a.classe));
+  const conhecidos = new Set(mercado ? Object.keys(mercado.ativos) : []);
+  const faltam = [...precisa.keys()].filter(t => !conhecidos.has(t)); if (!faltam.length) return;
+  sincronizarTickers.rodando = true;
+  try {
+    const r = await ghLer(GH.pub, 'coletor/ativos.json'); const cfg = r.json || { ativos: [] };
+    const tem = new Set(cfg.ativos.map(a => a.ticker)); const add = faltam.filter(t => !tem.has(t));
+    if (!add.length) return;
+    add.forEach(t => cfg.ativos.push({ ticker: t, classe: precisa.get(t) }));
+    await ghGravar(GH.pub, 'coletor/ativos.json', cfg, r.sha, `app: acompanhar ${add.join(', ')}`);
+    toast(`${add.join(', ')} entrou na coleta automática. Dados em ~3 min.`); aguardarColeta(mercado ? mercado.geradoEm : null);
+  } catch (e) { /* tenta na próxima */ } finally { sincronizarTickers.rodando = false; }
+}
+async function conectarGitHub() {
+  const v = $('cfg-gh').value.trim();
+  if (!v) { ghToken = ''; try { localStorage.removeItem('carteirapro_gh'); } catch (e) { /* */ } sync.estado = 'off'; renderSyncInfo(); return toast('Chave removida deste aparelho.'); }
+  ghToken = v; try { localStorage.setItem('carteirapro_gh', v); } catch (e) { /* */ }
+  $('cfg-gh-status').textContent = 'Conectando...';
+  await pullPessoal();
+  if (sync.estado === 'ok') { toast('Conectado. Carteira sincronizada com o GitHub.'); atualizarDados(false); }
+  else toast('Não conectou: ' + sync.erro);
+}
+function renderSyncInfo() {
+  renderHeader();
+  const el = $('cfg-gh-status'); if (!el) return;
+  el.textContent = !ghToken ? 'Não conectado. A carteira fica só neste aparelho.' : sync.estado === 'ok' ? `Sincronizado com ${GH.dono}/${GH.priv} ${tempoRel(sync.quando)}.` : sync.estado === 'erro' ? `Erro na sincronização: ${sync.erro}` : 'Sincronizando...';
+}
 
 // =====================================================================
 // RENDER GERAL
@@ -1030,7 +1182,11 @@ function renderTabs() {
   document.querySelectorAll('.tab-btn').forEach(b => { b.className = 'tab-btn flex flex-col items-center py-1 rounded-xl ' + (b.dataset.tab === activeTab ? 'text-violet-600 dark:text-violet-400' : 'text-zinc-500 dark:text-zinc-400'); });
 }
 function tempoRel(ms) { if (!ms) return 'nunca'; const m = Math.round((Date.now() - ms) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; return `há ${Math.round(h / 24)} d`; }
-function renderHeader() { $('header-status').textContent = state.lastRefresh ? `Atualizado ${tempoRel(state.lastRefresh)} • ${state.refreshInfo || ''}` : (state.brapiToken ? 'Puxe a tela para atualizar' : 'Sem dados ao vivo ainda'); }
+function renderHeader() {
+  const p = [mercado && mercado.geradoEm ? 'Mercado ' + tempoRel(Date.parse(mercado.geradoEm)) : 'Sem dados de mercado'];
+  p.push(!ghToken ? 'só neste aparelho' : sync.estado === 'ok' ? 'sincronizado' : sync.estado === 'erro' ? 'erro de sincronização' : 'sincronizando');
+  $('header-status').textContent = p.join(' • ');
+}
 
 function badgeCor(tipo) { return tipo === 'warn' ? 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-300' : tipo === 'bad' ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300' : tipo === 'good' ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-sky-500/10 border-sky-500/25 text-sky-700 dark:text-sky-300'; }
 
@@ -1040,14 +1196,16 @@ function renderResumo(s) {
   $('onboarding').innerHTML = vazio ? `
     <div class="card space-y-3 border-violet-500/40">
       <h3 class="text-base font-bold">Bem-vindo à v2</h3>
-      <p class="sub leading-relaxed">Sua carteira não vem dentro do app (o código é público). Importe o arquivo <strong>carteirapro-importar.json</strong> ou o backup do app antigo. Os dados ficam só neste aparelho.</p>
+      <p class="sub leading-relaxed">Sua carteira não vem dentro do app (o código é público). Conecte sua chave do GitHub para baixar a carteira do repositório privado, ou importe o arquivo <strong>carteirapro-importar.json</strong>.</p>
+      <button type="button" data-open="modal-config" class="btn-pri w-full"><i data-lucide="link" class="w-4 h-4"></i>Conectar GitHub</button>
       <div class="grid grid-cols-2 gap-2">
-        <label class="btn-pri cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
+        <label class="btn cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
         <button type="button" id="onb-novo" class="btn"><i data-lucide="plus" class="w-4 h-4"></i>Começar do zero</button>
       </div>
     </div>` : '';
   const ban = [];
-  if (!state.brapiToken) ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('info')} text-xs leading-relaxed" data-open="modal-config"><strong>Cotações ao vivo:</strong> cole seu token gratuito da brapi.dev nas configurações. Sem ele, só PETR4, VALE3, ITUB4 e MGLU3 atualizam.</button>`);
+  if (!ghToken) ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('info')} text-xs leading-relaxed" data-open="modal-config"><strong>Conecte o GitHub:</strong> cole sua chave github_pat nas configurações para guardar a carteira no repositório privado e pedir coletas na hora.</button>`);
+  if (sync.estado === 'erro') ban.push(`<button type="button" class="w-full text-left p-3.5 rounded-2xl border ${badgeCor('bad')} text-xs leading-relaxed" data-open="modal-config"><strong>Sincronização falhou:</strong> ${esc(sync.erro)}. Suas mudanças estão salvas neste aparelho.</button>`);
   $('resumo-banner').innerHTML = ban.join('');
 
   $('kpi-total').textContent = fmtBRL(s.totalAtual);
@@ -1123,6 +1281,11 @@ function renderResumo(s) {
       <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${cor}" style="width:${Math.min(100, p).toFixed(1)}%"></div></div></div>`;
   }).join('') : '<p class="sub">Sem posições.</p>';
 
+  // Notícias
+  const tksN = state.assets.filter(a => a.classe !== 'Renda Fixa' && (s.met[a.ticker] || {}).qtd > 0).map(a => a.ticker);
+  const ns = itensNoticias(tksN, 8);
+  $('resumo-noticias').innerHTML = ns.length ? ns.map(noticiaHTML).join('') : `<p class="sub">${mercado ? 'Sem notícias recentes.' : 'As notícias chegam com a primeira coleta automática.'}</p>`;
+
   // Próximos 30 dias
   $('resumo-proximos').innerHTML = itensTimelineHTML(linhaDoTempo(30).slice(0, 8), true) || '<p class="sub">Nada nos próximos 30 dias.</p>';
 }
@@ -1135,7 +1298,7 @@ function itensTimelineHTML(itens, compacto) {
     const det = it.tipo === 'com' ? `Ex: ${fmtDc(e.dataEx)}${e.dataPgto ? ` • paga ${fmtDc(e.dataPgto)}` : ''}` : `Com: ${fmtDc(e.dataCom)}`;
     return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs">
       <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap">${chip}<strong>${esc(e.ticker)}</strong>${e.label ? `<span class="text-zinc-500">${esc(e.label)}</span>` : ''}</div>
-      <p class="text-[11px] text-zinc-500 mt-0.5">${compacto ? fmtDs(it.data) + ' • ' : ''}${det} • ${est ? 'estimado' : 'anunciado'}</p></div>
+      <p class="text-[11px] text-zinc-500 mt-0.5">${compacto ? fmtDs(it.data) + ' • ' : ''}${det} • ${est ? 'estimado' : e.pgtoEstimado && it.tipo === 'pgto' ? 'valor oficial, data estimada' : 'anunciado' + (e.origem ? ' (' + esc(e.origem) + ')' : '')}</p></div>
       <div class="text-right shrink-0"><p class="font-bold ${it.tipo === 'pgto' ? 'text-emerald-500' : ''}">${fmtBRL(e.valor)}</p><p class="text-[10px] text-zinc-500">${fmtQtd(e.qtd)} × ${e.porCota.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</p></div>
     </div>`;
   }).join('');
@@ -1169,9 +1332,10 @@ function renderCarteira(s) {
         <span>${rf ? 'Bruto de IR, estimado' : `DY 12M: <strong class="text-zinc-900 dark:text-zinc-100">${fmtPct(a.dy12m)}</strong>${a.pvp ? ` • P/VP ${a.pvp.toFixed(2)}` : ''}`}</span>
         <span>Renda: <strong class="text-emerald-500">${fmtBRL(m.rendaMensal)}/mês</strong></span>
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" data-trade="${esc(a.ticker)}" class="btn-pri">Comprar / vender</button>
-        <button type="button" data-editar="${esc(a.ticker)}" class="btn">Editar e histórico</button>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-trade="${esc(a.ticker)}" class="btn-pri px-2">Negociar</button>
+        <button type="button" data-noticias="${esc(a.ticker)}" class="btn px-2">Detalhes</button>
+        <button type="button" data-editar="${esc(a.ticker)}" class="btn px-2">Editar</button>
       </div>
     </div>`;
   }).join('') : `<div class="col-span-full p-8 text-center card text-sm text-zinc-500">Nenhum ativo neste filtro.</div>`;
@@ -1381,8 +1545,8 @@ function renderDecisao(s) {
         <div class="text-right">${rf ? `<p class="text-sm font-bold">${esc(rotuloRF(r.rf))}</p><p class="text-[11px] text-emerald-500 font-semibold">≈ ${fmtPct1(taxaRFAnual(r.rf) * 100)} a.a.</p>` : `<p class="text-sm font-bold">${fmtPreco(r.cotacao)}</p><p class="text-[11px] font-semibold text-emerald-500">DY ${fmtPct(r.dy12m)}</p>`}</div>
       </div><p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${esc(r.nota)}</p></div>
       <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-2 border-t border-zinc-200 dark:border-iosborder">
-        <span>${r.pvp ? `P/VP <strong>${r.pvp.toFixed(2)}</strong> • ` : ''}${r.cotacaoEm ? 'cot. ' + tempoRel(new Date(r.cotacaoEm).getTime()) : rf ? 'taxa pelo CDI/IPCA atual' : 'cot. de referência'}</span>
-        <button type="button" data-radar-edit="${esc(r.ticker)}" class="btn px-3 py-1.5">Editar</button>
+        <span>${r.pvp ? `P/VP <strong>${r.pvp.toFixed(2)}</strong> • ` : ''}${r.cotacaoEm ? 'cot. ' + tempoRel(new Date(r.cotacaoEm).getTime()) : rf ? (r.tesouroInfo ? `Tesouro ${fmtDc(r.tesouroInfo.data)}` : 'taxa de referência') : 'cot. de referência'}</span>
+        <span class="flex gap-1.5">${rf ? '' : `<button type="button" data-noticias="${esc(r.ticker)}" class="btn px-3 py-1.5">Detalhes</button>`}<button type="button" data-radar-edit="${esc(r.ticker)}" class="btn px-3 py-1.5">Editar</button></span>
       </div></div>`;
   }).join('');
 }
@@ -1432,6 +1596,97 @@ function renderFuturo(s) {
       <div class="w-full h-2 rounded-full bg-zinc-300 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full ${falta ? 'bg-violet-500' : 'bg-emerald-500'}" style="width:${pct.toFixed(1)}%"></div></div>
       <div class="flex justify-between text-[11px] text-zinc-500"><span>Você tem ${fmtQtd(q)}</span><span>Número mágico: ${mg}</span></div></div>`;
   }).join('') : '<p class="sub">Cadastre FIIs/FI-Infra com o último provento por cota.</p>';
+}
+
+// =====================================================================
+// NOTÍCIAS E DETALHES DO ATIVO
+// =====================================================================
+function itensNoticias(tickers, limite) {
+  if (!mercado) return [];
+  const out = [];
+  tickers.forEach(t => { const x = mercado.ativos[t]; if (!x) return; (x.documentos || []).forEach(d => out.push({ ...d, ticker: t, oficial: true })); (x.noticias || []).forEach(n => out.push({ ...n, ticker: t, oficial: false })); });
+  const vistos = new Set();
+  return out.filter(n => { const k = String(n.titulo || '').toLowerCase().slice(0, 60); if (!k || vistos.has(k)) return false; vistos.add(k); return true; })
+    .sort((a, b) => String(b.data || '').localeCompare(String(a.data || ''))).slice(0, limite);
+}
+function noticiaHTML(n) {
+  const d = String(n.data || ''); const quando = d.length > 10 ? tempoRel(Date.parse(d)) : d ? fmtD(d) : '';
+  const link = /^https?:\/\//.test(n.link || '') ? n.link : '#';
+  return `<a href="${esc(link)}" target="_blank" rel="noopener" class="block p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs hover:ring-1 ring-violet-500">
+    <div class="flex items-center gap-1.5 mb-1 min-w-0"><span class="chip bg-violet-500/15 text-violet-500">${esc(n.ticker)}</span>${n.oficial ? '<span class="chip bg-amber-500/15 text-amber-600 dark:text-amber-400">Oficial</span>' : ''}<span class="text-[10px] text-zinc-500 truncate">${esc(n.fonte || '')}${quando ? ' • ' + esc(quando) : ''}</span></div>
+    <p class="font-semibold leading-snug">${esc(n.titulo)}</p></a>`;
+}
+function abrirDetalhes(t) {
+  const a = infoAtivo(t); const x = mercado && mercado.ativos[t]; const s = resumo(); const m = s.met[t];
+  $('nt-titulo').textContent = t + (a && a.nome && a.nome !== t ? ' — ' + a.nome : '');
+  const ind = [];
+  if (x) {
+    ind.push(['Cotação', x.cotacao ? fmtPreco(x.cotacao) + (x.variacaoDia != null ? ` (${fmtPct(x.variacaoDia, true)} no dia)` : '') : '-']);
+    if (x.dy12m != null) ind.push(['DY 12 meses', fmtPct(x.dy12m)]);
+    if (x.proventos12m) ind.push(['Proventos 12 meses', 'R$ ' + num(x.proventos12m).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) + '/cota']);
+    if (x.vpCota) ind.push(['Valor patrimonial/cota', fmtPreco(x.vpCota) + (x.vpData ? ' (' + fmtMes(ym(x.vpData)) + ')' : '')]);
+    if (x.pvp) ind.push(['P/VP', num(x.pvp).toFixed(2)]);
+    if (x.dyMesCVM) ind.push(['DY do mês (CVM)', fmtPct(x.dyMesCVM)]);
+    if (x.cotistas) ind.push(['Cotistas', x.cotistas.toLocaleString('pt-BR')]);
+    if (x.patrimonio) ind.push(['Patrimônio do fundo', 'R$ ' + (x.patrimonio / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mi']);
+  }
+  if (m && m.qtd > 0) { ind.push(['Sua posição', `${fmtQtd(m.qtd)} un • ${fmtBRL(m.valorAtual)}`]); ind.push(['Seu preço médio', fmtBRL(m.pm)]); }
+  const provs = x ? [...(x.proventos || [])].reverse().slice(0, 8) : [];
+  const ns = itensNoticias([t], 12);
+  $('nt-corpo').innerHTML = `${!x ? '<p class="sub">Este ticker ainda não está na coleta automática. Com a chave do GitHub conectada, ele entra sozinho em poucos minutos.</p>' : ''}
+    ${ind.length ? `<div class="grid grid-cols-2 gap-2">${ind.map(([k, v]) => `<div class="tile p-2.5"><span class="text-[10px] text-zinc-500 block">${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div>` : ''}
+    ${provs.length ? `<div class="space-y-1.5"><p class="font-semibold">Proventos recentes</p>${provs.map(p => `<div class="flex justify-between gap-2 p-2 rounded-xl tile"><span>Com ${fmtD(p.dataCom)}${p.dataPgto ? ' • paga ' + fmtD(p.dataPgto) : ''}</span><span class="text-right"><strong>R$ ${num(p.valor).toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</strong> <span class="text-zinc-500">${esc(p.fonte)}</span></span></div>`).join('')}</div>` : ''}
+    <div class="space-y-2"><p class="font-semibold">Notícias e documentos</p>${ns.length ? ns.map(noticiaHTML).join('') : '<p class="sub">Nada recente.</p>'}</div>`;
+  abrir('modal-noticias');
+}
+
+// =====================================================================
+// IMPORTAR EXCEL DA ÁREA DO INVESTIDOR B3
+// =====================================================================
+function carregarScript(src) { return new Promise((ok, err) => { if (window.XLSX) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => err(new Error('não carregou o leitor de Excel')); document.head.appendChild(s); }); }
+const semAcento = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+function numBR(v) { if (typeof v === 'number') return v; let t = String(v || '').replace(/[R$\s]/g, ''); if (!t || t === '-') return 0; if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); return Number(t) || 0; }
+function dataB3(v) { if (v instanceof Date) return iso(new Date(v.getFullYear(), v.getMonth(), v.getDate(), 12)); const t = String(v || '').trim(); return brToISO(t.slice(0, 10)) || (/^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : null); }
+function tickerB3(v) { let t = String(v || '').split(' - ')[0].trim().toUpperCase(); if (/^[A-Z]{4}\d{1,2}F$/.test(t)) t = t.slice(0, -1); return t; }
+async function importarB3(ev) {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  try {
+    await carregarScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: true });
+    const linhas = [];
+    wb.SheetNames.forEach(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { defval: '' }).forEach(r => { const o = {}; Object.keys(r).forEach(k => { o[semAcento(k)] = r[k]; }); linhas.push(o); }));
+    const desde = state.desde || '2000-01-01';
+    const temNeg = linhas.some(r => 'codigo de negociacao' in r);
+    const novosT = [], novosP = []; let ignorados = 0;
+    const existeTrade = t => state.trades.concat(novosT).some(x => x.ticker === t.ticker && x.tipo === t.tipo && Math.abs(num(x.qtd) - t.qtd) < 1e-6 && Math.abs(num(x.preco) - t.preco) < 0.01 && Math.abs(diasEntre(x.data, t.data)) <= 5);
+    const existeProv = (t, d) => state.proventos.concat(novosP).some(p => p.status === 'recebido' && p.ticker === t && (p.dataPgto === d || (!p.dataPgto && p.mes === ym(d))));
+    linhas.forEach(r => {
+      if ('codigo de negociacao' in r) {
+        const t = { ticker: tickerB3(r['codigo de negociacao']), tipo: semAcento(r['tipo de movimentacao']).startsWith('v') ? 'V' : 'C', data: dataB3(r['data do negocio']), qtd: numBR(r['quantidade']), preco: numBR(r['preco']) };
+        if (!t.ticker || !t.data || t.qtd <= 0 || t.preco <= 0) return;
+        if (t.data <= desde || existeTrade(t)) { ignorados++; return; }
+        novosT.push({ id: uid(), ...t, taxas: 0, origem: 'B3' });
+      } else if ('movimentacao' in r && 'produto' in r) {
+        const mov = semAcento(r['movimentacao']); const cred = semAcento(r['entrada/saida']).startsWith('c'); const d = dataB3(r['data']); const t = tickerB3(r['produto']);
+        if (!t || !d) return;
+        if (/rendimento|dividendo|juros sobre capital/.test(mov) && cred) {
+          const v = numBR(r['valor da operacao']); if (v <= 0) return;
+          if (existeProv(t, d)) { ignorados++; return; }
+          novosP.push({ id: uid(), ticker: t, status: 'recebido', valor: v, dataPgto: d, mes: ym(d), origem: 'B3' });
+        } else if (!temNeg && mov.includes('transferencia - liquidacao')) {
+          const tr = { ticker: t, tipo: cred ? 'C' : 'V', data: d, qtd: numBR(r['quantidade']), preco: numBR(r['preco unitario']) };
+          if (tr.qtd <= 0 || tr.preco <= 0) return;
+          if (tr.data <= desde || existeTrade(tr)) { ignorados++; return; }
+          novosT.push({ id: uid(), ...tr, taxas: 0, origem: 'B3' });
+        }
+      }
+    });
+    if (!novosT.length && !novosP.length) return toast(ignorados ? `Nada novo: ${ignorados} linhas já estavam no app ou são anteriores à posição inicial (${fmtD(desde)}).` : 'Não reconheci esse arquivo. Use o Excel de Negociação ou Movimentação da Área do Investidor.');
+    novosT.forEach(t => { if (!state.assets.some(a => a.ticker === t.ticker)) { const r = state.radar.find(x => x.ticker === t.ticker); state.assets.push(normalizarAtivo(r ? { ...r } : { ticker: t.ticker, classe: /11$/.test(t.ticker) ? 'FII/Fiagro' : 'Ação', cotacao: t.preco, exposicao: 'Outros' })); } });
+    state.trades.push(...novosT); state.proventos.push(...novosP);
+    saveState(); renderAll(); sincronizarTickers();
+    toast(`Importado da B3: ${novosT.length} movimentações e ${novosP.length} proventos${ignorados ? ` (${ignorados} repetidos ignorados)` : ''}.`);
+  } catch (e) { toast('Falha ao importar: ' + e.message); }
 }
 
 // =====================================================================
@@ -1501,7 +1756,7 @@ function salvarAtivo(e) {
     const q = num($('at-ini-qtd').value), pr = rf ? 1 : num($('at-ini-preco').value);
     if (q > 0 && pr > 0) state.trades.push({ id: uid(), ticker: t, tipo: 'C', data: $('at-ini-data').value || hojeISO(), qtd: q, preco: pr, taxas: 0 });
   }
-  saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} salvo.`);
+  saveState(); fechar('modal-ativo'); renderAll(); toast(`${t} salvo.`); sincronizarTickers();
 }
 
 function abrirTrade(ticker, qtd, preco, tipo = 'C') {
@@ -1544,7 +1799,7 @@ function salvarTrade(e) {
   if (tradeTipo === 'V' && !rf && q > (posicoes()[t] || { qtd: 0 }).qtd + 1e-9) { toast('Quantidade maior que a posição.'); return; }
   state.trades.push({ id: uid(), ticker: t, tipo: tradeTipo, data: $('tr-data').value || hojeISO(), qtd: q, preco: p, taxas: num($('tr-taxas').value) });
   if (!rf && $('tr-data').value === hojeISO()) a.cotacao = a.cotacaoEm ? a.cotacao : p;
-  saveState(); fechar('modal-trade'); renderAll(); toast(`${tradeTipo === 'C' ? 'Compra' : 'Venda'} de ${t} registrada.`);
+  saveState(); fechar('modal-trade'); renderAll(); toast(`${tradeTipo === 'C' ? 'Compra' : 'Venda'} de ${t} registrada.`); sincronizarTickers();
 }
 
 function abrirProv(modo, ticker, valor, data) {
@@ -1591,14 +1846,15 @@ function salvarRadar(e) {
   const classe = $('rd-classe').value;
   const r = normalizarAtivo({ ...(ant || {}), ticker: t, classe, nome: $('rd-nome').value.trim() || t, exposicao: $('rd-exp').value.trim() || 'Outros', dy12m: num($('rd-dy').value), pvp: $('rd-pvp').value === '' ? null : num($('rd-pvp').value), ultimoDiv: num($('rd-div').value), nota: $('rd-nota').value.trim(), cotacao: ant ? ant.cotacao : classe === 'Renda Fixa' ? 1 : 0, rf: classe === 'Renda Fixa' ? (ant && ant.rf) || { indexador: 'SELIC', taxa: 0.1 } : null });
   if (ant) state.radar = state.radar.map(x => x.ticker === orig ? r : x); else state.radar.push(r);
-  saveState(); fechar('modal-radar'); renderAll();
-  if (!ant && classe !== 'Renda Fixa') atualizarDados(false);
+  saveState(); fechar('modal-radar'); renderAll(); sincronizarTickers();
 }
 
 function abrirConfig() {
   $('cfg-token').value = state.brapiToken || ''; $('cfg-auto').checked = !!state.autoRefresh;
   $('cfg-dia').value = state.aporte.dia; $('cfg-lim').value = state.aporte.limiteAtivo; $('cfg-lime').value = state.aporte.limiteExposicao;
-  $('cfg-status').textContent = state.lastRefresh ? `Última atualização ${tempoRel(state.lastRefresh)}: ${state.refreshInfo}. Proventos via API: ${state.planoDividendos === true ? 'disponíveis no seu plano' : 'só para PETR4, VALE3, ITUB4 e MGLU3 no plano gratuito'}.` : 'Ainda não atualizado.';
+  $('cfg-gh').value = ghToken; renderSyncInfo();
+  const f = (mercado && mercado.fontes) || {}; const nomes = { yahoo: 'Cotações', bcb: 'Banco Central', fnet: 'Proventos B3', cvm: 'CVM fundos', ipe: 'CVM fatos relevantes', tesouro: 'Tesouro', noticias: 'Notícias' };
+  $('cfg-status').textContent = mercado ? `Última coleta automática ${tempoRel(Date.parse(mercado.geradoEm))}. ` + Object.entries(nomes).filter(([k]) => f[k]).map(([k, n]) => `${n}: ${f[k].ok ? 'ok' : 'falhou'}${f[k].ok && f[k].detalhe ? ' (' + f[k].detalhe + ')' : ''}`).join(' • ') : 'Ainda sem coleta automática.';
   $('cfg-backup-info').textContent = state.lastBackup ? `Último backup: ${new Date(state.lastBackup).toLocaleDateString('pt-BR')}.` : 'Nenhum backup exportado ainda.';
   $('btn-apagar').dataset.armed = ''; $('btn-apagar').innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>Apagar todos os dados deste aparelho';
   abrir('modal-config');
@@ -1668,6 +1924,7 @@ document.addEventListener('click', ev => {
   if (d.confirmar) { const [t, dt, v] = d.confirmar.split('|'); return abrirProv('recebido', t, v, dt); }
   if (d.registrar) { const [t, q, p] = d.registrar.split('|'); const a = infoAtivo(t); return abrirTrade(t, a && a.classe === 'Renda Fixa' ? q : q, a && a.classe === 'Renda Fixa' ? 1 : p); }
   if (d.radarEdit) return abrirRadar(d.radarEdit);
+  if (d.noticias) return abrirDetalhes(d.noticias);
   if (d.quick) { state.aporte.valor = num(d.quick); saveState(); return renderAll(); }
   if (d.perfil) { state.perfil = d.perfil; state.metas = { ...PROFILES[d.perfil].metas }; saveState(); return renderAll(); }
   if (d.tipo) { tradeTipo = d.tipo; return atualizarTradeUI(); }
@@ -1706,8 +1963,11 @@ $('btn-usar-sobra').addEventListener('click', e => { const v = num(e.currentTarg
 ['acoes', 'fiis', 'rf'].forEach(k => $('range-meta-' + k).addEventListener('input', e => { state.metas[k] = num(e.target.value); saveState(); renderDecisao(resumo()); lucide.createIcons(); }));
 ['sim-aporte', 'sim-anos', 'sim-taxa', 'sim-meta', 'sim-cresc', 'sim-ipca', 'sim-real', 'sim-reinvestir'].forEach(id => $(id).addEventListener('input', () => renderFuturo(resumo())));
 
+$('btn-gh-ver').addEventListener('click', () => { const i = $('cfg-gh'); i.type = i.type === 'password' ? 'text' : 'password'; });
+$('btn-gh-conectar').addEventListener('click', conectarGitHub);
+$('input-b3').addEventListener('change', importarB3);
 $('btn-token-ver').addEventListener('click', () => { const i = $('cfg-token'); i.type = i.type === 'password' ? 'text' : 'password'; });
-$('btn-cfg-testar').addEventListener('click', () => { salvarConfig(); state.divDia = null; atualizarDados(true).then(abrirConfig); });
+$('btn-cfg-testar').addEventListener('click', () => { salvarConfig(); atualizarDados(true).then(abrirConfig); });
 ['cfg-dia', 'cfg-lim', 'cfg-lime', 'cfg-auto', 'cfg-token'].forEach(id => $(id).addEventListener('change', () => { salvarConfig(); renderAll(); }));
 $('btn-tema').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); });
 $('btn-exportar').addEventListener('click', exportar);
@@ -1731,12 +1991,16 @@ window.addEventListener('touchmove', e => {
 }, { passive: true });
 window.addEventListener('touchend', () => { if (ptr.y0 != null && ptr.dy > 75) atualizarDados(true); else setRefreshUI(refreshing); ptr.y0 = null; ptr.dy = 0; });
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { renderHeader(); if (state.autoRefresh && precisaAtualizar() && state.assets.length) atualizarDados(false); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { renderHeader(); if (ghToken) pullPessoal(); if (state.autoRefresh && precisaAtualizar()) atualizarDados(false); } });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
+sync.hash = hashPessoal();
 renderAll();
-if (state.autoRefresh && precisaAtualizar() && state.assets.length) atualizarDados(false);
+(async () => {
+  if (ghToken) await pullPessoal();
+  if (state.autoRefresh && precisaAtualizar()) atualizarDados(false); else sincronizarTickers();
+})();
 setInterval(renderHeader, 60000);
 }
 </script>

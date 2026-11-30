@@ -1,0 +1,43 @@
+name: Coletar dados de mercado
+
+on:
+  schedule:
+    # Horários em UTC (Brasília = UTC-3): 10h17, 13h17, 16h47 e 20h41, dias úteis
+    - cron: '17 13 * * 1-5'
+    - cron: '17 16 * * 1-5'
+    - cron: '47 19 * * 1-5'
+    - cron: '41 23 * * 1-5'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['coletor/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coletar
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Coletar
+        env:
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+        run: python coletor/coletar.py
+      - name: Salvar se mudou
+        run: |
+          git config user.name "carteirapro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/mercado.json
+          if git diff --cached --quiet; then echo "Sem mudanças"; exit 0; fi
+          git commit -m "dados: coleta $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
