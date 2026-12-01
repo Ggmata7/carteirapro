@@ -1235,7 +1235,7 @@ function ccEhPagamento(l) { return /credit card payment|pagamento recebido|pagam
 function ccChave(l) { return String(l.loja || l.desc || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\d+\s*\/\s*\d+/g, '').replace(/[^A-Z* ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 22); }
 function ccRegra(l) { const k = ccChave(l); return k ? ccCfg().regras.find(r => r.chave && k.startsWith(r.chave)) : null; }
 function ccCategoria(l) { const c = ccCfg(); if (l.semDetalhe) return 'Sem detalhe'; if (c.cats[l.id]) return c.cats[l.id]; const r = ccRegra(l); if (r && r.cat) return r.cat; return (CC_CAT[l.cat] || [])[0] || 'Outros'; }
-function ccDonoDe(l) { if (l.semDetalhe) return null; const c = ccCfg(); const d = c.tags[l.id] || (ccRegra(l) || {}).dono; return c.donos.includes(d) ? d : c.donos[0]; }
+function ccDonoDe(l) { const c = ccCfg(); if (l.semDetalhe) return c.donos[0]; const d = c.tags[l.id] || (ccRegra(l) || {}).dono; return c.donos.includes(d) ? d : c.donos[0]; }
 function ccValor(l) { if (ccEhPagamento(l)) return 0; return l.t === 'CREDIT' ? -num(l.v) : num(l.v); }
 function ccMesDe(l) {
   const f = l.fat && ((cartoes.faturas || []).find(x => x.id === l.fat)); if (f && f.vencimento) return f.vencimento.slice(0, 7);
@@ -1359,12 +1359,12 @@ function renderCartoes() {
     return cab + `<button type="button" ${l.semDetalhe ? '' : `data-gasto="${esc(l.id)}"`} class="w-full flex items-center gap-3 py-2 text-left">
       <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0"><i data-lucide="${CC_ICONE[cat] || 'circle-dot'}" class="w-4 h-4 text-zinc-500"></i></span>
       <span class="flex-1 min-w-0"><span class="block text-sm font-semibold truncate">${esc(l.loja || l.desc)}</span><span class="block text-[11px] text-zinc-500 truncate">${esc(cat)} · ${esc(ccNome(c))}${l.pt ? ` · ${l.p}/${l.pt}` : ''}${l.pend ? ' · pendente' : ''}</span></span>
-      <span class="text-right shrink-0"><span class="block text-sm font-bold ${l.valor < 0 ? 'text-emerald-500' : ''}">${l.valor < 0 ? '−' : ''}${fmtBRL(Math.abs(l.valor))}</span>${l.semDetalhe ? '<span class="text-[10px] text-zinc-500">só o total</span>' : `<span class="inline-block text-[10px] font-semibold px-1.5 rounded-md" style="background:${CC_CORES_DONO[iD % 6]}22;color:${CC_CORES_DONO[iD % 6]}">${esc(d)}</span>`}</span>
+      <span class="text-right shrink-0"><span class="block text-sm font-bold ${l.valor < 0 ? 'text-emerald-500' : ''}">${l.valor < 0 ? '−' : ''}${fmtBRL(Math.abs(l.valor))}</span>${l.semDetalhe ? `<span class="text-[10px] text-zinc-500">${esc(cfg.donos[0])} · só o total</span>` : `<span class="inline-block text-[10px] font-semibold px-1.5 rounded-md" style="background:${CC_CORES_DONO[iD % 6]}22;color:${CC_CORES_DONO[iD % 6]}">${esc(d)}</span>`}</span>
     </button>`;
   }).join('') : '<p class="sub text-center py-4">Nenhum lançamento.</p>';
 
   const semDet = cartoes.cartoes.filter(c => !(cartoes.lancamentos || []).some(l => l.c === c.id && !ccEhPagamento(l)));
-  if (semDet.length) $('cc-lista').insertAdjacentHTML('beforeend', `<p class="text-[11px] text-zinc-500 mt-3 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900">${semDet.map(c => esc(ccNome(c))).join(' e ')}: o banco envia só o total das faturas pelo Open Finance, sem as compras. Por isso aparecem como "Fatura sem detalhamento".</p>`);
+  if (semDet.length) $('cc-lista').insertAdjacentHTML('beforeend', `<p class="text-[11px] text-zinc-500 mt-3 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900">${semDet.map(c => esc(ccNome(c))).join(' e ')}: o banco envia só o total das faturas pelo Open Finance, sem as compras. O total entra como gasto seu (${esc(cfg.donos[0])}), sem categoria.</p>`);
 }
 
 function abrirGasto(id) {
