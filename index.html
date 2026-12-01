@@ -469,10 +469,12 @@
   <div id="modal-cartao" class="sheet hidden ios-blur">
     <div class="sheet-body space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">Ajustar cartão</h3>
+        <h3 class="text-base font-bold">Faturas do cartão</h3>
         <button type="button" data-close="modal-cartao" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <input type="hidden" id="ct-id" />
+      <div id="ct-faturas" class="max-h-[40vh] overflow-y-auto -mx-1 px-1"></div>
+      <p class="text-xs font-bold pt-1">Ajustes</p>
       <div><label class="lbl">Nome</label><input id="ct-nome" class="inp" placeholder="Ex.: Nubank" /></div>
       <div><label class="lbl">Data de fechamento de uma fatura</label><input id="ct-fech" type="date" class="inp" /><p class="text-[11px] text-zinc-500 mt-1">Escolha a data em que alguma fatura fechou (a última, por exemplo). O app repete esse dia todo mês.</p></div>
       <p class="text-xs text-zinc-500">O banco não informa o fechamento pelo Open Finance. Com ele, o app mostra o melhor dia de compra e encaixa as compras na fatura certa.</p>
@@ -1265,18 +1267,44 @@ function ccDados() {
   return { lanc, faturas, meses, totalMes };
 }
 function ccMesPadrao(D) {
-  const h = hojeISO(); const prox = (cartoes.cartoes || []).map(c => {
-    const ve = ccDiaVenc(c); let k = h.slice(0, 7); if (Number(h.slice(8, 10)) > ve) k = ccAddMes(k, 1); return k;
-  }).sort()[0];
+  const prox = (cartoes.cartoes || []).map(c => ccFaturaAtual(c, D).mes).sort()[0];
   return D.meses.includes(prox) ? prox : (D.meses.find(m => m <= prox) || D.meses[0]);
 }
-function ccProxFatura(c, D) {
-  const h = hojeISO(); const ve = ccDiaVenc(c); let k = h.slice(0, 7); if (Number(h.slice(8, 10)) > ve) k = ccAddMes(k, 1);
+// Uma fatura (mês = mês do vencimento): valor, datas e se já foi paga.
+function ccFatura(c, D, k) {
+  const h = hojeISO(); const ve = ccDiaVenc(c); const fe = ccDiaFech(c);
   const f = D.faturas.find(x => x.cartao === c.id && x.mes === k);
-  const valor = f && f.total > 1 ? f.total : D.lanc.filter(l => l.c === c.id && l.mes === k).reduce((a, l) => a + l.valor, 0);
-  const venc = `${k}-${String(Math.min(ve, 28)).padStart(2, '0')}`;
-  const fe = ccDiaFech(c); let fech = `${k}-${String(Math.min(fe, 28)).padStart(2, '0')}`; if (fe >= ve) fech = `${ccAddMes(k, -1)}-${String(Math.min(fe, 28)).padStart(2, '0')}`;
-  return { mes: k, valor: round2(valor), venc, fech, paga: f && f.total > 1 && f.pago >= f.total - 1, fechada: fech <= h };
+  const det = D.lanc.filter(l => l.c === c.id && l.mes === k && !l.semDetalhe).reduce((a, l) => a + l.valor, 0);
+  const conhecido = !!(f && f.total > 1);
+  const valor = round2(conhecido ? f.total : det);
+  const dia = (m, d) => `${m}-${String(Math.min(d, 28)).padStart(2, '0')}`;
+  const venc = dia(k, ve); const fech = fe >= ve ? dia(ccAddMes(k, -1), fe) : dia(k, fe);
+  const vencAnt = dia(ccAddMes(k, -1), ve); const lim = iso(addDias(parseISO(venc), 5));
+  const pago = (cartoes.lancamentos || []).filter(l => l.c === c.id && ccEhPagamento(l) && (f && l.fat ? l.fat === f.id : !l.fat && l.d > vencAnt && l.d <= lim)).reduce((a, l) => a + num(l.v), 0);
+  const paga = valor > 0.5 && pago >= valor - 1;
+  return { mes: k, valor, venc, fech, paga, pago: round2(pago), conhecido, fechada: fech <= h, vencida: venc < h, futura: fech > h && k > ccAddMes(h.slice(0, 7), 1) };
+}
+// A primeira fatura que ainda não foi paga (ou a que está aberta agora).
+function ccFaturaAtual(c, D) {
+  const h = hojeISO(); let k = ccAddMes(h.slice(0, 7), -1);
+  for (let n = 0; n < 5; n++, k = ccAddMes(k, 1)) {
+    const x = ccFatura(c, D, k);
+    if (x.paga) continue;
+    if (x.vencida && x.valor <= 0.5) continue;
+    return x;
+  }
+  return ccFatura(c, D, k);
+}
+function ccListaFaturas(c, D) {
+  const meses = new Set([...D.faturas.filter(f => f.cartao === c.id).map(f => f.mes), ...D.lanc.filter(l => l.c === c.id).map(l => l.mes), ccFaturaAtual(c, D).mes]);
+  return [...meses].sort().reverse().slice(0, 15).map(k => ccFatura(c, D, k));
+}
+function ccStatusChip(p, escuro) {
+  if (p.paga) return `<span class="chip ${escuro ? 'bg-emerald-400/25 text-emerald-200' : 'bg-emerald-500/15 text-emerald-500'}">paga</span>`;
+  if (p.vencida && p.valor > 0.5) return `<span class="chip ${escuro ? 'bg-rose-400/30 text-rose-100' : 'bg-rose-500/15 text-rose-500'}">vencida</span>`;
+  if (p.fechada) return `<span class="chip ${escuro ? 'bg-amber-400/25 text-amber-200' : 'bg-amber-500/15 text-amber-600'}">fechada</span>`;
+  if (p.futura) return `<span class="chip ${escuro ? 'bg-white/15 text-white' : 'bg-zinc-500/15 text-zinc-500'}">futura</span>`;
+  return `<span class="chip ${escuro ? 'bg-white/15 text-white' : 'bg-sky-500/15 text-sky-500'}">aberta</span>`;
 }
 
 function renderCartoes() {
@@ -1291,7 +1319,7 @@ function renderCartoes() {
 
   // Cartões (um "cartão físico" por cartão)
   $('cc-cartoes').innerHTML = cartoes.cartoes.map((c, i) => {
-    const p = ccProxFatura(c, D); const usado = num(c.limite) - num(c.disponivel); const pct = num(c.limite) ? Math.min(100, usado / num(c.limite) * 100) : 0;
+    const p = ccFaturaAtual(c, D); const usado = num(c.limite) - num(c.disponivel); const pct = num(c.limite) ? Math.min(100, usado / num(c.limite) * 100) : 0;
     const fe = ccDiaFech(c); const temFech = !!num(cfg.fech[c.id]);
     const melhor = fe + 1 > 28 ? 1 : fe + 1;
     const grad = i % 2 ? 'from-zinc-800 via-zinc-900 to-black' : 'from-violet-700 via-fuchsia-700 to-indigo-900';
@@ -1299,13 +1327,14 @@ function renderCartoes() {
       <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
       <div class="relative flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-bold truncate">${esc(ccNome(c))}</p><p class="text-[11px] text-white/70">${esc(c.nivel || '')} •••• ${esc(c.final || '')}</p></div><i data-lucide="pencil" class="w-4 h-4 text-white/60"></i></div>
       <p class="relative text-[11px] text-white/70 mt-4">Fatura de ${MESES[Number(p.mes.slice(5)) - 1]}</p>
-      <div class="relative flex items-baseline gap-2"><p class="text-2xl font-bold">${fmtBRL(p.valor)}</p>${p.paga ? '<span class="chip bg-emerald-400/25 text-emerald-200">paga</span>' : p.fechada ? '<span class="chip bg-amber-400/25 text-amber-200">fechada</span>' : '<span class="chip bg-white/15 text-white">aberta</span>'}</div>
+      <div class="relative flex items-baseline gap-2">${p.conhecido || p.valor > 0.5 ? `<p class="text-2xl font-bold">${fmtBRL(p.valor)}</p>` : '<p class="text-lg font-bold">Em aberto</p>'}${ccStatusChip(p, true)}</div>
+      ${!p.conhecido && !p.fechada && p.valor <= 0.5 ? `<p class="relative text-[10px] text-white/60">O banco informa o valor quando a fatura fechar</p>` : !p.conhecido && !p.fechada ? `<p class="relative text-[10px] text-white/60">Parcial, até agora</p>` : ''}
       <div class="relative grid grid-cols-2 gap-2 mt-3 text-[11px]">
         <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Fecha ${temFech ? '' : '≈'}</p><p class="font-semibold">${fmtDc(p.fech)}</p></div>
         <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Vence</p><p class="font-semibold">${fmtDc(p.venc)}${p.venc >= h ? ` <span class="text-white/60">· ${diasEntre(h, p.venc)}d</span>` : ''}</p></div>
       </div>
       <div class="relative mt-3"><div class="flex justify-between text-[10px] text-white/70"><span>Limite usado (com parcelas futuras)</span><span>${fmtBRL0(usado)} de ${fmtBRL0(c.limite)}</span></div><div class="h-1.5 rounded-full bg-white/15 mt-1 overflow-hidden"><div class="h-full rounded-full ${pct > 85 ? 'bg-rose-400' : 'bg-white'}" style="width:${pct}%"></div></div></div>
-      <p class="relative text-[10px] text-white/60 mt-2">${temFech ? `Melhor dia de compra: ${melhor}` : 'Toque para informar o dia do fechamento'}</p>
+      <p class="relative text-[10px] text-white/60 mt-2">${temFech ? `Melhor dia de compra: ${melhor} · toque para ver todas as faturas` : 'Toque para ver as faturas e informar o fechamento'}</p>
     </button>`;
   }).join('');
 
@@ -1388,7 +1417,9 @@ function salvarGasto() {
   } else { cfg.tags[l.id] = dono; cfg.cats[l.id] = cat; }
   saveState(); fechar('modal-gasto'); renderAll(); toast($('gs-regra').checked ? 'Regra criada para ' + k : 'Lançamento atualizado.');
 }
-function abrirCartao(id) { const c = ccCartao(id); if (!c) return; const cfg = ccCfg(); $('ct-id').value = id; $('ct-nome').value = ccNome(c); const D = ccDados(); const p = D ? ccProxFatura(c, D) : null; $('ct-fech').value = cfg.fechData && cfg.fechData[id] ? cfg.fechData[id] : (p ? p.fech : ''); abrir('modal-cartao'); }
+function abrirCartao(id) { const c = ccCartao(id); if (!c) return; const cfg = ccCfg(); $('ct-id').value = id; $('ct-nome').value = ccNome(c); const D = ccDados(); const p = D ? ccFaturaAtual(c, D) : null;
+  $('ct-faturas').innerHTML = D ? ccListaFaturas(c, D).map(x => `<button type="button" data-ct-mes="${x.mes}" class="w-full flex items-center justify-between gap-2 py-2.5 border-b border-zinc-100 dark:border-iosborder text-left ${x.mes === p.mes ? 'font-bold' : ''}"><span><span class="block text-sm">${fmtMes(x.mes)}${x.mes === p.mes ? ' · atual' : ''}</span><span class="block text-[11px] text-zinc-500 font-normal">fecha ${fmtDc(x.fech)} · vence ${fmtDc(x.venc)}</span></span><span class="text-right"><span class="block text-sm">${x.conhecido || x.valor > 0.5 ? fmtBRL(x.valor) : '—'}</span>${ccStatusChip(x, false)}</span></button>`).join('') : '';
+  $('ct-fech').value = cfg.fechData && cfg.fechData[id] ? cfg.fechData[id] : (p ? ccFatura(c, D, ccAddMes(p.mes, -1)).fech : ''); abrir('modal-cartao'); }
 function salvarCartao() { const cfg = ccCfg(); const id = $('ct-id').value; const n = $('ct-nome').value.trim(); const dt = $('ct-fech').value; const f = dt ? Number(dt.slice(8, 10)) : 0; cfg.fechData = cfg.fechData || {}; if (n) cfg.nomes[id] = n; if (f >= 1 && f <= 31) { cfg.fech[id] = f; cfg.fechData[id] = dt; } else { delete cfg.fech[id]; delete cfg.fechData[id]; } saveState(); fechar('modal-cartao'); renderAll(); }
 
 // Resumo enxuto para a IA (capacidade de aporte), sem lançamentos individuais.
@@ -1398,7 +1429,7 @@ function resumoCartoesIA() {
   const cats = {}; D.lanc.filter(l => ult.includes(l.mes)).forEach(l => { const k = ccCategoria(l); cats[k] = round2((cats[k] || 0) + l.valor / 3); });
   const donos = {}; D.lanc.filter(l => ult.includes(l.mes)).forEach(l => { const k = ccDonoDe(l) || 'sem detalhe'; donos[k] = round2((donos[k] || 0) + l.valor / 3); });
   return { faturaProxima: D.totalMes(mes), mesFaturaProxima: mes, mediaFaturas3m: round2(ult.reduce((a, m) => a + D.totalMes(m), 0) / 3), mediaMensalPorCategoria: cats, mediaMensalPorPessoa: donos,
-    cartoes: cartoes.cartoes.map(c => { const p = ccProxFatura(c, D); return { nome: ccNome(c), vence: p.venc, valor: p.valor, paga: !!p.paga, limite: c.limite, disponivel: c.disponivel }; }) };
+    cartoes: cartoes.cartoes.map(c => { const p = ccFaturaAtual(c, D); return { nome: ccNome(c), vence: p.venc, valor: p.valor, paga: !!p.paga, limite: c.limite, disponivel: c.disponivel }; }) };
 }
 function renderCfgCartoes() {
   const cfg = ccCfg(); $('cfg-donos').value = cfg.donos.join(', ');
@@ -1406,7 +1437,7 @@ function renderCfgCartoes() {
 }
 function renderInicioCartoes() {
   const el = $('inicio-cartoes'); const D = cartoes && ccDados(); if (!D) { el.innerHTML = ''; return; }
-  const ps = cartoes.cartoes.map(c => ({ c, p: ccProxFatura(c, D) })).filter(x => x.p.valor > 0.5 && !x.p.paga).sort((a, b) => a.p.venc.localeCompare(b.p.venc));
+  const ps = cartoes.cartoes.map(c => ({ c, p: ccFaturaAtual(c, D) })).filter(x => x.p.valor > 0.5 && !x.p.paga).sort((a, b) => a.p.venc.localeCompare(b.p.venc));
   const total = ps.reduce((a, x) => a + x.p.valor, 0);
   el.innerHTML = `<button type="button" data-tab="cartoes" class="w-full card flex items-center gap-3 text-left">
     <span class="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-zinc-700 text-white flex items-center justify-center shrink-0"><i data-lucide="credit-card" class="w-5 h-5"></i></span>
@@ -2247,6 +2278,7 @@ document.addEventListener('click', ev => {
   const d = el.dataset;
   if (d.tab) return irPara(d.tab);
   if (d.cartao) return abrirCartao(d.cartao);
+  if (d.ctMes) { ccMes = d.ctMes; ccCat = null; fechar('modal-cartao'); renderCartoes(); lucide.createIcons(); $('cc-total').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (d.ccMes) { ccMes = d.ccMes; ccCat = null; renderCartoes(); return lucide.createIcons(); }
   if (d.ccDono) { ccDono = d.ccDono; renderCartoes(); return lucide.createIcons(); }
   if (d.ccCat) { ccCat = ccCat === d.ccCat ? null : d.ccCat; renderCartoes(); lucide.createIcons(); if (ccCat) $('cc-lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
