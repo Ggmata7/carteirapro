@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-01T17:53:00.914688+00:00",
+ "geradoEm": "2026-12-01T18:29:29.507027+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2026-12-09",
@@ -481,9 +481,9 @@
  "ativos": {
   "BBAS3": {
    "classe": "Ação",
-   "cotacao": 17.08,
-   "cotacaoEm": "2026-12-01T17:38:21+00:00",
-   "variacaoDia": 2.4,
+   "cotacao": 17.07,
+   "cotacaoEm": "2026-12-01T18:14:30+00:00",
+   "variacaoDia": 2.34,
    "nome": "Banco do Brasil S.A.",
    "documentos": [
     {
@@ -525,10 +525,10 @@
    ],
    "noticias": [
     {
-     "titulo": "BPMoney - BBAS3 lidera altas do Ibovespa com rumor de volta de Caffarelli ao Banco do Brasil",
-     "fonte": "Google",
-     "data": "2026-12-01T17:31:41+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1zSXIwZHFSRHlndFRaWlhaM1NlRGJPeWFMVEFyUUFvUDFWSTZQTUswMFdJZzlYNl9CZjVOYWpKV3VVVTNqVkRzc0daVEZHV3RqcmlTQjJNWVVFa1YtM0FvS3BLV25rQQ?oc=5"
+     "titulo": "Caffarelli ganha força nos bastidores do Banco do Brasil (BBAS3), enquanto nome de CFO enfrenta resistência interna, dizem fontes",
+     "fonte": "Money Times",
+     "data": "2026-12-01T18:22:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOUDF2QjBjZHZMQW9TRTVHSG9NYnlZQmxickJKanZkeG43VHlsVEJ0S2dEcjhIbWJkT3FjeV9TU0x3QmRMMkVWdzVlSGloY2RZZC1KWUREbE10Wkh6SHdKbFNRX0pOUFJYMlRUSnR1cVdGYmRjMTR1MTRpSk9Ub2hTbE1xOHg2ODhSTnVDdWMwTWNrQ1ZYNGQ5MDR5ZEVlYXZ5aVY4cGJXMURxNmxockpxT0pkVkxPSlZ0cFY0SGFMNWNwaFJXSEEwblZQelV1SHVYdmRYOVFIZndGZU5GRVd4ZElXM1hvMWZ0YTc0WXFoUzcxeUk?oc=5"
     },
     {
      "titulo": "Banco do Brasil (BBAS3) dispara 4% com especulações sobre novo presidente",
@@ -537,16 +537,16 @@
      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZGMxeHdUWnc0NHlRa0txdVFfR1U5dzVhQXZkYXVyUGJsaVo1MWxGbGRIZHpIaDg0dkRHUjlpaG9PTE1JQnV4NU1mb0NUd1lCa2V1Zk9fRWVueXVybGdVWDBZRlctM1lmZTFYZzBkSE9lT3NPd2pieFFFOEt0cXpwWmw5b1pYNnIxQW9FRWRmd3RMN3ZucEpsaTh2OWctTk1LQjJpZ1ZZZWFzdU0zek9TaA?oc=5"
     },
     {
-     "titulo": "Brasil — Ações do Banco do Brasil (BBAS3) saltam 4% com possível troca no comando; quem é o nome cotado para assumir o banco",
-     "fonte": "Prensa Mercosur",
-     "data": "2026-12-01T16:47:23+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZ1V3MDE0WGtwZWh5NUpKeWlvWEdWdURNYnJpNTIyczFKRjhUbzRoR2tFb1FUdHkydVdrUmdLUHFEejM4RXY0cmNGUE9ISi15cldFYjlpdnBjMVBFR3Z5ci12NEVvSUl4N0RlclRCYThvbVJIc2ZjTDhXdzh2T0dKbFlfNzYwb2s2X2tseEVvbDN6cVNYVkp4SGNac0FIVE9MeGZ2cG15aGlXVXQ5RWx1M2VtX3I0Nl9sT3V4cTUxcHgyVTd4eE82WUd2Yi13ZWVXcFVtZ2ZwR2dabkMtaTlEc0ZSeXBlMFUwVmxyZ2JB?oc=5"
+     "titulo": "Banco do Brasil (BBAS3) dispara 4% e ex-presidente volta ao radar; entenda",
+     "fonte": "Suno - Investimentos Inteligentes",
+     "data": "2026-12-01T16:55:14+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPanhlRXFKUEZ3VWpyN2VaZFR3dmRPR2VwRWt2dXJhZXdqOEJ0YzZtTlJxRzFHbzc3U1RxMUtaNWFXYTNIYkZ6eHItRThpMm51alJpTW12ZUtDQURjLUVXRlNvX0hpSHdqWGtJaUUyaE1FaklYd1ZLdzhPaGE0N0R4VXBHNXRVU09ma09j0gGQAUFVX3lxTFBJQ0k5RjJRVVZRQ2VKaF81R21WTTRnOEN6U2I1WFVpejk2ODFKcmc4VGU1c2ZxazlzUlJFX0hNWm5XczgxWWtYNkFYNDNSLUl2cmNVWm1rOVRMZFpJdnlWWmtDdUw5OGZBT2g5TlNsTGZuRVJBcy0zekNSU0owejZUU29wSkdndTNMcGVxRFUzXw?oc=5"
     },
     {
      "titulo": "Ações do Banco do Brasil (BBAS3) sobem 4% com possível troca de CEO",
      "fonte": "Investidor10",
      "data": "2026-12-01T16:14:37+00:00",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOT2RXeXNCbzUwbGd4aEpPd3RsUEprQmVmSWd3OWY0RzNvUHVDVk1nS0dkQWlUTXlQMmFmYnFWY3FxckZVenlocnE1Yk9pM2NBVGJCdVg1ZV9sMTNqWUEyWFdtM0kxdEtjOXpNM1pvMVFVcUduRURsbnZJd1N5Sy15dm9Nak9iMmhDRkxkUTFRU3lESzdYakZ2bWdzRDVRekZNUUpxUmdYQjNBV2tnTFHSAbMBQVVfeXFMT0xNc2h4d2VaWHFnd1JhTWd0SGJNTVF4N0phRUlqQkNGUzAtckZReXJqY3ZQdGtZRzk4VUVFYXhBM2pITWd0TnJreVEwb2ktNDFyY24xU1ZfY3ViX3lBUFBGNlU4MHBiVnVqNEhvcVR2WVBIeFd6SWlxYW5URGk0YTlvQ2JYd08zVzM3OXJ3Qno3cnpPUHVXaDFiSV9XOWlmZG9HY0dvWmxfNElSN0pIaXRPcmM?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTE1zaHh3ZVpYcWd3UmFNZ3RIYk1NUXg3SmFFSWpCQ0ZTMC1yRlF5cmpjdlB0a1lHOThVRUVheEEzakhNZ3ROcmt5UTBvaS00MXJjbjFTVl9jdWJfeUFQUEY2VTgwcGJWdWo0SG9xVHZZUEh4V3pJaXFhblREaTRhOW9DYlh3TzNXMzc5cndCejdyek9QdVdoMWJJX1c5aWZkb0djR29abF80SVI3SkhpdE9yY9IBswFBVV95cUxPTE1zaHh3ZVpYcWd3UmFNZ3RIYk1NUXg3SmFFSWpCQ0ZTMC1yRlF5cmpjdlB0a1lHOThVRUVheEEzakhNZ3ROcmt5UTBvaS00MXJjbjFTVl9jdWJfeUFQUEY2VTgwcGJWdWo0SG9xVHZZUEh4V3pJaXFhblREaTRhOW9DYlh3TzNXMzc5cndCejdyek9QdVdoMWJJX1c5aWZkb0djR29abF80SVI3SkhpdE9yYw?oc=5"
     },
     {
      "titulo": "Paulo Caffarelli e Alexandre Abreu são avaliados para presidência do BB (BBAS3), dizem fontes",
@@ -605,7 +605,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 3.83,
+   "dy12m": 3.84,
    "proventos12m": 0.655,
    "ultimoProvento": {
     "dataCom": "2026-09-01",
@@ -617,9 +617,9 @@
   },
   "BBDC3": {
    "classe": "Ação",
-   "cotacao": 14.23,
-   "cotacaoEm": "2026-12-01T17:38:25+00:00",
-   "variacaoDia": -2.73,
+   "cotacao": 14.22,
+   "cotacaoEm": "2026-12-01T18:14:29+00:00",
+   "variacaoDia": -2.8,
    "nome": "Banco Bradesco S.A.",
    "documentos": [
     {
@@ -631,10 +631,22 @@
    ],
    "noticias": [
     {
+     "titulo": "Trabuco rumo à Fazenda: Bradesco prepara sucessão",
+     "fonte": "www.ativovirtual.com.br",
+     "data": "2026-12-01T17:42:32+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVhMNWpadDJneFpGaDlTbko1V1pzMVo5YnM4WTdQRFh4bk0xUV95b2dGX0JhdXA5TFhCVjFINmVlYW43WTdPY0w4cWotR2g3SlpPczdHLWJyblpNZ3VoV09neXREY1NzaDU0OE96NjM3QkllUWs3NXlXblhLLVBwWmFRSmZrYTl3SThmNFFLZXdjNHdLWXFEQXMzSQ?oc=5"
+    },
+    {
      "titulo": "BBDC4 e RADL3 pagam hoje: JCP pesa no IR",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-01T13:39:40+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWkFwUzB6WWlYQWhFRjZaVnhpQVliRTBWUlhFYldwS1R4TEx3RlZTMXp3OEhSbGxIOGZETWdZTnVmRVNaYmxiLUllSzRVcnFKeEx6UjZCNVp5eVdQdElWc203dzZFX1pfNU9mb1FJUnRjdXRNVzJ5bVZ5aEl6ZTllczVhcllzSDhBdVFxbV80dw?oc=5"
+    },
+    {
+     "titulo": "Dólar a R$ 4: as 5 condições da Polo Capital",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-01T10:50:04+00:00",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWDBlS3VjLWVJcENaT3dVUk5DUXgwVnA4Zmo2Z0JoaUtIZ2tlMC00ZjdCOEZOeFZUbzVaU1Z0SkFPV1diaTlVbzZTR2ptVkNMRy1mTGM3ZTZPTDJyUWtvSUJCYzJDZHQ4bzdIWERwaUk3OFJrMVBsdDNjbnRadTRSMS01SGVSUzJza1FnOFVjbmo4amc?oc=5"
     },
     {
      "titulo": "AXIA3, PETR4 e BBAS3: o que os novos relatórios mudam na tese?",
@@ -652,19 +664,7 @@
      "titulo": "Petrobras, Ultrapar e Gerdau pagam dividendos em dezembro; veja a agenda",
      "fonte": "InfoMoney",
      "data": "2026-12-01T08:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd01xR1JVeWoxQzJoN2FXRlVRS3lWWWRxdDE0RVJLOW1OMWFiSk40azZIZ29oT0NMZkhtVVo4TXFHVnVxelM0Tm5YM1psTTcxWGs3VkdrbHVnWm55eHNOSWE3d3c5YzJncUk5VTBxWTJFWVVfVW9RY2dCdW9JQTZzX3RzYnpjbHRMYWlycXpyU0VESkhxQm1FVWl6WUlDdnZIZ2pBcF9lVjJiUlpyRUJvZ2lEblU2dXl2cUHSAboBQVVfeXFMT3dNcUdSVXlqMUMyaDdhV0ZVUUt5VllkcXQxNEVSSzltTjFhYkpONGs2SGdvaE9DTGZIbVVaOE1xR1Z1cXpTNE5uWDNabE03MVhrN1ZHa2x1Z1pueXhzTklhN3d3OWMyZ3FJOVUwcVkyRVlVX1VvUWNnQnVvSUE2c190c2J6Y2x0TGFpcnF6clNFREpIcUJtRVVpellJQ3Z2SGdqQXBfZVYyYlJackVCb2dpRG5VNnV5dnFB?oc=5"
-    },
-    {
-     "titulo": "SBSP3: reajuste de 18,2% supera previsão de 16%",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-01T00:30:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOWVXNUNyMy14c1VJMmU3R0xOWWZmSmZweWJnVzRwY25EU2piczliSjRtaUpEdHBOMGctNWNMUDFtY1FkR2RwcUNHejRqbkREbzFsR3k4WUN5Z3NWN2pOWS1RcGZHNzV4Rm95QWE0Qk9rdE5VWndha3JaQkVFSkJTNm1VNnF2WnhmUlZVejlUUXB2UW5Y?oc=5"
-    },
-    {
-     "titulo": "Fato relevante MRV (MRVE3): nova rolagem de derivativos sobre ações",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-11-30T23:12:24+00:00",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcXNJaTNFTkFYWHZjb1QyRkRwVEFXcF9qZGxzZUR4SjlnMElpbzZXcnFPMzJSOUxOSUQxYkFUdk5yT0JCUDY2RG9vdVRveTdTRGxseWpzU3JsMW5BNDMxT1V1cEFIcVJvT19ycUY0NHRwb1VvR2ZJems1VlZLejFqYkItbDBlUVVzdW95N2VReU9OcFcydndZOC02bk14ZF9XRkhjSlJ6eXNlMUl3bU9TVA?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSmZWZFJYRk0ta2lDcXplSEFZNF81V1hwMXYyWFc0ektsS1NYczNWcGZfLTFvSXBuUW9lU05KUFlwQmswR0hzZWVFRkpSa21XSklWM2lndUxXeVlMYUxwbjUyLWlNb0EzRmswX0dwd3daVlJMSGp1bC00QUxDX0NNRVRzcFdGcGdTZWJidzRHQUlGUkJhV0hqRC1ocUc3eWFQMnJ2cGRXN3VtaXJORFQ0REdIU2vSAboBQVVfeXFMT3dNcUdSVXlqMUMyaDdhV0ZVUUt5VllkcXQxNEVSSzltTjFhYkpONGs2SGdvaE9DTGZIbVVaOE1xR1Z1cXpTNE5uWDNabE03MVhrN1ZHa2x1Z1pueXhzTklhN3d3OWMyZ3FJOVUwcVkyRVlVX1VvUWNnQnVvSUE2c190c2J6Y2x0TGFpcnF6clNFREpIcUJtRVVpellJQ3Z2SGdqQXBfZVYyYlJackVCb2dpRG5VNnV5dnFB?oc=5"
     }
    ],
    "proventos": [
@@ -781,7 +781,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 10.3,
+   "dy12m": 10.31,
    "proventos12m": 1.4658,
    "ultimoProvento": {
     "dataCom": "2026-11-03",
@@ -793,9 +793,9 @@
   },
   "BBSE3": {
    "classe": "Ação",
-   "cotacao": 37.19,
-   "cotacaoEm": "2026-12-01T17:38:29+00:00",
-   "variacaoDia": -2.54,
+   "cotacao": 37.08,
+   "cotacaoEm": "2026-12-01T18:14:31+00:00",
+   "variacaoDia": -2.83,
    "nome": "BB Seguridade Participações S.A.",
    "documentos": [
     {
@@ -837,7 +837,7 @@
    ],
    "noticias": [
     {
-     "titulo": "BB Seguridade sofre corte do Goldman Sachs; veja o que muda",
+     "titulo": "BB Seguridade sofre corte de recomendação do Goldman Sachs; o que muda para os investidores?",
      "fonte": "ncnews.com.br",
      "data": "2026-12-01T16:15:36+00:00",
      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8tR3NRdHpCaHY2emVUeFJyV0g3M1B5UjduNi16LWlSb21Bc2Y2S3o3TTRoZkpzMUd3WjV3dzZJLTNXREZWRHNtZW85MnA5Q1dSbW9XWnVYanZsRk9XczBpdnNNc1FPR2ZMQnJLdWxzTGFmandCb2dZcVk5czQ?oc=5"
@@ -855,12 +855,6 @@
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSk9iTnFYV0pETmxERHlEUDN1R3lZQkM5YWk2ejVlNW9IOHNEUWxEQTFYZ0RBbUVrVWFwSHdhZngxR3JxZXF0Rk1hZzBqQlBwUlZCTjIwWkxfUVlPdnVKMVZmWlZOZzZaWldDZER3dUxCSlU1aVcyWnRGUWxaUUItX3FZZnNoZWw0NFVpZGJiR2tfTF9UVkNGdHlrV1NDdjQzUXRZcFNCS192d3YxNmo0Tmhqbk45YjdydHB0LU5wdUFxQQ?oc=5"
     },
     {
-     "titulo": "BBAS3: troca no comando reabre risco político",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-01T14:33:08+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOc0J6Y2xSZFhnYmFiSVdXa2pIUmd5ZE00N2FrQWZoQ2laeEs0SHZiV0lUUm1BZ1NQenZ1T1AyYmxaNV9ndXdrZEhUbVV1WHRURzB4a2tvSWNwZnRIMEsyTDZGbmVoaUNmRGd2NXVKZjhfV0U3enRKSDZleXBLWVJOSXFUaFZOZ1RVT19oYUFwS2hMNWJfOEE?oc=5"
-    },
-    {
      "titulo": "BBSE3: 32% do valor em jogo na renovação com o BB",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-01T13:32:33+00:00",
@@ -871,6 +865,12 @@
      "fonte": "InfoMoney",
      "data": "2026-12-01T13:23:35+00:00",
      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZUFtTmdXMnRxNXZpbWh6aEZZVGFXRzRhb0lIR1JXOG5lSzhvaEl5TDJKbkwtYlRqQW5VZHd0ZmRZWnF6bEZObkhFdk5adVBYSXZGQ0s4a0E1MndkbnpOTEstUmlPTkc1N2J5alM0ZFlFSVFUZUV6eFZBdUo5d004V1dXVTFBR19XMW9zMmFOaXBPY3RMcHJQVTdIaG9zX19lX1BkRGdLTHg2VXNfa2w2amF4bzZGVHNVd2FJd0lEejBWVEYxR2o3cFpB0gHPAUFVX3lxTE1WUllEbTlYcWZBNHB3dUdwY1Y5Yi1hamdJNlZISHo5SjFHWTNraFl5SkRibTMxSU9OYUJhenNtUTFHMzh2ak5OU2dhMWZTVlFfaE5mWWZqMUM2NGxYS2kxdlFCemJ2STJzZDRkdWxiMEYxSm1oZlBZQnY2N3N3QXBxX3AtZVYzZTB0SHJFbjg3c2RHQXlFWmtQQURaaHR1NDhlYTVLTnBiZC1mbmVTeU41djRHUTlZcVNQUU0waV9PSXdUa2ZCcmY2VUJGb3otcw?oc=5"
+    },
+    {
+     "titulo": "BBSE3 e PETR4 avançam após 1º turno; veja o impacto na Bolsa",
+     "fonte": "Acionista.com.br",
+     "data": "2026-11-29T03:27:24+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0RockV5TEZWX0NLMVdnMHdtcnRzaW1YdjRSVk92blJLZ0wwU3RlcXB4Z1NPWmVZOWNUOV9TTmtSdkJ0Zk81OWc0ZFlZS1ZGc2w4dEI0cUg5ZFVzcVdVaHdNM3F1WjdobWJQQ1dpVjdjNlh4aG96V2o2ZEpEYkRuU3J5YkVUc1I2Q240?oc=5"
     }
    ],
    "proventos": [
@@ -889,7 +889,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 12.34,
+   "dy12m": 12.38,
    "proventos12m": 4.5901,
    "ultimoProvento": {
     "dataCom": "2026-08-06",
@@ -902,9 +902,9 @@
   "BTLG11": {
    "classe": "FII/Fiagro",
    "cnpj": "11839593000109",
-   "cotacao": 97.89,
-   "cotacaoEm": "2026-12-01T17:38:28+00:00",
-   "variacaoDia": -0.11,
+   "cotacao": 98.03,
+   "cotacaoEm": "2026-12-01T18:14:35+00:00",
+   "variacaoDia": 0.03,
    "nome": "BTG Pactual Logística Fundo de Investimento Imobiliário",
    "vpCota": 106.142381,
    "vpData": "2026-10-01",
@@ -1087,7 +1087,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 9.86,
+   "dy12m": 9.84,
    "proventos12m": 9.6507,
    "ultimoProvento": {
     "dataCom": "2026-11-13",
@@ -1096,14 +1096,14 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.922
+   "pvp": 0.924
   },
   "HGLG11": {
    "classe": "FII/Fiagro",
    "cnpj": "11728688000147",
-   "cotacao": 143.93,
-   "cotacaoEm": "2026-12-01T17:38:31+00:00",
-   "variacaoDia": -2.16,
+   "cotacao": 144.03,
+   "cotacaoEm": "2026-12-01T18:14:36+00:00",
+   "variacaoDia": -2.09,
    "nome": "Cshg Logistica - Fundo De Investimento Imobiliario",
    "vpCota": 165.02474631029,
    "vpData": "2026-10-01",
@@ -1250,7 +1250,7 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.872,
+   "pvp": 0.873,
    "_fnetCache": [
     {
      "id": 1365796,
@@ -1318,9 +1318,9 @@
   },
   "ITUB4": {
    "classe": "Ação",
-   "cotacao": 42.65,
-   "cotacaoEm": "2026-12-01T17:38:26+00:00",
-   "variacaoDia": -2.67,
+   "cotacao": 42.6,
+   "cotacaoEm": "2026-12-01T18:14:33+00:00",
+   "variacaoDia": -2.78,
    "nome": "Itaú Unibanco Holding S.A.",
    "documentos": [
     {
@@ -1561,7 +1561,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 7.27,
+   "dy12m": 7.28,
    "proventos12m": 3.1017,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1574,9 +1574,9 @@
   "JURO11": {
    "classe": "FI-Infra",
    "cnpj": "42730834000100",
-   "cotacao": 91.63,
-   "cotacaoEm": "2026-12-01T17:38:17+00:00",
-   "variacaoDia": -1.53,
+   "cotacao": 91.7,
+   "cotacaoEm": "2026-12-01T18:14:28+00:00",
+   "variacaoDia": -1.45,
    "nome": "Sparta Infra Fundo Investimento Cotas Fundos Incentivados Investimento Infraestrutura Renda Fi Cr Pr",
    "vpCota": 99.6741375,
    "vpData": "2026-11-26",
@@ -1664,7 +1664,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 9.28,
+   "dy12m": 9.27,
    "proventos12m": 8.5,
    "ultimoProvento": {
     "dataCom": "2026-10-30",
@@ -1673,14 +1673,14 @@
     "valor": 0.75,
     "fonte": "Yahoo"
    },
-   "pvp": 0.919
+   "pvp": 0.92
   },
   "KNCA11": {
    "classe": "FII/Fiagro",
    "cnpj": "41745701000137",
-   "cotacao": 85.42,
-   "cotacaoEm": "2026-12-01T17:38:26+00:00",
-   "variacaoDia": -0.9,
+   "cotacao": 85.48,
+   "cotacaoEm": "2026-12-01T18:13:22+00:00",
+   "variacaoDia": -0.84,
    "nome": "Kinea Credito Agro Fiagro-Imobiliario",
    "_fnetCache": [
     {
@@ -1864,7 +1864,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 13.36,
+   "dy12m": 13.35,
    "proventos12m": 11.41,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1877,9 +1877,9 @@
   "KNCR11": {
    "classe": "FII/Fiagro",
    "cnpj": "16706958000132",
-   "cotacao": 102.45,
-   "cotacaoEm": "2026-12-01T17:38:30+00:00",
-   "variacaoDia": -2.06,
+   "cotacao": 102.47,
+   "cotacaoEm": "2026-12-01T18:14:32+00:00",
+   "variacaoDia": -2.05,
    "nome": "Kinea Rendimentos Imobiliários Fundo de Investimento Imobiliário - FII",
    "vpCota": 102.185259550577,
    "vpData": "2026-10-01",
@@ -1887,6 +1887,24 @@
    "patrimonio": 12593203888.12,
    "cotistas": 601937,
    "noticias": [
+    {
+     "titulo": "Dividendos de até 19,6%: veja os FIIs recomendados pelo BTG para dezembro",
+     "fonte": "Money Times",
+     "data": "2026-12-01T18:17:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUlVudzNRZTZqU2tzdWJJNDBZSW4tU21jUTh5bVJvc0EzWkMyMi1BRnhyRU5tLW1SNGdUdEl5dmlGcVdpTUM3SEdtdHNhV2dtOVotX2E3bGNIUzlHdWRDWnVOQW5fSHc4Tm5ScXI5WFZ0RjgtMjhsUHk5VGJxZU1EcVFTNDlXd19oeXZLamoyTllhV3UtMDlXVkZQSV9aZ2pzNmJMSjNHQ05zTDBHbm50dg?oc=5"
+    },
+    {
+     "titulo": "Cotistas do KNSC11 vão receber novos dividendos; saiba quanto o FII paga",
+     "fonte": "Fiis",
+     "data": "2026-12-01T17:57:12+00:00",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vNlJoajdWckxJNGlFYkw4d1dOUkticzFROHNfSS1WSVJDS1FSbHZ0RTdNazBlU29VZnJFNzhyNEgwaERpTUhlcGxKanhLYm5ERjRITXJfekluNXRkc191bWZ3UUhKTFp1S2E2MUFpejQyMjZPQ3c?oc=5"
+    },
+    {
+     "titulo": "VRTA11 anuncia novos dividendos; confira os detalhes",
+     "fonte": "Fiis",
+     "data": "2026-12-01T16:25:35+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQYno4ejJidGFYZlo1TzQtNlF0Q1ctLU5kTlBmQndkYzlHaEM4MzYweHlGZ0VOUG9sT3NqR28xaWJickMyQ3JJQlZaSDdkTmNUYmd5YjNTbXNaTXVMUTRFMDh0TzZ1LXMxVkZMd0ZZVDBzN0Z4eHhBYVRR?oc=5"
+    },
     {
      "titulo": "KNCR11 divulga menor dividendos em 9 meses; confira quanto",
      "fonte": "Fiis",
@@ -1900,28 +1918,10 @@
      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTFdBdFZ5VmF2UU92ejhaVDJiUXBpZHVXdEhMN2FlaXRSNzlJaTFPdllRY0NDa1AtRW9VQVVnMk5nWXBtUjNfNEVhRU44dHZpVm1YTVRKUEdWbzY2SUpIZ1RMX1ZkYkdPV3Y0cnotZzA2UlVpcmV6dGhpaHdiUWsyaG1XY25INHo3U0VsMl9acFNIYTNLWG1qblMwQ0h5SVlZQnJlSw?oc=5"
     },
     {
-     "titulo": "MXRF11, EXES11, CPUR11 e dividendos são destaques do Bom Dia FIIs (1/12)",
+     "titulo": "TGAR11 anuncia novo pagamento de dividendos pra dezembro",
      "fonte": "Fiis",
-     "data": "2026-12-01T10:24:03+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fQTdsUk5IeDhsYlRhNURLSjVLLUttUUl4akkxdHQzNkxXX3RzSWNmaVl6TUlYdFNGUjlhTld6SWhIdW5fSzREUFU0OFFjWXhHRFhYazctNjZ3Tmt3UWc?oc=5"
-    },
-    {
-     "titulo": "IFIX revive em 2026! Média dos FIIs sobe 1,22% em novembro; veja altas e baixas",
-     "fonte": "Investidor10",
-     "data": "2026-12-01T03:40:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQ0F5WnRlajhJX0RrZVZGanljVnphd3Zzc2xrLXBXRFlwX19TTWlxeUt6b2lLXzNSUWc3WEZXWS1BMXlEeEtLMGFISC1JTG9uMVp2YTRjaDZhWTV0bWhMNGE2NUIzZFlXN3poN0NNZGNSTWpOVTBEejhvSS10YjJNMmpiUDVVM2ItNUpERGhhTVdDdjU3QXVRS01tc1VwSy1ydkRpNFk5MjltblMzNWd6bFkxS2lVaXRia2NNaDV6ZnRWZmfSAcMBQVVfeXFMTUNBeVp0ZWo4SV9Ea2VWRmp5Y1Z6YXd2c3Nsay1wV0RZcF9fU01pcXlLem9pS18zUlFnN1hGV1ktQTF5RHhLSzBhSEgtSUxvbjFadmE0Y2g2YVk1dG1oTDRhNjVCM2RZVzd6aDdDTWRjUk1qTlUwRHo4b0ktdGIyTTJqYlA1VTNiLTVKRERoYU1XQ3Y1N0F1UUtNbXNVcEstcnZEaTRZOTI5bW5TMzVnemxZMUtpVWl0YmtjTWg1emZ0VmZn?oc=5"
-    },
-    {
-     "titulo": "Fundos imobiliários: veja os 10 mais negociados na bolsa brasileira",
-     "fonte": "Valor Investe",
-     "data": "2026-11-30T17:25:17+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQYWFZcnV6eDFKa2FYeTdjT3FhUTg1bjBrUHJXazNnODZmUEZrRW5mVkxGM2s5d05oOTkwOTFTSGtoTmU4OV9QTU1ZenV0dmExNXJ3MklXSWpuZk5WS2NlUVluLVo2VDJkNGxHTnNXbjZXdTBYNHlkUUNIMzBSM3VCbzF3WThLMWwyTnFfamx1aWFzcHdGaEc5VW9BbVpGS2xqSWU0U281d1NYVHl1WjBRYmpEdGtZaHNLbTQ3dGNKTTJEYjVVcUZhU3k1bThNdHY5MHpjNmVMdTdQcTdYdG5HaDJrQ0FYMzBMa3NMN09Pc3RzWS0z0gH0AUFVX3lxTFBhYVlydXp4MUprYVh5N2NPcWFRODVuMGtQcldrM2c4NmZQRmtFbmZWTEYzazl3Tmg5OTA5MVNIa2hOZTg5X1BNTVl6dXR2YTE1cncySVdJam5mTlZLY2VRWW4tWjZUMmQ0bEdOc1duNld1MFg0eWRRQ0gzMFIzdUJvMXdZOEsxbDJOcV9qbHVpYXNwd0ZoRzlVb0FtWkZLbGpJZTRTbzV3U1hUeXVaMFFiakR0a1loc0ttNDd0Y0pNMkRiNVVxRmFTeTVtOE10djkwemM2ZUx1N1BxN1h0bkdoMmtDQVgzMExrc0w3T09zdHNZLTM?oc=5"
-    },
-    {
-     "titulo": "MXRF11, VISC11, HGLG11, HGRU11: FIIs divulgam dividendos nesta segunda (30); confira",
-     "fonte": "Fiis",
-     "data": "2026-11-30T11:48:56+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOaDA5Wjh2cGk3cVlBam4yVHZxTjJaNVd4dnRuT2ZTbXFjQlgySWtGc1dkZE42ZVU0UzVIOHY4VVFIZnQ2WHl2NlVlbnJXdXF3UUpHX0F5ZWRNYUVJWDZ0aGZILUcxZDJfZGZFSnh0a2lIU0RKN1ZRbWIxLTdjS01aR2VaTVd2QkV5Tnc?oc=5"
+     "data": "2026-12-01T10:59:18+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9nWEZoRlFNQmRUcXNILS01dlhjQnduNFJ2T3plaklaMWNVd0hqbmJvc0Nyd01yeC1mSFZ2dnF3dnJhbVlrZ0x6NEFyUERuTTFma3hwdk9uVDNQR3VBV3hoeE5DMjk2UVlnNjBZZmF4R2RVWnBIODcwMWhB?oc=5"
     }
    ],
    "proventos": [
@@ -2094,9 +2094,9 @@
   },
   "PETR4": {
    "classe": "Ação",
-   "cotacao": 41.94,
-   "cotacaoEm": "2026-12-01T17:38:32+00:00",
-   "variacaoDia": 0.26,
+   "cotacao": 41.92,
+   "cotacaoEm": "2026-12-01T18:14:39+00:00",
+   "variacaoDia": 0.22,
    "nome": "Petróleo Brasileiro S.A. - Petrobras",
    "documentos": [
     {
@@ -2150,12 +2150,6 @@
      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWkk3OEVjQk5DcGdCR1pMQ1pWcUstMkFBX1FtbEFLZ1JoRE95bVo2bmhSZ0pLbzQ2SHpwa2lVbDBRVG16Z20yTlBIV2RqVUJvRm1GbmlmYXR3SXkwZTdjc1NjZG45bTkyaTRkYmRNYVRhellLbGU3SjlCOVdTR21yZnJpVm8tVUJ3YldjQmZLQW9iVG04Y055dl9NYkVBYkN4dE1TMjhQWVZoZ0h4aWZVZE9pSzduMEtRb3c?oc=5"
     },
     {
-     "titulo": "Petrobras (PETR4) sofre rebaixamento do JPMorgan e acende alerta para investidores",
-     "fonte": "O Petróleo",
-     "data": "2026-12-01T12:14:27+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1JrMXpnYy0zdHFJSFJzY2todkFTNlNtMkU4cjBMTFhmU3FOanR3SVV0ZWNPVGM2S3VMa09ybldmMnZUOVpGRzV3Wl9hZVNTYl85VWE2dUhsX25ZRjV5WTltQWJtV0dXOEFiS1F3UTlmN3E0Y1hDN0F4YW1wc2tlRmg2bWdkeWFnSndYZVU3NExlVTZ5YmpBNUFOa05YOUJtRVNEYk9zWFU1dw?oc=5"
-    },
-    {
      "titulo": "Subsidiária da Petrobras (PETR4) planeja novo terminal para o agro em MT",
      "fonte": "Investidor10",
      "data": "2026-12-01T11:45:00+00:00",
@@ -2168,10 +2162,16 @@
      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSDBZZW9QMG1yc3pfc2FXQndxdzhtRUJ4LUhYS1FhMUFvTHBtNlFlazFCMTNIZFdoYjhlLU5vc01tSXd1bkk2bW45UzA1NXRMdXg1Wk5KeXNoZFhwTDBJMGVDRDRSLTBKaFJjZ3BKQWw1b0JrTzNfTjZuVFlXMDFGSTdKdGxwaVpfUWxnVko3d0ptNGdwb0hqWXRrM2Y3S1dsTUZaMndDX0duUQ?oc=5"
     },
     {
-     "titulo": "Petrobras: 7 de dezembro é o prazo dos dividendos",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-01T10:31:17+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSWRfWXVuTjhWaXJTbGZHWjFob2hiTjRDaVNWek1KSXpfZUxYc1E2NEo1TS1rYmRJWU8zZWlyLVN2bmtrdGJKQVNjeXZXZUk2MUNJMHVwQWlFX2U3TXpJSmNiZUJZVHpHTGRPa0l3UjVIT1BMVmZhZjY0TGpZcmJKdGowNW0tZlJYWXcxS1lESlRzNXZKd05rMzBQNA?oc=5"
+     "titulo": "IBOV, WINZ26, WDOF27, PETR4, VALE3 e mais. Tupy (TUPY3) +7,85%",
+     "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+     "data": "2026-12-01T03:16:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRV9TTlA3d1lXMTl0T1J2c3pyY0E2Sk9VTEo0MllnN25yUVdFYmV2cVkyUnJISkViOV9aajk3bXZrWUlyeS13VkJpSXdkZUZrdmpYOUNCb2VsUW5ua3M1X2JTRmd1TF9JSG5ZcklNNkFxUzBkb0pXMnRMZEJjZ0wtejZUdmZodzd4NXBtYlg0dXhjMjNaUVBES3A5WDA?oc=5"
+    },
+    {
+     "titulo": "IBOV salta 6,21% em novembro, apesar de esculacho da Petrobras (PETR4) no mês",
+     "fonte": "Investidor10",
+     "data": "2026-11-30T22:01:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSS1vYzNEODFPMEZiWktLOVlJWTRHWTVINFZVenQxM212R3duWlBtQnJkcjFMcDEzVWJ3Q01KVlRxRzhYR2hRTk05WVBBWWJ3dFpDem55ck15RHhpUkoyd2d0Qjh3Yk1VT1dNWFFsRVJOblVORS1rNUNtazg1cTJfUzNfX0NEejBiZFJaRVJRZ0djYzlCYzRHLXlfb1dqVGJhRW15dDRsQm05M2daQVpZU0FOVlFvNXM5UU9PTzVHZ9IBvwFBVV95cUxPSS1vYzNEODFPMEZiWktLOVlJWTRHWTVINFZVenQxM212R3duWlBtQnJkcjFMcDEzVWJ3Q01KVlRxRzhYR2hRTk05WVBBWWJ3dFpDem55ck15RHhpUkoyd2d0Qjh3Yk1VT1dNWFFsRVJOblVORS1rNUNtazg1cTJfUzNfX0NEejBiZFJaRVJRZ0djYzlCYzRHLXlfb1dqVGJhRW15dDRsQm05M2daQVpZU0FOVlFvNXM5UU9PTzVHZw?oc=5"
     }
    ],
    "proventos": [
@@ -2253,7 +2253,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 7.13,
+   "dy12m": 7.14,
    "proventos12m": 2.9918,
    "ultimoProvento": {
     "dataCom": "2026-08-21",
@@ -2266,9 +2266,9 @@
   "SNEL11": {
    "classe": "FII/Fiagro",
    "cnpj": "43741171000184",
-   "cotacao": 7.17,
-   "cotacaoEm": "2026-12-01T17:38:30+00:00",
-   "variacaoDia": -2.18,
+   "cotacao": 7.14,
+   "cotacaoEm": "2026-12-01T18:14:34+00:00",
+   "variacaoDia": -2.59,
    "nome": "Fundo De Investimento Imobiliario Suno Energias Limpas",
    "vpCota": 8.06636654193874,
    "vpData": "2026-10-01",
@@ -2451,7 +2451,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 16.74,
+   "dy12m": 16.81,
    "proventos12m": 1.2,
    "ultimoProvento": {
     "dataCom": "2026-11-13",
@@ -2460,13 +2460,13 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.889
+   "pvp": 0.885
   },
   "TAEE11": {
    "classe": "Ação",
-   "cotacao": 40.28,
-   "cotacaoEm": "2026-12-01T17:37:56+00:00",
-   "variacaoDia": -3.01,
+   "cotacao": 40.16,
+   "cotacaoEm": "2026-12-01T18:14:38+00:00",
+   "variacaoDia": -3.3,
    "nome": "Transmissora Aliança de Energia Elétrica S.A.",
    "documentos": [
     {
@@ -2562,7 +2562,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 7.76,
+   "dy12m": 7.78,
    "proventos12m": 3.1242,
    "ultimoProvento": {
     "dataCom": "2026-11-16",
@@ -2574,9 +2574,9 @@
   },
   "VALE3": {
    "classe": "Ação",
-   "cotacao": 57.26,
-   "cotacaoEm": "2026-12-01T17:38:19+00:00",
-   "variacaoDia": -0.59,
+   "cotacao": 57.2,
+   "cotacaoEm": "2026-12-01T18:14:33+00:00",
+   "variacaoDia": -0.69,
    "nome": "Vale S.A.",
    "documentos": [
     {
@@ -2618,6 +2618,24 @@
    ],
    "noticias": [
     {
+     "titulo": "VALE3: Desembolsos com reparações e barragem cairão para US$ 200 mi por ano após 2031",
+     "fonte": "InfoMoney",
+     "data": "2026-12-01T18:17:46+00:00",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQa2FPcDh0R1IwQk9NYkRaWlV1TkJ0U251eTRLekFQTnhXRUFoMUpFbXAtaUNETHV0QWhUTGMtc3Z2eTlVakEwZmVjTkU3ZjJYMkdsdEpfczJNWHF4TUVXRUtETjlyd3FZY2tyTU1LX2RIdDR6RC13NmxhbUU5MGlDMWpPdThmSDNJZW5aYkRyMWpfa0pYazZlbVFlRWMyanpEN1FRV0JFZXBzb3NhT1NJOWY0YTlQUFBRZ1dYNW02a9IBxAFBVV95cUxOWXF3T3YzVjhMcjNUOTdkajVIUEVPUVpwQW1IVXZOb1NKLVdGZVFWTjBndlJTTUtfUVBpaDNOWm9wZHlBc0FWbUdoZW51ZFhNYWpYSmFLcDl3NnpzYWlEN0JJNGxXUVNyWFhIbE41a2NrZzRDTThBanlVNFgxMS01UFVKb2pkVHRtcXdkRzlheHRKdUNYUkQ3VDBuTlM1b2hyMzNKNHlXY0VNZmZEMkhyZ2FZSW9HcEhoTUxYTFllMkNxWWR5?oc=5"
+    },
+    {
+     "titulo": "VALE3: Ações da Vale estão subestimadas, diz CEO",
+     "fonte": "InfoMoney",
+     "data": "2026-12-01T18:02:25+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVUp6QjZJMHIwNTJRNGFXN1U2Sm9HbVJFNjhlSEhxVVZYbnlXYUZWNHNodHFfNmZOakhxV3lKcmhpQkpnbWhjZTRQUWRJX283WW9tci1ibGdlRVljODVYTGo2QUF3Mnp5UXdQQ3IxNWRPVF9kMTJKRnBfcGdVazNSdTFwa05tbEMzWmlSQ3BR0gGTAUFVX3lxTE9fZWRGWWREQVBOR1NBdHpMa1RrbDF2UFFOZGxHT216akItdlpJNVhYRnpEUUtyeEViYjZPY3oybXQxZU50LV9oQklVdmF6THM3RkowcXQzVHA3MVdpbDdRR21DT2l1ZzExczdzc2hyTVBVYlZ0T0pkSDBiemxwaDNUc2IyU2E4SlljNUFSODc0TzJzdw?oc=5"
+    },
+    {
+     "titulo": "Vale detalha plano para ampliar participação do cobre",
+     "fonte": "SpaceMoney",
+     "data": "2026-12-01T17:42:40+00:00",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9VX2VJRHJEX2ZwNldYN3FaYXFHamxKS19NYUZJamk3MlMwR2hEdDBVLTQwZXNqMnRFT1RKTktGYkxZTWR0eVMwOXQ4alhXOFc1UHVOeEFKUHlxZGJwdjkzY1ZFVUctZEZtQ1hHNDZNc1hhSlZlWkRj?oc=5"
+    },
+    {
      "titulo": "Vale (VALE3) projeta investir até US$ 5,7 bi em 2027 e dobra aposta no cobre",
      "fonte": "Investidor10",
      "data": "2026-12-01T16:49:21+00:00",
@@ -2634,24 +2652,6 @@
      "fonte": "Guia do Investidor",
      "data": "2026-12-01T16:29:45+00:00",
      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSV9oYnpNR2M1ZnRfd3VkYnQ2LVhlWjJEYk9wUXAzaFF1NFhzUl85OF9OcUpEMWVwS18zckl2dGdlWFpFMmVCQlE0UThNdGVZZDVVRWk0SHh6bVpKVHhvRmFnMUpETmVrNktoRHAzX3FQbzh2NFp6X3QxQ0ExNE5tbDhjMXNkVTBBNFRsUUtRaVVNOGlvWmJpdGh3aDRVSTFuRU1mOVpQRURWUURlc09CajQ3c0k?oc=5"
-    },
-    {
-     "titulo": "Vale estima produzir 1 mi de t de cobre em 2040, cerca de 35% do Ebitda, diz CEO",
-     "fonte": "InfoMoney",
-     "data": "2026-12-01T15:25:16+00:00",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbXNpQy1EeXFzTzN2QW1BSV8tTDZfMlI3YUxJME1nZVI1MTY5X2trOS1BeWxvU3BJTUFZN2xFdGNTMzN0VjlhMVdUQ29hUWlldFhJTm5ZN1NSbDRBc25zSTZfdjFKQ0JCNklzQmVLR3p4WFBtMHFuUzlCMHdKaEVaa3hDR1IyOFhiM2hfdTNIQUFsZjJ0VmtrTmJlRVJJSE1s0gGmAUFVX3lxTE05X3hXcHc0N2V0WGVPVlpSa3A1ZEFjVloxRkVTZzdRMVVyNDlyV1RxV0FsVG5YMXhUbGEtR1hDSzhFTWtNVWt4YVlHaEU5SVoxdWJNeXdfdzVxYVZIMm51bU5GYU9tYnVINVNZcm9YQWxnM3prbTNFWlJfSkZBazFTamdzZEZTYUk4Wm41YlRZdWREOGVkOTN6NkM0LUN3aUlqU1ppTlE?oc=5"
-    },
-    {
-     "titulo": "Vale (VALE3) projeta quase triplicar a produção de cobre até 2040",
-     "fonte": "Monitor do Mercado",
-     "data": "2026-12-01T14:40:24+00:00",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOb2RPU1VySF9WZVNHZDlsdzAzTUtnZkpDcjAzQjN0a192c1dRSjNtalpEQ08zbzdoT1I2Ykxla0h0ZU5WZ3MzbTY4QUJVSUMzRXhlYnFtWk02WkY0dG9VSVB3OVVuWkFhZlpabHZ0MmF4Um9WT1Zvam0tY01Ta0M0T0Q1bXNTZjVCSTZfTDNQUEV5S05Qd3Jyd1ozRF9lc3g1c0VVNkk3VTlGc1ZHVURkSFJB?oc=5"
-    },
-    {
-     "titulo": "Vale (VALE3) divulga novas projeções de produção e custos",
-     "fonte": "Suno - Investimentos Inteligentes",
-     "data": "2026-12-01T14:26:01+00:00",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeWZmeWxIQnJCdWJhXzYyR2U4MGN6QmRURGJvNHVEVUxhbExBYW9Eem8yYnVGazFYT09qWWM5N0NnN0VZNWg0Vi1yaHUwbklNdHAta1JGNmV5RnlIUEVmSXB3a0txck5NS04wMW1pQU1STEhSUnhKSEhmUEFrRkZFMXdnR0dvQdIBiwFBVV95cUxNdDBKYndLQ2VWY3ExSU1vOW16a2o4b2hUb21uckkxNG40TnkyLXNHNXlLRXJGaEtRa2d5QWFwZktBU2YtckkxbzZILUxBZ1dhUVd0Y0dSX2lUbHQ2aDM1M1pGRWFOWU15UEp3VXk5NFhrRUNEbFZvOE5ack1JbkthRXdZZzBLRjNGeXE4?oc=5"
     }
    ],
    "proventos": [
@@ -2691,7 +2691,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 9.8,
+   "dy12m": 9.81,
    "proventos12m": 5.6125,
    "ultimoProvento": {
     "dataCom": "2026-08-11",
@@ -2704,15 +2704,15 @@
  },
  "fontes": {
   "bcb": {
-   "ok": false,
-   "tentativa": "2026-12-01T17:53:00.914688+00:00",
-   "sucesso": "2026-12-01T16:40:28.443599+00:00",
-   "detalhe": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json: HTTP Error 304: Not Modified"
+   "ok": true,
+   "tentativa": "2026-12-01T18:29:29.507027+00:00",
+   "sucesso": "2026-12-01T18:29:29.507027+00:00",
+   "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-01T17:53:00.914688+00:00",
-   "sucesso": "2026-12-01T17:53:00.914688+00:00",
+   "tentativa": "2026-12-01T18:29:29.507027+00:00",
+   "sucesso": "2026-12-01T18:29:29.507027+00:00",
    "detalhe": "13/13"
   },
   "cvm": {
@@ -2723,8 +2723,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-01T17:53:00.914688+00:00",
-   "sucesso": "2026-12-01T17:53:00.914688+00:00",
+   "tentativa": "2026-12-01T18:29:29.507027+00:00",
+   "sucesso": "2026-12-01T18:29:29.507027+00:00",
    "detalhe": "6/6"
   },
   "ipe": {
@@ -2735,8 +2735,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-01T17:53:00.914688+00:00",
-   "sucesso": "2026-12-01T17:53:00.914688+00:00",
+   "tentativa": "2026-12-01T18:29:29.507027+00:00",
+   "sucesso": "2026-12-01T18:29:29.507027+00:00",
    "detalhe": "13/13"
   },
   "tesouro": {
@@ -2746,7 +2746,5 @@
    "detalhe": "2026-11-30"
   }
  },
- "log": [
-  "BCB: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json: HTTP Error 304: Not Modified"
- ]
+ "log": []
 }
