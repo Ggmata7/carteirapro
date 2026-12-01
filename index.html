@@ -474,7 +474,7 @@
       </div>
       <input type="hidden" id="ct-id" />
       <div><label class="lbl">Nome</label><input id="ct-nome" class="inp" placeholder="Ex.: Nubank" /></div>
-      <div><label class="lbl">Dia do fechamento da fatura</label><input id="ct-fech" type="number" min="1" max="31" inputmode="numeric" class="inp" /></div>
+      <div><label class="lbl">Data de fechamento de uma fatura</label><input id="ct-fech" type="date" class="inp" /><p class="text-[11px] text-zinc-500 mt-1">Escolha a data em que alguma fatura fechou (a última, por exemplo). O app repete esse dia todo mês.</p></div>
       <p class="text-xs text-zinc-500">O banco não informa o fechamento pelo Open Finance. Com ele, o app mostra o melhor dia de compra e encaixa as compras na fatura certa.</p>
       <div class="flex justify-end gap-2">
         <button type="button" data-close="modal-cartao" class="btn">Cancelar</button>
@@ -1388,8 +1388,8 @@ function salvarGasto() {
   } else { cfg.tags[l.id] = dono; cfg.cats[l.id] = cat; }
   saveState(); fechar('modal-gasto'); renderAll(); toast($('gs-regra').checked ? 'Regra criada para ' + k : 'Lançamento atualizado.');
 }
-function abrirCartao(id) { const c = ccCartao(id); if (!c) return; const cfg = ccCfg(); $('ct-id').value = id; $('ct-nome').value = ccNome(c); $('ct-fech').value = cfg.fech[id] || ''; abrir('modal-cartao'); }
-function salvarCartao() { const cfg = ccCfg(); const id = $('ct-id').value; const n = $('ct-nome').value.trim(); const f = num($('ct-fech').value); if (n) cfg.nomes[id] = n; if (f >= 1 && f <= 31) cfg.fech[id] = f; else delete cfg.fech[id]; saveState(); fechar('modal-cartao'); renderAll(); }
+function abrirCartao(id) { const c = ccCartao(id); if (!c) return; const cfg = ccCfg(); $('ct-id').value = id; $('ct-nome').value = ccNome(c); const D = ccDados(); const p = D ? ccProxFatura(c, D) : null; $('ct-fech').value = cfg.fechData && cfg.fechData[id] ? cfg.fechData[id] : (p ? p.fech : ''); abrir('modal-cartao'); }
+function salvarCartao() { const cfg = ccCfg(); const id = $('ct-id').value; const n = $('ct-nome').value.trim(); const dt = $('ct-fech').value; const f = dt ? Number(dt.slice(8, 10)) : 0; cfg.fechData = cfg.fechData || {}; if (n) cfg.nomes[id] = n; if (f >= 1 && f <= 31) { cfg.fech[id] = f; cfg.fechData[id] = dt; } else { delete cfg.fech[id]; delete cfg.fechData[id]; } saveState(); fechar('modal-cartao'); renderAll(); }
 
 // Resumo enxuto para a IA (capacidade de aporte), sem lançamentos individuais.
 function resumoCartoesIA() {
