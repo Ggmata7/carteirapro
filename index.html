@@ -123,6 +123,7 @@
       </button>
 
       <div id="ultimo-plano"></div>
+      <div id="inicio-cartoes"></div>
 
       <div class="card space-y-3">
         <div class="flex items-center justify-between"><h3 class="h3">Carteira x meta</h3><span id="perfil-chip" class="chip bg-violet-500/15 text-violet-500">Moderado</span></div>
@@ -227,6 +228,30 @@
       <details class="card"><summary class="h3 cursor-pointer">Histórico de proventos</summary><div id="historico-prov" class="space-y-2 max-h-72 overflow-y-auto mt-3"></div></details>
     </section>
 
+    <!-- ==================== CARTÕES ==================== -->
+    <section id="view-cartoes" class="hidden space-y-4 fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-bold tracking-tight">Cartões</h2>
+        <span id="cc-atualizado" class="text-[11px] text-zinc-500 text-right"></span>
+      </div>
+      <div id="cc-vazio"></div>
+      <div id="cc-cartoes" class="flex gap-3 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 pb-1"></div>
+      <div id="cc-meses" class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1"></div>
+      <div id="cc-total" class="card space-y-3"></div>
+      <div class="card space-y-3">
+        <div class="flex items-center justify-between gap-2"><p class="h3">Para onde foi</p><div id="cc-filtro-dono" class="flex gap-1 overflow-x-auto no-scrollbar"></div></div>
+        <div id="cc-categorias" class="space-y-2.5"></div>
+      </div>
+      <div class="card">
+        <div class="flex items-baseline justify-between"><p class="h3">Faturas</p><p id="cc-media" class="text-[11px] text-zinc-500"></p></div>
+        <div class="relative h-48 mt-2"><canvas id="chart-faturas"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="flex items-center justify-between gap-2"><p class="h3">Lançamentos</p><span id="cc-lista-info" class="text-[11px] text-zinc-500"></span></div>
+        <div id="cc-lista" class="mt-2"></div>
+      </div>
+    </section>
+
     <!-- ==================== METAS ==================== -->
     <section id="view-metas" class="hidden space-y-4 fade-in">
       <h2 class="text-xl font-bold tracking-tight">Metas e projeção</h2>
@@ -273,7 +298,7 @@
       <button type="button" data-tab="inicio" class="tab-btn flex flex-col items-center py-1"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Início</span></button>
       <button type="button" data-tab="carteira" class="tab-btn flex flex-col items-center py-1"><i data-lucide="pie-chart" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Carteira</span></button>
       <button type="button" data-tab="ia" class="tab-btn flex flex-col items-center -mt-5"><span class="w-12 h-12 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/40"><i data-lucide="sparkles" class="w-6 h-6"></i></span><span class="text-[10px] font-semibold mt-0.5">IA</span></button>
-      <button type="button" data-tab="agenda" class="tab-btn flex flex-col items-center py-1"><i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Agenda</span></button>
+      <button type="button" data-tab="cartoes" class="tab-btn flex flex-col items-center py-1"><i data-lucide="credit-card" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Cartões</span></button>
       <button type="button" data-tab="metas" class="tab-btn flex flex-col items-center py-1"><i data-lucide="target" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Metas</span></button>
     </div>
   </nav>
@@ -422,6 +447,42 @@
     </div>
   </div>
 
+  <!-- ===== MODAL GASTO ===== -->
+  <div id="modal-gasto" class="sheet hidden ios-blur">
+    <div class="sheet-body space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="gs-titulo" class="text-base font-bold truncate">Lançamento</h3>
+        <button type="button" data-close="modal-gasto" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="gs-info" class="text-xs text-zinc-500"></p>
+      <div><label class="lbl">De quem é este gasto?</label><div id="gs-donos" class="grid grid-cols-3 gap-2"></div></div>
+      <div><label class="lbl">Categoria</label><select id="gs-cat" class="inp"></select></div>
+      <label class="flex items-start gap-2 text-xs font-semibold"><input id="gs-regra" type="checkbox" class="w-4 h-4 mt-0.5 accent-violet-600" /><span id="gs-regra-txt">Aplicar sempre a este estabelecimento</span></label>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close="modal-gasto" class="btn">Cancelar</button>
+        <button type="button" id="btn-gs-salvar" class="btn-ok">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL CARTÃO ===== -->
+  <div id="modal-cartao" class="sheet hidden ios-blur">
+    <div class="sheet-body space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Ajustar cartão</h3>
+        <button type="button" data-close="modal-cartao" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <input type="hidden" id="ct-id" />
+      <div><label class="lbl">Nome</label><input id="ct-nome" class="inp" placeholder="Ex.: Nubank" /></div>
+      <div><label class="lbl">Dia do fechamento da fatura</label><input id="ct-fech" type="number" min="1" max="31" inputmode="numeric" class="inp" /></div>
+      <p class="text-xs text-zinc-500">O banco não informa o fechamento pelo Open Finance. Com ele, o app mostra o melhor dia de compra e encaixa as compras na fatura certa.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close="modal-cartao" class="btn">Cancelar</button>
+        <button type="button" id="btn-ct-salvar" class="btn-ok">Salvar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== MODAL RADAR ===== -->
   <div id="modal-radar" class="sheet hidden ios-blur">
     <div class="sheet-body">
@@ -488,6 +549,15 @@
           <summary class="font-semibold cursor-pointer">O que a IA lembra sobre você</summary>
           <div id="cfg-memoria" class="space-y-1.5 mt-2"></div>
           <button id="btn-memoria-limpar" type="button" class="btn w-full mt-2 text-rose-500">Apagar memória da IA</button>
+        </details>
+      </div>
+
+      <div class="space-y-2.5 pt-3 border-t border-zinc-200 dark:border-iosborder">
+        <p class="font-bold text-sm flex items-center gap-2"><i data-lucide="credit-card" class="w-4 h-4 text-violet-500"></i>Cartões</p>
+        <div><label class="lbl">Pessoas para separar os gastos (vírgula)</label><input id="cfg-donos" class="inp" placeholder="Eu, Pais, Outro" /></div>
+        <details class="tile p-3">
+          <summary class="font-semibold cursor-pointer">Regras automáticas</summary>
+          <div id="cfg-regras" class="space-y-1.5 mt-2"></div>
         </details>
       </div>
 
@@ -666,7 +736,7 @@ function novoEstado() {
     assets: [], trades: [], proventos: [], radar: JSON.parse(JSON.stringify(RADAR_PADRAO)),
     perfil: 'moderado', metas: { acoes: 35, fiis: 45, rf: 20 },
     aporte: { dia: 10, valor: 2000, limiteAtivo: 20, limiteExposicao: 40 },
-    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 }, metaRenda: 3000, planosIA: [], iaMemoria: [],
+    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 }, metaRenda: 3000, planosIA: [], iaMemoria: [], cartoesCfg: {},
     macro: { selic: 13.75, cdi: 13.65, ipca: 4.63, selicData: null, cdiData: null, ipcaData: null, em: null },
     brapiToken: '', autoRefresh: true, lastRefresh: null, refreshInfo: '', divDia: null, planoDividendos: null,
     lastBackup: null, privacyMode: false, theme: 'dark', desde: hojeISO()
@@ -694,7 +764,7 @@ function migrar(p) {
       proventos: Array.isArray(p.proventos) ? p.proventos : [],
       radar: Array.isArray(p.radar) ? p.radar.map(normalizarAtivo) : base.radar,
       metas: { ...base.metas, ...(p.metas || {}) }, aporte: { ...base.aporte, ...(p.aporte || {}) },
-      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }, metaRenda: num(p.metaRenda) || 3000, planosIA: Array.isArray(p.planosIA) ? p.planosIA : [], iaMemoria: Array.isArray(p.iaMemoria) ? p.iaMemoria : []
+      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }, metaRenda: num(p.metaRenda) || 3000, planosIA: Array.isArray(p.planosIA) ? p.planosIA : [], iaMemoria: Array.isArray(p.iaMemoria) ? p.iaMemoria : [], cartoesCfg: p.cartoesCfg && typeof p.cartoesCfg === 'object' ? p.cartoesCfg : {}
     };
   }
   if (Array.isArray(p.assets)) { // formato v1 (backup do app antigo)
@@ -970,7 +1040,7 @@ function aguardarColeta(antes) {
 }
 
 async function atualizarDados(manual = false) {
-  if (refreshing) return; refreshing = true; setRefreshUI(true);
+  if (refreshing) return; refreshing = true; setRefreshUI(true); carregarCartoes(manual);
   try {
     try {
       const [s, c, i] = await Promise.all([serieBCB(432), serieBCB(4389), serieBCB(13522)]);
@@ -1021,7 +1091,7 @@ function dadosPessoais() {
   return { version: 2, atualizadoEm: state.atualizadoEm || null, desde: state.desde, perfil: state.perfil, metas: state.metas, aporte: state.aporte, caixa: state.caixa,
     assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup,
     removidos: (state.removidos || []).slice(-500), sincronizacao: state.sincronizacao || null, fluxoAuto: state.fluxoAuto || null,
-    metaRenda: state.metaRenda || 3000, iaMemoria: state.iaMemoria || [], planosIA: state.planosIA || [] };
+    metaRenda: state.metaRenda || 3000, iaMemoria: state.iaMemoria || [], planosIA: state.planosIA || [], cartoesCfg: state.cartoesCfg || {} };
 }
 function hashPessoal() {
   const limpa = a => { const c = { ...a }; VOLATEIS.forEach(k => delete c[k]); if (c.rf && a.classe === 'Renda Fixa' && state.radar.includes(a)) c.rf = { indexador: c.rf.indexador }; return c; };
@@ -1037,7 +1107,7 @@ function mesclar(loc, rem) {
   const porChave = (a, b, k) => { const m = new Map(); (b || []).forEach(x => m.set(k(x), x)); (a || []).forEach(x => { const r = m.get(k(x)); if (!(r && doBanco(r))) m.set(k(x), x); }); return [...m.values()].filter(x => !rm.has(String(k(x)))); };
   const remMaisNovo = num(rem.atualizadoEm) > num(loc.atualizadoEm);
   const base = { ...loc };
-  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
+  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA', 'cartoesCfg'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
   base.trades = porChave(loc.trades, remN.trades, x => x.id);
   base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
   base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker).map(a => { const r = remN.assets.find(x => x.ticker === a.ticker); return r && r.valorInformado ? { ...a, valorInformado: r.valorInformado } : a; });
@@ -1125,15 +1195,237 @@ function renderSyncInfo() {
 }
 
 // =====================================================================
+// CARTÕES DE CRÉDITO (Open Finance → cartoes.json no repositório privado)
+// =====================================================================
+let cartoes = null; try { cartoes = JSON.parse(localStorage.getItem('carteirapro_cartoes') || 'null'); } catch (e) { cartoes = null; }
+let ccMes = null, ccDono = 'Todos', ccCat = null, ccGastoAberto = null, ccCarregando = false;
+const CC_CAT = {
+  'Groceries': ['Mercado', 'shopping-basket'], 'Supermarket': ['Mercado', 'shopping-basket'], 'Eating out': ['Restaurantes', 'utensils'], 'Food and drinks': ['Restaurantes', 'utensils'], 'Food delivery': ['Delivery', 'bike'],
+  'Transportation': ['Transporte', 'car'], 'Taxi and ride-hailing': ['Transporte', 'car'], 'Public transportation': ['Transporte', 'bus'], 'Gas stations': ['Combustível', 'fuel'], 'Parking': ['Transporte', 'car'], 'Vehicle maintenance': ['Carro e moto', 'wrench'], 'Automotive': ['Carro e moto', 'wrench'],
+  'Shopping': ['Compras', 'shopping-bag'], 'Online shopping': ['Compras', 'shopping-bag'], 'Clothing': ['Roupas', 'shirt'], 'Electronics': ['Eletrônicos', 'smartphone'], 'Houseware': ['Casa', 'sofa'], 'Bookstore': ['Educação', 'book-open'], 'Pets': ['Pets', 'paw-print'],
+  'Health': ['Saúde', 'heart-pulse'], 'Pharmacy': ['Farmácia', 'pill'], 'Healthcare': ['Saúde', 'heart-pulse'], 'Wellness and fitness': ['Academia', 'dumbbell'], 'Gyms and fitness centers': ['Academia', 'dumbbell'], 'Wellness': ['Saúde', 'heart-pulse'],
+  'Leisure': ['Lazer', 'gamepad-2'], 'Entertainment': ['Lazer', 'gamepad-2'], 'Gaming': ['Lazer', 'gamepad-2'], 'Tickets': ['Lazer', 'ticket'], 'Streaming': ['Assinaturas', 'tv'], 'Digital services': ['Assinaturas', 'tv'], 'Music streaming': ['Assinaturas', 'tv'], 'Video streaming': ['Assinaturas', 'tv'],
+  'Travel': ['Viagens', 'plane'], 'Airport and airlines': ['Viagens', 'plane'], 'Accomodation': ['Viagens', 'bed'], 'Lodging': ['Viagens', 'bed'],
+  'Education': ['Educação', 'book-open'], 'Telecommunications': ['Contas da casa', 'wifi'], 'Utilities': ['Contas da casa', 'plug'], 'Bills': ['Contas da casa', 'receipt'], 'Services': ['Serviços', 'briefcase'],
+  'Insurance': ['Seguros', 'shield'], 'Taxes': ['Impostos e taxas', 'landmark'], 'Bank fees': ['Impostos e taxas', 'landmark'], 'Interests charged': ['Juros e encargos', 'percent'], 'Late payment and overdraft costs': ['Juros e encargos', 'percent'],
+  'Transfers': ['Transferências', 'arrow-left-right'], 'Transfer - PIX': ['Transferências', 'arrow-left-right'], 'Same person transfer': ['Transferências', 'arrow-left-right'], 'Third party transfers': ['Transferências', 'arrow-left-right'], 'Donations': ['Doações', 'hand-heart']
+};
+const CC_ICONE = Object.fromEntries(Object.values(CC_CAT).map(([n, i]) => [n, i]));
+CC_ICONE['Sem detalhe'] = 'file-question'; CC_ICONE['Outros'] = 'circle-dot';
+const CC_LISTA_CATS = [...new Set([...Object.values(CC_CAT).map(x => x[0]), 'Outros'])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const CC_CORES = ['#8b5cf6', '#10b981', '#f59e0b', '#0ea5e9', '#f43f5e', '#a3e635', '#e879f9', '#71717a'];
+const CC_CORES_DONO = ['#8b5cf6', '#f59e0b', '#0ea5e9', '#10b981', '#f43f5e', '#71717a'];
+
+function ccCfg() { const c = state.cartoesCfg = state.cartoesCfg || {}; c.donos = (c.donos && c.donos.length) ? c.donos : ['Eu', 'Pais', 'Outro']; c.tags = c.tags || {}; c.cats = c.cats || {}; c.regras = c.regras || []; c.nomes = c.nomes || {}; c.fech = c.fech || {}; return c; }
+async function carregarCartoes(forcar) {
+  if (!ghToken || ccCarregando) return;
+  if (!forcar && cartoes && cartoes._lido && Date.now() - cartoes._lido < 20 * 60000) return;
+  ccCarregando = true;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GH.dono}/${GH.priv}/contents/cartoes.json?ref=main`, { cache: 'no-store', headers: { Authorization: 'Bearer ' + ghToken, Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+    if (r.ok) { cartoes = await r.json(); cartoes._lido = Date.now(); try { localStorage.setItem('carteirapro_cartoes', JSON.stringify(cartoes)); } catch (e) { /* cheio */ } if (activeTab === 'cartoes' || activeTab === 'inicio') renderAll(); }
+  } catch (e) { /* offline: fica o cache */ } finally { ccCarregando = false; }
+}
+
+function ccCartao(id) { return ((cartoes && cartoes.cartoes) || []).find(c => c.id === id); }
+function ccNome(c) { if (!c) return 'Cartão'; const n = ccCfg().nomes[c.id]; return n || String(c.nome || 'Cartão').replace(/[-_]+/g, ' ').replace(/\b\w/g, x => x.toUpperCase()); }
+function ccDiaVenc(c) { return c && c.vencimento ? Number(c.vencimento.slice(8, 10)) : 10; }
+function ccDiaFech(c) { const f = num(ccCfg().fech[c && c.id]); if (f >= 1 && f <= 31) return f; const v = ccDiaVenc(c) - 7; return v >= 1 ? v : v + 30; }
+function ccEhPagamento(l) { return /credit card payment|pagamento recebido|pagamento de fatura|pagto fatura/i.test(`${l.cat || ''} ${l.desc || ''}`); }
+function ccChave(l) { return String(l.loja || l.desc || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\d+\s*\/\s*\d+/g, '').replace(/[^A-Z* ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 22); }
+function ccRegra(l) { const k = ccChave(l); return k ? ccCfg().regras.find(r => r.chave && k.startsWith(r.chave)) : null; }
+function ccCategoria(l) { const c = ccCfg(); if (l.semDetalhe) return 'Sem detalhe'; if (c.cats[l.id]) return c.cats[l.id]; const r = ccRegra(l); if (r && r.cat) return r.cat; return (CC_CAT[l.cat] || [])[0] || 'Outros'; }
+function ccDonoDe(l) { if (l.semDetalhe) return null; const c = ccCfg(); const d = c.tags[l.id] || (ccRegra(l) || {}).dono; return c.donos.includes(d) ? d : c.donos[0]; }
+function ccValor(l) { if (ccEhPagamento(l)) return 0; return l.t === 'CREDIT' ? -num(l.v) : num(l.v); }
+function ccMesDe(l) {
+  const f = l.fat && ((cartoes.faturas || []).find(x => x.id === l.fat)); if (f && f.vencimento) return f.vencimento.slice(0, 7);
+  const c = ccCartao(l.c); const fe = ccDiaFech(c), ve = ccDiaVenc(c);
+  let [y, m, d] = String(l.d).split('-').map(Number);
+  if (d >= fe) m++; if (ve <= fe) m++;
+  while (m > 12) { m -= 12; y++; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+function ccAddMes(k, n) { let [y, m] = k.split('-').map(Number); m += n; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; }
+
+// Tudo o que a aba mostra: lançamentos com mês de fatura, e o que a fatura tem além do detalhado.
+function ccDados() {
+  if (!cartoes || !(cartoes.cartoes || []).length) return null;
+  const lanc = (cartoes.lancamentos || []).filter(l => !ccEhPagamento(l)).map(l => ({ ...l, mes: ccMesDe(l), valor: ccValor(l) }));
+  const porCartaoMes = {};
+  lanc.forEach(l => { const k = l.c + '|' + l.mes; porCartaoMes[k] = (porCartaoMes[k] || 0) + l.valor; });
+  const faturas = (cartoes.faturas || []).filter(f => f.vencimento).map(f => {
+    const pago = (cartoes.lancamentos || []).filter(l => ccEhPagamento(l) && l.fat === f.id).reduce((a, l) => a + num(l.v), 0);
+    return { ...f, mes: f.vencimento.slice(0, 7), total: Math.max(0, round2(num(f.total))), pago: round2(pago) };
+  });
+  faturas.forEach(f => { const det = porCartaoMes[f.cartao + '|' + f.mes] || 0; const resto = round2(f.total - det); if (resto > 1) lanc.push({ id: 'sd_' + f.id, c: f.cartao, d: f.vencimento, mes: f.mes, valor: resto, v: resto, t: 'DEBIT', desc: 'Fatura sem detalhamento', semDetalhe: true }); });
+  const totalMes = (mes, cartao) => {
+    let t = 0; (cartoes.cartoes || []).forEach(c => { if (cartao && c.id !== cartao) return; const f = faturas.find(x => x.cartao === c.id && x.mes === mes); t += f && f.total > 1 ? f.total : Math.max(0, porCartaoMes[c.id + '|' + mes] || 0); }); return round2(t);
+  };
+  const meses = [...new Set([...faturas.map(f => f.mes), ...lanc.map(l => l.mes)])].sort().reverse();
+  return { lanc, faturas, meses, totalMes };
+}
+function ccMesPadrao(D) {
+  const h = hojeISO(); const prox = (cartoes.cartoes || []).map(c => {
+    const ve = ccDiaVenc(c); let k = h.slice(0, 7); if (Number(h.slice(8, 10)) > ve) k = ccAddMes(k, 1); return k;
+  }).sort()[0];
+  return D.meses.includes(prox) ? prox : (D.meses.find(m => m <= prox) || D.meses[0]);
+}
+function ccProxFatura(c, D) {
+  const h = hojeISO(); const ve = ccDiaVenc(c); let k = h.slice(0, 7); if (Number(h.slice(8, 10)) > ve) k = ccAddMes(k, 1);
+  const f = D.faturas.find(x => x.cartao === c.id && x.mes === k);
+  const valor = f && f.total > 1 ? f.total : D.lanc.filter(l => l.c === c.id && l.mes === k).reduce((a, l) => a + l.valor, 0);
+  const venc = `${k}-${String(Math.min(ve, 28)).padStart(2, '0')}`;
+  const fe = ccDiaFech(c); let fech = `${k}-${String(Math.min(fe, 28)).padStart(2, '0')}`; if (fe >= ve) fech = `${ccAddMes(k, -1)}-${String(Math.min(fe, 28)).padStart(2, '0')}`;
+  return { mes: k, valor: round2(valor), venc, fech, paga: f && f.total > 1 && f.pago >= f.total - 1, fechada: fech <= h };
+}
+
+function renderCartoes() {
+  const D = ccDados(); const cfg = ccCfg();
+  $('cc-vazio').innerHTML = D ? '' : `<div class="card text-center py-8 space-y-2"><span class="inline-flex w-14 h-14 rounded-3xl bg-violet-500/15 text-violet-500 items-center justify-center"><i data-lucide="credit-card" class="w-7 h-7"></i></span><p class="font-semibold">${ghToken ? 'Aguardando a primeira leitura dos cartões' : 'Conecte o GitHub nas configurações'}</p><p class="sub">Os cartões chegam pelo Open Finance na rotina das 10h e 17h.</p></div>`;
+  ['cc-cartoes', 'cc-meses', 'cc-total', 'cc-categorias', 'cc-lista', 'cc-filtro-dono'].forEach(id => { if (!D) $(id).innerHTML = ''; });
+  document.querySelectorAll('#view-cartoes .card').forEach(el => { if (!el.closest('#cc-vazio')) el.classList.toggle('hidden', !D); });
+  if (!D) return;
+  $('cc-atualizado').textContent = cartoes.em ? 'Banco lido ' + tempoRel(Date.parse(cartoes.em)) : '';
+  if (!ccMes || !D.meses.includes(ccMes)) ccMes = ccMesPadrao(D);
+  const h = hojeISO();
+
+  // Cartões (um "cartão físico" por cartão)
+  $('cc-cartoes').innerHTML = cartoes.cartoes.map((c, i) => {
+    const p = ccProxFatura(c, D); const usado = num(c.limite) - num(c.disponivel); const pct = num(c.limite) ? Math.min(100, usado / num(c.limite) * 100) : 0;
+    const fe = ccDiaFech(c); const temFech = !!num(cfg.fech[c.id]);
+    const melhor = fe + 1 > 28 ? 1 : fe + 1;
+    const grad = i % 2 ? 'from-zinc-800 via-zinc-900 to-black' : 'from-violet-700 via-fuchsia-700 to-indigo-900';
+    return `<button type="button" data-cartao="${esc(c.id)}" class="snap-start shrink-0 w-[85%] max-w-sm text-left rounded-[26px] p-4 text-white bg-gradient-to-br ${grad} shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-bold truncate">${esc(ccNome(c))}</p><p class="text-[11px] text-white/70">${esc(c.nivel || '')} •••• ${esc(c.final || '')}</p></div><i data-lucide="pencil" class="w-4 h-4 text-white/60"></i></div>
+      <p class="relative text-[11px] text-white/70 mt-4">Fatura de ${MESES[Number(p.mes.slice(5)) - 1]}</p>
+      <div class="relative flex items-baseline gap-2"><p class="text-2xl font-bold">${fmtBRL(p.valor)}</p>${p.paga ? '<span class="chip bg-emerald-400/25 text-emerald-200">paga</span>' : p.fechada ? '<span class="chip bg-amber-400/25 text-amber-200">fechada</span>' : '<span class="chip bg-white/15 text-white">aberta</span>'}</div>
+      <div class="relative grid grid-cols-2 gap-2 mt-3 text-[11px]">
+        <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Fecha ${temFech ? '' : '≈'}</p><p class="font-semibold">${fmtDc(p.fech)}</p></div>
+        <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Vence</p><p class="font-semibold">${fmtDc(p.venc)}${p.venc >= h ? ` <span class="text-white/60">· ${diasEntre(h, p.venc)}d</span>` : ''}</p></div>
+      </div>
+      <div class="relative mt-3"><div class="flex justify-between text-[10px] text-white/70"><span>Limite usado (com parcelas futuras)</span><span>${fmtBRL0(usado)} de ${fmtBRL0(c.limite)}</span></div><div class="h-1.5 rounded-full bg-white/15 mt-1 overflow-hidden"><div class="h-full rounded-full ${pct > 85 ? 'bg-rose-400' : 'bg-white'}" style="width:${pct}%"></div></div></div>
+      <p class="relative text-[10px] text-white/60 mt-2">${temFech ? `Melhor dia de compra: ${melhor}` : 'Toque para informar o dia do fechamento'}</p>
+    </button>`;
+  }).join('');
+
+  // Meses
+  $('cc-meses').innerHTML = D.meses.slice(0, 14).map(m => { const fut = m > ccMesPadrao(D); return `<button type="button" data-cc-mes="${m}" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold ${m === ccMes ? 'bg-violet-600 text-white' : 'bg-white dark:bg-ioscard border border-zinc-200 dark:border-iosborder'}">${fmtMes(m)}${fut ? ' <span class="opacity-60">parc.</span>' : ''}<span class="block text-[10px] font-normal opacity-70">${fmtBRL0(D.totalMes(m))}</span></button>`; }).join('');
+
+  // Itens do mês escolhido
+  const doMes = D.lanc.filter(l => l.mes === ccMes);
+  const filtrados = doMes.filter(l => ccDono === 'Todos' || ccDonoDe(l) === ccDono);
+  const total = D.totalMes(ccMes);
+  const porDono = {}; doMes.forEach(l => { const d = ccDonoDe(l) || '_sd'; porDono[d] = (porDono[d] || 0) + l.valor; });
+  const segs = [...cfg.donos.map((d, i) => [d, CC_CORES_DONO[i % 6]]), ...(porDono._sd ? [['_sd', '#52525b']] : [])];
+  const ant = [1, 2, 3].map(n => D.totalMes(ccAddMes(ccMes, -n))).filter(v => v > 0);
+  const media = ant.length ? ant.reduce((a, b) => a + b, 0) / ant.length : 0;
+  const delta = media ? (total / media - 1) * 100 : null;
+  $('cc-total').innerHTML = `
+    <div class="flex items-end justify-between gap-2"><div><p class="sub">Total da fatura de ${fmtMes(ccMes)}</p><p class="text-3xl font-bold tracking-tight">${fmtBRL(total)}</p></div>
+    ${delta !== null ? `<span class="chip ${delta > 5 ? 'bg-rose-500/15 text-rose-500' : delta < -5 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-zinc-500/15 text-zinc-500'}">${delta > 0 ? '+' : ''}${delta.toFixed(0)}% vs média de 3 meses</span>` : ''}</div>
+    <div class="flex h-3 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">${segs.map(([d, cor]) => { const v = Math.max(0, porDono[d] || 0); const s = Object.values(porDono).reduce((a, x) => a + Math.max(0, x), 0) || 1; return v ? `<div style="width:${v / s * 100}%;background:${cor}"></div>` : ''; }).join('')}</div>
+    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">${segs.map(([d, cor]) => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${cor}"></span>${d === '_sd' ? 'Sem detalhe' : esc(d)} <strong>${fmtBRL0(porDono[d] || 0)}</strong></span>`).join('')}</div>`;
+
+  $('cc-filtro-dono').innerHTML = ['Todos', ...cfg.donos].map(d => `<button type="button" data-cc-dono="${esc(d)}" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-semibold ${d === ccDono ? 'bg-violet-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800'}">${esc(d)}</button>`).join('');
+
+  // Categorias
+  const porCat = {}; filtrados.forEach(l => { const k = ccCategoria(l); const x = porCat[k] || (porCat[k] = { v: 0, n: 0 }); x.v += l.valor; x.n++; });
+  const mediaCat = k => { const vs = [1, 2, 3].map(n => { const m = ccAddMes(ccMes, -n); return D.lanc.filter(l => l.mes === m && ccCategoria(l) === k && (ccDono === 'Todos' || ccDonoDe(l) === ccDono)).reduce((a, l) => a + l.valor, 0); }); return vs.reduce((a, b) => a + b, 0) / 3; };
+  const cats = Object.entries(porCat).filter(([, x]) => x.v > 0.01).sort((a, b) => b[1].v - a[1].v);
+  const maxC = cats.length ? cats[0][1].v : 1;
+  $('cc-categorias').innerHTML = cats.length ? cats.map(([k, x], i) => { const mc = mediaCat(k); const dlt = mc > 1 ? (x.v / mc - 1) * 100 : null; const cor = k === 'Sem detalhe' ? '#71717a' : CC_CORES[i % 8]; return `
+    <button type="button" data-cc-cat="${esc(k)}" class="w-full text-left ${ccCat && ccCat !== k ? 'opacity-40' : ''}">
+      <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background:${cor}22;color:${cor}"><i data-lucide="${CC_ICONE[k] || 'circle-dot'}" class="w-4 h-4"></i></span>
+      <div class="flex-1 min-w-0"><div class="flex justify-between gap-2 text-xs"><span class="font-semibold truncate">${esc(k)} <span class="text-zinc-500 font-normal">· ${x.n}</span></span><span class="font-bold">${fmtBRL0(x.v)}</span></div>
+      <div class="flex items-center gap-2 mt-1"><div class="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden"><div class="h-full rounded-full" style="width:${x.v / maxC * 100}%;background:${cor}"></div></div>${dlt !== null && Math.abs(dlt) >= 10 ? `<span class="text-[10px] font-semibold ${dlt > 0 ? 'text-rose-500' : 'text-emerald-500'}">${dlt > 0 ? '▲' : '▼'}${Math.abs(dlt).toFixed(0)}%</span>` : ''}</div></div></div>
+    </button>`; }).join('') : '<p class="sub text-center py-3">Nada nesta fatura.</p>';
+
+  // Gráfico das faturas (12 meses, empilhado por cartão)
+  const ult = [...D.meses].filter(m => m <= ccMesPadrao(D)).sort().slice(-12);
+  const medias = ult.slice(0, -1).map(m => D.totalMes(m)).filter(v => v > 0);
+  $('cc-media').textContent = medias.length ? `média ${fmtBRL0(medias.reduce((a, b) => a + b, 0) / medias.length)}/mês` : '';
+  if (charts.cc) charts.cc.destroy();
+  if (activeTab === 'cartoes') charts.cc = new Chart($('chart-faturas'), { type: 'bar', data: { labels: ult.map(fmtMes), datasets: cartoes.cartoes.map((c, i) => ({ label: ccNome(c), data: ult.map(m => D.totalMes(m, c.id)), backgroundColor: i % 2 ? '#52525b' : '#8b5cf6', borderRadius: 4, stack: 's' })) },
+    options: { responsive: true, maintainAspectRatio: false, onClick: (e, el) => { if (el.length) { ccMes = ult[el[0].index]; ccCat = null; renderCartoes(); lucide.createIcons(); } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtBRL0(c.raw)}` } } }, scales: { y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { callback: v => state.privacyMode ? '' : (v / 1000).toFixed(1) + 'k' } }, x: { stacked: true, grid: { display: false } } } } });
+
+  // Lista
+  const lista = filtrados.filter(l => !ccCat || ccCategoria(l) === ccCat).sort((a, b) => b.d.localeCompare(a.d));
+  $('cc-lista-info').textContent = (ccCat ? ccCat + ' · ' : '') + `${lista.length} ${lista.length === 1 ? 'item' : 'itens'}`;
+  let dia = '';
+  $('cc-lista').innerHTML = lista.length ? lista.map(l => {
+    const cat = ccCategoria(l); const d = ccDonoDe(l); const iD = cfg.donos.indexOf(d); const c = ccCartao(l.c);
+    const cab = l.d !== dia ? `<p class="text-[11px] font-semibold text-zinc-500 pt-3 pb-1">${fmtDs(l.d)}</p>` : ''; dia = l.d;
+    return cab + `<button type="button" ${l.semDetalhe ? '' : `data-gasto="${esc(l.id)}"`} class="w-full flex items-center gap-3 py-2 text-left">
+      <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0"><i data-lucide="${CC_ICONE[cat] || 'circle-dot'}" class="w-4 h-4 text-zinc-500"></i></span>
+      <span class="flex-1 min-w-0"><span class="block text-sm font-semibold truncate">${esc(l.loja || l.desc)}</span><span class="block text-[11px] text-zinc-500 truncate">${esc(cat)} · ${esc(ccNome(c))}${l.pt ? ` · ${l.p}/${l.pt}` : ''}${l.pend ? ' · pendente' : ''}</span></span>
+      <span class="text-right shrink-0"><span class="block text-sm font-bold ${l.valor < 0 ? 'text-emerald-500' : ''}">${l.valor < 0 ? '−' : ''}${fmtBRL(Math.abs(l.valor))}</span>${l.semDetalhe ? '<span class="text-[10px] text-zinc-500">só o total</span>' : `<span class="inline-block text-[10px] font-semibold px-1.5 rounded-md" style="background:${CC_CORES_DONO[iD % 6]}22;color:${CC_CORES_DONO[iD % 6]}">${esc(d)}</span>`}</span>
+    </button>`;
+  }).join('') : '<p class="sub text-center py-4">Nenhum lançamento.</p>';
+
+  const semDet = cartoes.cartoes.filter(c => !(cartoes.lancamentos || []).some(l => l.c === c.id && !ccEhPagamento(l)));
+  if (semDet.length) $('cc-lista').insertAdjacentHTML('beforeend', `<p class="text-[11px] text-zinc-500 mt-3 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900">${semDet.map(c => esc(ccNome(c))).join(' e ')}: o banco envia só o total das faturas pelo Open Finance, sem as compras. Por isso aparecem como "Fatura sem detalhamento".</p>`);
+}
+
+function abrirGasto(id) {
+  const l = (cartoes.lancamentos || []).find(x => x.id === id); if (!l) return; ccGastoAberto = l;
+  const cfg = ccCfg(); const dono = ccDonoDe(l); const cat = ccCategoria(l); const r = ccRegra(l);
+  $('gs-titulo').textContent = l.loja || l.desc;
+  $('gs-info').textContent = `${fmtD(l.d)} · ${fmtBRL(l.v)} · ${ccNome(ccCartao(l.c))}${l.pt ? ` · parcela ${l.p}/${l.pt}` : ''}`;
+  $('gs-donos').innerHTML = cfg.donos.map((d, i) => `<button type="button" data-gs-dono="${esc(d)}" class="py-3 rounded-2xl text-sm font-bold border-2 ${d === dono ? 'text-white' : 'border-zinc-200 dark:border-iosborder'}" style="${d === dono ? `background:${CC_CORES_DONO[i % 6]};border-color:${CC_CORES_DONO[i % 6]}` : ''}">${esc(d)}</button>`).join('');
+  $('gs-donos').dataset.sel = dono;
+  $('gs-cat').innerHTML = CC_LISTA_CATS.map(c => `<option ${c === cat ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const k = ccChave(l); $('gs-regra').checked = !!r; $('gs-regra').disabled = !k;
+  $('gs-regra-txt').textContent = k ? `Aplicar sempre a "${k}" (inclusive compras futuras)` : 'Sem nome de estabelecimento para criar regra';
+  abrir('modal-gasto');
+}
+function salvarGasto() {
+  const l = ccGastoAberto; if (!l) return; const cfg = ccCfg();
+  const dono = $('gs-donos').dataset.sel; const cat = $('gs-cat').value; const k = ccChave(l);
+  if ($('gs-regra').checked && k) {
+    cfg.regras = cfg.regras.filter(r => r.chave !== k).concat({ chave: k, dono, cat });
+    (cartoes.lancamentos || []).forEach(x => { if (ccChave(x).startsWith(k)) { delete cfg.tags[x.id]; delete cfg.cats[x.id]; } });
+  } else { cfg.tags[l.id] = dono; cfg.cats[l.id] = cat; }
+  saveState(); fechar('modal-gasto'); renderAll(); toast($('gs-regra').checked ? 'Regra criada para ' + k : 'Lançamento atualizado.');
+}
+function abrirCartao(id) { const c = ccCartao(id); if (!c) return; const cfg = ccCfg(); $('ct-id').value = id; $('ct-nome').value = ccNome(c); $('ct-fech').value = cfg.fech[id] || ''; abrir('modal-cartao'); }
+function salvarCartao() { const cfg = ccCfg(); const id = $('ct-id').value; const n = $('ct-nome').value.trim(); const f = num($('ct-fech').value); if (n) cfg.nomes[id] = n; if (f >= 1 && f <= 31) cfg.fech[id] = f; else delete cfg.fech[id]; saveState(); fechar('modal-cartao'); renderAll(); }
+
+// Resumo enxuto para a IA (capacidade de aporte), sem lançamentos individuais.
+function resumoCartoesIA() {
+  const D = cartoes && ccDados(); if (!D) return null;
+  const mes = ccMesPadrao(D); const ult = [1, 2, 3].map(n => ccAddMes(mes, -n));
+  const cats = {}; D.lanc.filter(l => ult.includes(l.mes)).forEach(l => { const k = ccCategoria(l); cats[k] = round2((cats[k] || 0) + l.valor / 3); });
+  const donos = {}; D.lanc.filter(l => ult.includes(l.mes)).forEach(l => { const k = ccDonoDe(l) || 'sem detalhe'; donos[k] = round2((donos[k] || 0) + l.valor / 3); });
+  return { faturaProxima: D.totalMes(mes), mesFaturaProxima: mes, mediaFaturas3m: round2(ult.reduce((a, m) => a + D.totalMes(m), 0) / 3), mediaMensalPorCategoria: cats, mediaMensalPorPessoa: donos,
+    cartoes: cartoes.cartoes.map(c => { const p = ccProxFatura(c, D); return { nome: ccNome(c), vence: p.venc, valor: p.valor, paga: !!p.paga, limite: c.limite, disponivel: c.disponivel }; }) };
+}
+function renderCfgCartoes() {
+  const cfg = ccCfg(); $('cfg-donos').value = cfg.donos.join(', ');
+  $('cfg-regras').innerHTML = cfg.regras.length ? cfg.regras.map((r, i) => `<div class="flex items-center justify-between gap-2 text-xs p-2 rounded-xl bg-white dark:bg-ioscard"><span class="min-w-0 truncate"><strong>${esc(r.chave)}</strong> → ${esc(r.dono)} · ${esc(r.cat)}</span><button type="button" data-del-regra="${i}" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`).join('') : '<p class="sub">Nenhuma ainda. Crie tocando num lançamento.</p>';
+}
+function renderInicioCartoes() {
+  const el = $('inicio-cartoes'); const D = cartoes && ccDados(); if (!D) { el.innerHTML = ''; return; }
+  const ps = cartoes.cartoes.map(c => ({ c, p: ccProxFatura(c, D) })).filter(x => x.p.valor > 0.5 && !x.p.paga).sort((a, b) => a.p.venc.localeCompare(b.p.venc));
+  const total = ps.reduce((a, x) => a + x.p.valor, 0);
+  el.innerHTML = `<button type="button" data-tab="cartoes" class="w-full card flex items-center gap-3 text-left">
+    <span class="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-zinc-700 text-white flex items-center justify-center shrink-0"><i data-lucide="credit-card" class="w-5 h-5"></i></span>
+    <span class="flex-1 min-w-0"><span class="block text-xs text-zinc-500">${ps.length ? 'Faturas a pagar' : 'Cartões'}</span><span class="block font-bold">${ps.length ? fmtBRL(total) : 'Nenhuma fatura em aberto'}</span>
+    ${ps.length ? `<span class="block text-[11px] text-zinc-500 truncate">${ps.map(x => `${esc(ccNome(x.c))} vence ${fmtDc(x.p.venc)}`).join(' · ')}</span>` : ''}</span>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-zinc-400"></i></button>`;
+}
+
+// =====================================================================
 // RENDER GERAL
 // =====================================================================
-const ABAS = ['inicio', 'ia', 'carteira', 'agenda', 'metas'];
+const ABAS = ['inicio', 'ia', 'carteira', 'agenda', 'cartoes', 'metas'];
 function renderAll() {
   document.documentElement.classList.toggle('dark', state.theme === 'dark');
   if (autoConfirmar()) saveState();
   const s = resumo();
   renderTabs(); renderHeader();
   renderInicio(s); renderCarteira(s); renderAgenda(s); renderMetas(s); renderIA(s);
+  try { renderInicioCartoes(); renderCartoes(); } catch (e) { console.warn('cartões', e); }
   if (window.lucide) lucide.createIcons();
 }
 function renderTabs() {
@@ -1462,6 +1754,7 @@ function contextoIA(valor) {
     macro: { selic: state.macro.selic, cdi: state.macro.cdi, ipca12m: state.macro.ipca }, tesouro: tes,
     carteira, radar, noticiasEDocumentos: noticias,
     planoPorRegrasDoApp: regras.recs.map(r => ({ ticker: r.ticker, valor: round2(r.total), motivo: r.motivo.replace(/<[^>]+>/g, '') })),
+    cartoesDeCredito: resumoCartoesIA(),
     dadosDeMercadoColetadosEm: mercado ? mercado.geradoEm : null
   };
 }
@@ -1476,6 +1769,7 @@ Você tem visão completa do app no JSON de contexto: perfil, metas, limites, ca
 - Considere o histórico: se ele não seguiu um plano anterior, entenda por quê pela memória e ajuste.
 - Seja coerente com a memoriaSobreOInvestidor. Quando perceber algo novo e duradouro sobre as preferências dele, devolva em "memoria" (frases curtas). Nunca guarde dados sensíveis.
 - Em "acoes", proponha só mudanças úteis no app, que ele aprova com um toque: radar_add {ticker, classe, nota}, metas {acoes, fiis, rf} somando 100, meta_renda {valor}, aporte_valor {valor}, limite_ativo {valor}.
+- cartoesDeCredito traz faturas e média de gastos por categoria e por pessoa. Use só como contexto (ex.: fatura alta perto do aporte reduz o valor seguro) e responda sobre gastos quando ele perguntar.
 - Não invente números: se faltar dado, diga.
 - Isto é apoio à decisão, não recomendação formal; não repita esse aviso, o app já mostra.
 Responda SEMPRE no JSON do schema. Para um plano de aporte, preencha "compras". Para outras perguntas, use "resposta" (markdown simples: **negrito** e listas com "- ") e deixe "compras" vazio se não couber.`;
@@ -1888,6 +2182,7 @@ function abrirConfig() {
   $('cfg-token').value = state.brapiToken || ''; $('cfg-auto').checked = !!state.autoRefresh;
   $('cfg-dia').value = state.aporte.dia; $('cfg-lim').value = state.aporte.limiteAtivo; $('cfg-lime').value = state.aporte.limiteExposicao;
   $('cfg-gh').value = ghToken; renderSyncInfo();
+  renderCfgCartoes();
   $('cfg-gemini').value = iaKey; $('cfg-gemini-modelo').value = iaModelo; $('cfg-gemini-web').checked = iaWeb;
   $('cfg-gemini-status').textContent = iaKey ? `Usando ${iaModelo}.` : 'Sem chave: a IA usa só as regras do app.';
   $('cfg-memoria').innerHTML = (state.iaMemoria || []).length ? state.iaMemoria.map(m => `<p class="text-xs p-2 rounded-xl bg-white dark:bg-ioscard">${esc(m)}</p>`).join('') : '<p class="sub">Nada ainda. A IA anota suas preferências conforme vocês conversam.</p>';
@@ -1945,12 +2240,19 @@ function importarArquivo(ev) { const f = ev.target.files[0]; if (!f) return; con
 // =====================================================================
 // EVENTOS DE INTERFACE
 // =====================================================================
-function irPara(tab) { activeTab = tab; window.scrollTo({ top: 0 }); renderAll(); if (tab === 'ia') rolarChat(); }
+function irPara(tab) { activeTab = tab; window.scrollTo({ top: 0 }); renderAll(); if (tab === 'ia') rolarChat(); if (tab === 'cartoes' || tab === 'inicio') carregarCartoes(false); }
 
 document.addEventListener('click', ev => {
   const el = ev.target.closest('button, label, [data-goto], [data-open]'); if (!el) return;
   const d = el.dataset;
   if (d.tab) return irPara(d.tab);
+  if (d.cartao) return abrirCartao(d.cartao);
+  if (d.ccMes) { ccMes = d.ccMes; ccCat = null; renderCartoes(); return lucide.createIcons(); }
+  if (d.ccDono) { ccDono = d.ccDono; renderCartoes(); return lucide.createIcons(); }
+  if (d.ccCat) { ccCat = ccCat === d.ccCat ? null : d.ccCat; renderCartoes(); lucide.createIcons(); if (ccCat) $('cc-lista').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (d.gasto) return abrirGasto(d.gasto);
+  if (d.gsDono) { $('gs-donos').dataset.sel = d.gsDono; const cfg = ccCfg(); document.querySelectorAll('[data-gs-dono]').forEach(b => { const on = b.dataset.gsDono === d.gsDono; const c = CC_CORES_DONO[cfg.donos.indexOf(b.dataset.gsDono) % 6]; b.classList.toggle('text-white', on); b.style.background = on ? c : ''; b.style.borderColor = on ? c : ''; }); return; }
+  if (d.delRegra) { ccCfg().regras.splice(Number(d.delRegra), 1); saveState(); renderCfgCartoes(); renderAll(); return; }
   if (d.goto) return irPara(d.goto);
   if (d.open === 'modal-config') return abrirConfig();
   if (d.close) return fechar(d.close);
@@ -2023,6 +2325,9 @@ $('btn-gemini-salvar').addEventListener('click', async () => {
   } catch (e) { $('cfg-gemini-status').textContent = 'Sem conexão: ' + e.message; }
   renderAll();
 });
+$('btn-gs-salvar').addEventListener('click', salvarGasto);
+$('btn-ct-salvar').addEventListener('click', salvarCartao);
+$('cfg-donos').addEventListener('change', e => { const l = [...new Set(e.target.value.split(',').map(x => x.trim()).filter(Boolean))].slice(0, 6); ccCfg().donos = l.length ? l : ['Eu', 'Pais', 'Outro']; saveState(); renderCfgCartoes(); renderAll(); });
 $('btn-memoria-limpar').addEventListener('click', () => { state.iaMemoria = []; saveState(); abrirConfig(); toast('Memória da IA apagada.'); });
 $('btn-tema').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); });
 $('btn-exportar').addEventListener('click', exportar);
@@ -2052,7 +2357,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 sync.hash = hashPessoal();
 renderAll();
 (async () => {
-  if (ghToken) await pullPessoal();
+  if (ghToken) { await pullPessoal(); carregarCartoes(false); }
   if (state.autoRefresh && precisaAtualizar()) await atualizarDados(false); else sincronizarTickers();
   planoAutomatico();
 })();
