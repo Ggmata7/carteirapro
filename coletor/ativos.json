@@ -1,18 +1,67 @@
 {
  "_leia": "Tickers acompanhados pelo coletor (sem quantidades). O app atualiza esta lista sozinho quando você cadastra um ativo novo.",
  "ativos": [
-  {"ticker": "BBAS3", "classe": "Ação"},
-  {"ticker": "BBDC3", "classe": "Ação"},
-  {"ticker": "ITUB4", "classe": "Ação"},
-  {"ticker": "VALE3", "classe": "Ação"},
-  {"ticker": "JURO11", "classe": "FI-Infra", "cnpj": "42730834000100"},
-  {"ticker": "KNCA11", "classe": "FII/Fiagro", "cnpj": "41745701000137"},
-  {"ticker": "KNCR11", "classe": "FII/Fiagro", "cnpj": "16706958000132"},
-  {"ticker": "SNEL11", "classe": "FII/Fiagro", "cnpj": "43741171000184"},
-  {"ticker": "HGLG11", "classe": "FII/Fiagro", "cnpj": "11728688000147"},
-  {"ticker": "BTLG11", "classe": "FII/Fiagro", "cnpj": "11839593000109"},
-  {"ticker": "BBSE3", "classe": "Ação"},
-  {"ticker": "TAEE11", "classe": "Ação"},
-  {"ticker": "PETR4", "classe": "Ação"}
+  {
+   "ticker": "BBAS3",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "BBDC3",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "ITUB4",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "VALE3",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "JURO11",
+   "classe": "FI-Infra",
+   "cnpj": "42730834000100"
+  },
+  {
+   "ticker": "KNCA11",
+   "classe": "FII/Fiagro",
+   "cnpj": "41745701000137"
+  },
+  {
+   "ticker": "KNCR11",
+   "classe": "FII/Fiagro",
+   "cnpj": "16706958000132"
+  },
+  {
+   "ticker": "SNEL11",
+   "classe": "FII/Fiagro",
+   "cnpj": "43741171000184"
+  },
+  {
+   "ticker": "HGLG11",
+   "classe": "FII/Fiagro",
+   "cnpj": "11728688000147"
+  },
+  {
+   "ticker": "BTLG11",
+   "classe": "FII/Fiagro",
+   "cnpj": "11839593000109"
+  },
+  {
+   "ticker": "BBSE3",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "TAEE11",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "PETR4",
+   "classe": "Ação"
+  },
+  {
+   "ticker": "MXRF11",
+   "classe": "FII/Fiagro"
+  }
  ]
 }
