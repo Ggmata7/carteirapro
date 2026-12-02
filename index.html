@@ -751,7 +751,7 @@ function normalizarAtivo(a) {
     ticker: t, nome: a.nome || t, classe: CLASSES.includes(a.classe) ? a.classe : 'Ação', setor: a.setor || '', exposicao: a.exposicao || a.setor || 'Outros',
     cotacao: num(a.cotacao), cotacaoEm: a.cotacaoEm || null, dy12m: num(a.dy12m), ultimoDiv: num(a.ultimoDiv), pvp: a.pvp == null || a.pvp === '' ? null : num(a.pvp),
     freq: a.freq || '', regraCom: a.regraCom || { tipo: 'manual' }, regraPgto: a.regraPgto || { tipo: 'manual' },
-    ultimo: a.ultimo || null, rf: a.rf || null, nota: a.nota || '', valorInformado: a.valorInformado || null, origem: a.origem || undefined
+    ultimo: a.ultimo || null, rf: a.rf || null, nota: a.nota || '', valorInformado: a.valorInformado || null, origem: a.origem || undefined, nomeFixado: a.nomeFixado || undefined
   };
 }
 
@@ -1112,7 +1112,7 @@ function mesclar(loc, rem) {
   if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA', 'cartoesCfg'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
   base.trades = porChave(loc.trades, remN.trades, x => x.id);
   base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
-  base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker).map(a => { const r = remN.assets.find(x => x.ticker === a.ticker); return r && r.valorInformado ? { ...a, valorInformado: r.valorInformado } : a; });
+  base.assets = porChave(loc.assets, remN.assets, x => 'asset:' + x.ticker).map(a => { const r = remN.assets.find(x => x.ticker === a.ticker); if (!r) return a; let o = r.valorInformado ? { ...a, valorInformado: r.valorInformado } : a; if (r.nomeFixado && r.nomeFixado !== a.nomeFixado) o = { ...o, nome: r.nome, nomeFixado: r.nomeFixado }; return o; });
   base.radar = loc.radar && loc.radar.length ? loc.radar : remN.radar;
   base.removidos = [...rm].slice(-500);
   base.sincronizacao = rem.sincronizacao || loc.sincronizacao || null;
