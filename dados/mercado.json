@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-08T05:02:17.334713+00:00",
+ "geradoEm": "2026-12-08T06:34:30.022057+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2026-12-09",
@@ -635,12 +635,6 @@
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbDF2SW43VllZd09Dd3JOc1FxWWt3MGYzZjk3elBzemVYLUtRSDlEcEF1bzNOZmpBTXNBNnRzSUU2eFZPMjQ1dW04OVFzdjBYNjA4Unhxa2NYQUt0aFZCTS02am5RczlJZkVKVkx1b0owbnBITDBrQ0JONGJ3WGdRaNIBhgFBVV95cUxNdHdEZU8zamY2QUhhR0VDZ3h3UGVyRnFkWjhlWTd5NEljeXRhV3V6U1cyaWZ6V0wtVGNVMkJBY1hhc2VhazZUSndLeHFwaDdTVm1hemJ3ME5BRmlhS3VSUTZ2QXljZ2JmRU9LczNLeGZiaXhjaUhzSEVzcklURHdxR3dmbDlDZw?oc=5"
     },
     {
-     "titulo": "CMED: reajuste de 5,8% em 2027, projeta Bradesco BBI",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-04T19:18:43+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZERnaDZLUGxMSTNJdFhoV0pMS281UHFmX1poMDRtS3ZXYzBSeVd2d1p2ZWI1M1JoMVB3dzFCTlFnMUFRRXItT3M1NEN1UXJmcWdjbEdqLWVYRWwtM2hicVBES2M4VkE1aTd4ZktsUVpESFVfd0hwSnJlUXF0WG55NFZ3SDVzTUNadDh1MDBNOGp4VzRiUXhWTjhsQQ?oc=5"
-    },
-    {
      "titulo": "BBDC3: cotação hoje, dividendos e indicadores do Banco Bradesco",
      "fonte": "Visno Invest",
      "data": "2026-12-04T08:00:00+00:00",
@@ -653,10 +647,16 @@
      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmlfMjhiUnlsZk13R0NkeHpYY2dWMVBjaDJVRWJ1eHRyYWw2UGcwVWdteFFzbXpNUFNHU1ZvQnVWTFNVRVAzRjN3bnIzV1BiQlRxNXQ0cjdZRmdLTkR5TDBiekhYTjZ6a1VpVk1QdjZFT0NTZmFDYmx1WmJ2Y1ZZZWR3NFVtYXBWWlI5emllMXI3WUZhaEFkVA?oc=5"
     },
     {
-     "titulo": "Suzano (SUZB3) aprova novo JCP",
+     "titulo": "Elo paga até R$ 16 mi anuais por arena: o que muda",
      "fonte": "ativovirtual.com.br",
-     "data": "2026-12-03T22:02:08+00:00",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVFhMYzhqN1h4U2UxMUhnM2pmU3BUelRCME05QlZINTdRUmFzVHJjeUhWSDhHZy14TFR2U1owY2J1WF9FMUJTOFZ2aWdlLXhEVTJLeHZxcHhqNWE2RmM1aUM3TWZ5VVI2Tm5DWTJrQUtmbHE3TXMtR2FmYVkyWjU1MA?oc=5"
+     "data": "2026-12-03T18:33:59+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUEFEZFF3T192NXdJVDRIa1FSYTJqMDMxMlA5cm9TZk9SRUZrbFZySjVjdi1Ub2NtOXY2ZkhycUcxT2tKeVlIUklNTEtvZE1XTGtsbkN1OXVBLV9saWdueWR3ZFozbkZXU2xoVFdLMDJaaVFNczhzSi0zUDZsQU83NGQ2M0hHUmxZSjZ3TDVyakZoTFIwRE15bTF5QQ?oc=5"
+    },
+    {
+     "titulo": "Dividendos nesta semana: veja quanto ALOS3, ITUB3 e BBDC3 pagam aos acionistas",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-03T08:00:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMlBRWUtTRW5KQm1GRVpFTkRLcUNQS0k0a3VvRmd2eld2UUdfWnBPamFZbEhDaUJ2WTM0eFFGdEU2SE9QMHZsWnpoa1pZX0RlaVk1UWl0di0tOVZQWFFodDhnRWEwVXBjWHllSzh5SGp1SmtpRVd5cVpURDBLMTNPcUZPZUVzSEY0S3JNaV9seVFOWWhDbTkzeU1yUW53Mm95RkxDYQ?oc=5"
     }
    ],
    "proventos": [
@@ -1317,6 +1317,12 @@
    ],
    "noticias": [
     {
+     "titulo": "Após anúncio de Pacote Fiscal, Bolsa e Dólar passam a cair",
+     "fonte": "Jornal O PODER",
+     "data": "2026-12-07T23:21:06+00:00",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRVFUd2o5RlQzbW5zN0ZwWjRiQl9mcFY2THExNUliTUFHSUtocXd3X29aSEZSbzFQNGhlb2JJeW9Sbkc4dFVwbU5CYlpYdmItcUhPWDBETWVZVG1CZXF6eEVEbXR3RFhFYmx1WDg5dk9lZzFGdnR1Tlg1YW0yMjhlTE5uYmt1SlJ3aGZZc25JUU5Bbk1KZkJGc0lVNDdia3c?oc=5"
+    },
+    {
      "titulo": "BBDC4, ITUB4, BBSA3, BPAC11: bancos aprofundam perdas com mais impostos pelo caminho; entenda",
      "fonte": "Money Times",
      "data": "2026-12-07T20:36:00+00:00",
@@ -1345,12 +1351,6 @@
      "fonte": "InfoMoney",
      "data": "2026-12-07T12:28:20+00:00",
      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTXJwU3VGRXRrTTB0YjRZaVVIbGtPTnNqeEpPSVVTR0l3cXRMb0NwRk8zTkN5c2ZjQkF4bjFXZDMxOUFlejBZTzF2Ri1ETjlVOWNqcHc4TC1lWTlVVTllcUgyZnd1TUQzXzJRTldCSTZlVG1DU21XYmtQZUtsNE1OVjUyZDM2MEJlbmR3dHhCNGXSAZYBQVVfeXFMUEFLMnBBczdGU2g0djBSNEFlTmJKS0FwTGtqZFIwWWNWQ3l0X2N5ZE00cnBLcGE3TXFuQjV5WDhMeHJCSEFFN3I4WmVWN2FCcHhLRjNueDQ1NDZqWjNVa3VLQ2NFSXNKY3VYQUQ4NWdhenNkam5nRzVhYVhwejE1Q1paRXV5T1RMVks5MGd2ZmxCMUNicXNB?oc=5"
-    },
-    {
-     "titulo": "Itaú (ITUB4) ganha peso e pode superar Vale (VALE3) no Ibovespa; entenda",
-     "fonte": "Investidor10",
-     "data": "2026-12-06T14:41:03+00:00",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZDUzYk1rZW0ybUtULXlvdkRlODZXX3R5NnhnM1JITTczNUhMOTUtQjNqZXA5bHFfSFdjanp5U05yUjBnLU5oVk84QThkWS03MjlXZDVPeTFZeE1OWGl0eVZxRDNXZHdOMGQzcVFBdFR4S19jN29mYTRBRzJLc2hZY2lIWG1sMkNCQzZhbWY1bXVBemdfdWwyc0JubmJiZW9tb2V6WFYzeUp0bFIwazlfMVlNREZGdjDSAbcBQVVfeXFMUGQ1M2JNa2VtMm1LVC15b3ZEZTg2V190eTZ4ZzNSSE03MzVITDk1LUIzamVwOWxxX0hXY2p6eVNOclIwZy1OaFZPOEE4ZFktNzI5V2Q1T3kxWXhNTlhpdHlWcUQzV2R3TjBkM3FRQXRUeEtfYzdvZmE0QUcyS3NoWWNpSFhtbDJDQkM2YW1mNW11QXpnX3VsMnNCbm5iYmVvbW9lelhWM3lKdGxSMGs5XzFZTURGRnYw?oc=5"
     }
    ],
    "proventos": [
@@ -2270,6 +2270,12 @@
    ],
    "noticias": [
     {
+     "titulo": "Petrobras (PETR4) aumenta JCP para R$ 0,333 por ação",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T02:27:42+00:00",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9SYS04dEh1T2VXMnFDWVZvM2hqaVREdWRxd1h4TjltZDVqaFlGM2djbFFBOEN4eWJHaUU5cW11NzJKZm9TYUFGYi1UdUVhMDBwaWhDLThqbEZ1T2NmcmpNYzByMFlOT245VTN2QUFuQWIzV1FJNExhUjFfWi1vbTQ?oc=5"
+    },
+    {
      "titulo": "Petrobras (PETR4) sente queda do Brent; veja o que dizem analistas",
      "fonte": "Acionista.com.br",
      "data": "2026-12-08T01:14:17+00:00",
@@ -2282,6 +2288,12 @@
      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0RockV5TEZWX0NLMVdnMHdtcnRzaW1YdjRSVk92blJLZ0wwU3RlcXB4Z1NPWmVZOWNUOV9TTmtSdkJ0Zk81OWc0ZFlZS1ZGc2w4dEI0cUg5ZFVzcVdVaHdNM3F1WjdobWJQQ1dpVjdjNlh4aG96V2o2ZEpEYkRuU3J5YkVUc1I2Q240?oc=5"
     },
     {
+     "titulo": "Petrobras (PETR4): revisão das estatais mostram lucros surpreendentes",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-07T22:23:50+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9IMXVYOUpkc250ZV95X1NYVzZ2SmI5TUtJT1N3WDN0SVRfMlZBa0N6RlJnODJaUlo3WDNlQV9ha0pQZHliRFdwLWdB?oc=5"
+    },
+    {
      "titulo": "O dividendo da Petrobras continua gordo? BofA corta preço-alvo de PETR4 para R$ 65",
      "fonte": "Seu Dinheiro",
      "data": "2026-12-07T22:15:00+00:00",
@@ -2292,18 +2304,6 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-07T21:49:05+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOamNIbjdSby1wTndHRGQzbkZ0anAyODQ4dkRJalBfTFkzSk1GOGd0VUF0azZMM2EzWHlITlBiQUxJWExQd3FGUm51SndJVEgyeXQ2UE0xdWlWZkMwRjIwZGpWdzBYWkpVWTFtWGRxZTM2OUV6UjlZaVMwLXlabWh1enNaZk82LTdocUszYU1tRQ?oc=5"
-    },
-    {
-     "titulo": "Petrobras (PETR4): BofA corta preço-alvo, mas projeta dividendos de 14%",
-     "fonte": "Money Times",
-     "data": "2026-12-07T21:33:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVDc1OU5LNkVMRDRRaWJlbkQya1FqUmd6STA5bFhYUE9HMVdBc0VpaDVrTlgybWtnOXh4OF9pV01GX2hjbjNtOFhPbDdMblRyXzdlMWkzeVBDaDNVb3drbGFpMGRUWXdiRFVGZDhDLW5jQTlYRnpROGxGMUxWUG5wWnpRTTdDcnBGcEdNQkhCZmNPSDNreURjUjZrLWtZN3VKcFpPQg?oc=5"
-    },
-    {
-     "titulo": "IBOV, WINQ26, WDOU26, PETR4, VALE3 e mais. Braskem (BRKM5) -7,80%",
-     "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-     "data": "2026-12-07T21:22:54+00:00",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSkRBMkdSUGY1LWdwZV9LbU93RjgwcmJLeWtMX1Q2dVV0cTZndkE4YlBoX29FUFBua18yYkE2MlFaS3o3T19VSTJvZTQ0QnJqSlBuNHltTVN3T1FLbHRDbXFXY1Z4TmdmSmRfdU9oNmJzY05CX3ktTFRLdFZ3aVhIcmlDMG0ySVlMcDlmaTdjUFVjNUw3S213amhjN29PaGlj?oc=5"
     }
    ],
    "proventos": [
@@ -2652,12 +2652,6 @@
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzVFpnaEZJVDJLcTliN2lhZlM0TWoyVVQzWHVqMHgzWXhOZjlFSmN0WVljQUszNUxOajExZS1MOE1hMHZxdlV5SUlkNjk2aVRic3poX09iYXRya21vV3lkRzRJQzhGQVpHa2RlWGVxNHFwa1VCOHfSAXtBVV95cUxNWXJBT2h3eG1IMlk4WnduVTlIWDhsXzFKNlJ0dkZqTDltNHVQY0VyTXk4RndIODlvcEVUQ1p4bG5HTEdyMDdJSm8xZXpqaVpmVWhiVDd3My1wQjRiaXNXeHBva0s1WWU5ZV9RdkVwd2hpR1FrdW5PLTlNQ00?oc=5"
     },
     {
-     "titulo": "BMFBOVESPA:TAEE11 Imagem do gráfico por Nico_holder14",
-     "fonte": "TradingView",
-     "data": "2026-12-07T19:22:53+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0VVA3aUJiRjVfaXNfZmM5cU56ME1ESDNHc1NJSnFFVXRPa1plejBLT0Mxd2dZRFZWbDJRQm9NQ3RhMk81emo2eFltLVJKeFU?oc=5"
-    },
-    {
      "titulo": "Taesa anuncia entrada em operação comercial total do reforço da EATE",
      "fonte": "Finance News",
      "data": "2026-12-04T12:38:05+00:00",
@@ -2668,6 +2662,12 @@
      "fonte": "Visno Invest",
      "data": "2026-12-04T11:55:25+00:00",
      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcDV0a0habnJPVG5WZXBFN1ZOaHdiVWR3S25tcERNTHJ4S3hxQ2lFVmxSS0FuTEFpVHNCWWRjVU8wM2lPYVcxV0hpU1BRdlJFR2J5TVItaGR5dF9xZ0xkejNSMHNRUDZYaUdvZzFCdnJlM0ZDa1NQczBDank1anU1cjRCdzNlMlNwU1ZzYlI4Und3QjlFYlJyQmpwUzJuUE0?oc=5"
+    },
+    {
+     "titulo": "Equatorial anuncia novo JCP de R$ 167,7 milhões",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-03T22:32:10+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmlfMjhiUnlsZk13R0NkeHpYY2dWMVBjaDJVRWJ1eHRyYWw2UGcwVWdteFFzbXpNUFNHU1ZvQnVWTFNVRVAzRjN3bnIzV1BiQlRxNXQ0cjdZRmdLTkR5TDBiekhYTjZ6a1VpVk1QdjZFT0NTZmFDYmx1WmJ2Y1ZZZWR3NFVtYXBWWlI5emllMXI3WUZhaEFkVA?oc=5"
     }
    ],
    "proventos": [
@@ -2756,9 +2756,15 @@
    ],
    "noticias": [
     {
+     "titulo": "Vale (VALE3): cobre pode representar 35% dos resultados operacionais até 2040",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T04:12:47+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5GMnZYM2lHRXBzREhNS29iUDk1X08yMGdIUDJRVy1LWHFpNWt3YzV4dUFfbzBPVk15VUdaOVhEM0FJY3dONl96TE5lZXFZT2xCd2VjVUVPUVdPYllfVkRv?oc=5"
+    },
+    {
      "titulo": "VALE3: este metal pode ser o verdadeiro diferencial da ação",
      "fonte": "Acionista.com.br",
-     "data": "2026-12-08T02:52:45+00:00",
+     "data": "2026-12-08T03:51:11+00:00",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQlQtaHMzbzJUb3ZSdjRDeUdvT3RDUE5sZklGRWhFVUlzQWhSN0ZnQ2NGUkVXMlJDZmdkeWZZS1NKSWxVLVRfOGVtUC1jcDBzXzduNHJsdUhDcXhuc2pmalJFbGRTSjZ1bU1BWG92c3lsUEtRRDNwR0h5Zkd4M0xWTUNGemlHNFE1d29ZWA?oc=5"
     },
     {
@@ -2774,22 +2780,16 @@
      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSkRBMkdSUGY1LWdwZV9LbU93RjgwcmJLeWtMX1Q2dVV0cTZndkE4YlBoX29FUFBua18yYkE2MlFaS3o3T19VSTJvZTQ0QnJqSlBuNHltTVN3T1FLbHRDbXFXY1Z4TmdmSmRfdU9oNmJzY05CX3ktTFRLdFZ3aVhIcmlDMG0ySVlMcDlmaTdjUFVjNUw3S213amhjN29PaGlj?oc=5"
     },
     {
-     "titulo": "Vale VALE3) quer reduzir dependência da China; veja o impacto para as ações",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-07T21:11:48+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRE5CWDJJT3ZPdDFLS2ZFdFJHQlhSR0hTRmJtb3h2NzIzeEdZdUFNeU9lVHlUcy1jYzR4a2ZUUXktZkpyd1RKZ0llNjJKUFU5OEloelZobFJhZWZNSDJoenA2N0IxMFgxck1xVFloZ1VwU3VIOWZHaWVUTkxpSTVMY19RREIxSEtpQy1EalBaUjdfeENqdkxQZWVOZw?oc=5"
+     "titulo": "BMFBOVESPA_DLY:VALE3 Imagem do gráfico por YYanPC",
+     "fonte": "TradingView",
+     "data": "2026-12-07T19:52:42+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBOaXc1OGFrOEt5RTdTYjZjZ09SRkI2MVhRcFJZUXh0aE1aalo1a1g3QU5uWUlnY29jYjlyYTZfNHpCNzRCUWhmX1lIUGpOTnM?oc=5"
     },
     {
      "titulo": "VALE3: conselho perde independente sem substituto",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-07T18:52:52+00:00",
      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNG83eEh3V3NKcHdHN0R4TVQ2TFBkdll1NURBdWxKaG1YSmVFVGFkdWpPYkhxU0JoekN4dDVWU1JZVDg3LV9qenQ4ZnNlNzU1TndXYzl3VXM3Z1pBM0UwelJ0cTJlTTdFa2YxY2llZUxuMW1FS0dPVkNJR0Z0aXZTNVlLelY3aWROM2kzWTlYSXAxTWpoQnVUQUhQdw?oc=5"
-    },
-    {
-     "titulo": "Vale (VALE3) perde conselheiro independente e deixa vaga em aberto; veja quem saiu",
-     "fonte": "Suno - Investimentos Inteligentes",
-     "data": "2026-12-07T18:40:08+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUVI2eG1WeFhUYlN6U2tLTFJhWFRkeVpsZlZsRjhQc2FPeTRsR0k2UE9lMU5RbFNkRmkzNDNSNTA5c1BGajVjazVhcmhreEotSXhyYVBXaU1NT2dkM0gzaWdnNkFNeGFIY3UwdEZsVHVGZFRILWk0NnhZQTM5WXVhRGM4SHR6ZWQx0gGOAUFVX3lxTFBTemZQZkNZMjJ0Z2RSQzF5c2hOdlRLOThJVTJFTHNHdVR2aU9kMUV3M2NlMmxvU1ViVDNfNWRqUjNtRUVPNjBFZU1PTWVqNmVqNzNZaUVsYWJTdjhhSjBGaWhSd0FMVUlrd1g4YjUxODZTcHpSalZwVVF5anBKcVJfUmpTZGFJYWtEMDlHV0E?oc=5"
     }
    ],
    "proventos": [
@@ -2843,14 +2843,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-08T05:02:17.334713+00:00",
-   "sucesso": "2026-12-08T05:02:17.334713+00:00",
+   "tentativa": "2026-12-08T06:34:30.022057+00:00",
+   "sucesso": "2026-12-08T06:34:30.022057+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-08T05:02:17.334713+00:00",
-   "sucesso": "2026-12-08T05:02:17.334713+00:00",
+   "tentativa": "2026-12-08T06:34:30.022057+00:00",
+   "sucesso": "2026-12-08T06:34:30.022057+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2861,8 +2861,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-08T05:02:17.334713+00:00",
-   "sucesso": "2026-12-08T05:02:17.334713+00:00",
+   "tentativa": "2026-12-08T06:34:30.022057+00:00",
+   "sucesso": "2026-12-08T06:34:30.022057+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2873,8 +2873,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-08T05:02:17.334713+00:00",
-   "sucesso": "2026-12-08T05:02:17.334713+00:00",
+   "tentativa": "2026-12-08T06:34:30.022057+00:00",
+   "sucesso": "2026-12-08T06:34:30.022057+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
