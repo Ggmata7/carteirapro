@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-09T04:20:35.559844+00:00",
+ "geradoEm": "2026-12-09T07:56:42.701922+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2026-12-09",
@@ -2843,14 +2843,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-09T04:20:35.559844+00:00",
-   "sucesso": "2026-12-09T04:20:35.559844+00:00",
+   "tentativa": "2026-12-09T07:56:42.701922+00:00",
+   "sucesso": "2026-12-09T07:56:42.701922+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-09T04:20:35.559844+00:00",
-   "sucesso": "2026-12-09T04:20:35.559844+00:00",
+   "tentativa": "2026-12-09T07:56:42.701922+00:00",
+   "sucesso": "2026-12-09T07:56:42.701922+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2861,8 +2861,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-09T04:20:35.559844+00:00",
-   "sucesso": "2026-12-09T04:20:35.559844+00:00",
+   "tentativa": "2026-12-09T07:56:42.701922+00:00",
+   "sucesso": "2026-12-09T07:56:42.701922+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2872,10 +2872,10 @@
    "detalhe": ""
   },
   "noticias": {
-   "ok": true,
-   "tentativa": "2026-12-09T04:20:35.559844+00:00",
+   "ok": false,
+   "tentativa": "2026-12-09T07:56:42.701922+00:00",
    "sucesso": "2026-12-09T04:20:35.559844+00:00",
-   "detalhe": "14/14"
+   "detalhe": "0/14"
   },
   "tesouro": {
    "ok": true,
@@ -2884,5 +2884,20 @@
    "detalhe": "2026-12-07"
   }
  },
- "log": []
+ "log": [
+  "Notícias BBAS3: https://news.google.com/rss/search?q=%22BBAS3%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 429: Too Many Requests",
+  "Notícias BBDC3: https://news.google.com/rss/search?q=%22BBDC3%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 503: Service Unavailable",
+  "Notícias ITUB4: https://news.google.com/rss/search?q=%22ITUB4%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 503: Service Unavailable",
+  "Notícias VALE3: https://news.google.com/rss/search?q=%22VALE3%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 503: Service Unavailable",
+  "Notícias JURO11: https://news.google.com/rss/search?q=%22JURO11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias KNCA11: https://news.google.com/rss/search?q=%22KNCA11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias KNCR11: https://news.google.com/rss/search?q=%22KNCR11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias SNEL11: https://news.google.com/rss/search?q=%22SNEL11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias HGLG11: https://news.google.com/rss/search?q=%22HGLG11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias BTLG11: https://news.google.com/rss/search?q=%22BTLG11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias BBSE3: https://news.google.com/rss/search?q=%22BBSE3%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 503: Service Unavailable",
+  "Notícias TAEE11: https://news.google.com/rss/search?q=%22TAEE11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable",
+  "Notícias PETR4: https://news.google.com/rss/search?q=%22PETR4%22%20when%3A14d&hl=pt-BR&gl=BR&cei: HTTP Error 503: Service Unavailable",
+  "Notícias MXRF11: https://news.google.com/rss/search?q=%22MXRF11%22%20when%3A14d&hl=pt-BR&gl=BR&ce: HTTP Error 503: Service Unavailable"
+ ]
 }
