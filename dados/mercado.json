@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-08T14:26:02.020017+00:00",
+ "geradoEm": "2026-12-09T00:06:17.412550+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2026-12-09",
@@ -10,480 +10,480 @@
   "ipcaData": "2026-10-01"
  },
  "tesouro": {
-  "data": "2026-12-04",
+  "data": "2026-12-07",
   "titulos": [
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2030-12-15",
-    "taxaCompra": 7.14,
-    "taxaVenda": 7.26,
-    "puCompra": 3413.52,
-    "puVenda": 3404.12
+    "taxaCompra": 7.08,
+    "taxaVenda": 7.2,
+    "puCompra": 3418.5,
+    "puVenda": 3409.87
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2031-12-15",
-    "taxaCompra": 7.26,
-    "taxaVenda": 7.38,
-    "puCompra": 4023.39,
-    "puVenda": 4010.11
+    "taxaCompra": 7.21,
+    "taxaVenda": 7.33,
+    "puCompra": 4029.47,
+    "puVenda": 4017.09
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2032-12-15",
-    "taxaCompra": 7.43,
-    "taxaVenda": 7.55,
-    "puCompra": 3732.46,
-    "puVenda": 3716.02
+    "taxaCompra": 7.38,
+    "taxaVenda": 7.5,
+    "puCompra": 3739.84,
+    "puVenda": 3724.22
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2033-12-15",
-    "taxaCompra": 7.49,
-    "taxaVenda": 7.61,
-    "puCompra": 3467.32,
-    "puVenda": 3448.23
+    "taxaCompra": 7.45,
+    "taxaVenda": 7.57,
+    "puCompra": 3474.36,
+    "puVenda": 3456.03
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2034-12-15",
-    "taxaCompra": 7.52,
-    "taxaVenda": 7.64,
-    "puCompra": 3221.69,
-    "puVenda": 3200.39
+    "taxaCompra": 7.49,
+    "taxaVenda": 7.61,
+    "puCompra": 3227.82,
+    "puVenda": 3207.22
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2035-12-15",
-    "taxaCompra": 7.53,
-    "taxaVenda": 7.65,
-    "puCompra": 2995.49,
-    "puVenda": 2972.39
+    "taxaCompra": 7.51,
+    "taxaVenda": 7.63,
+    "puCompra": 3000.25,
+    "puVenda": 2977.79
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2036-12-15",
-    "taxaCompra": 7.5,
-    "taxaVenda": 7.62,
-    "puCompra": 2792.51,
-    "puVenda": 2767.9
+    "taxaCompra": 7.49,
+    "taxaVenda": 7.61,
+    "puCompra": 2795.55,
+    "puVenda": 2771.54
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2037-12-15",
-    "taxaCompra": 7.46,
-    "taxaVenda": 7.58,
-    "puCompra": 2606.95,
-    "puVenda": 2581.1
+    "taxaCompra": 7.45,
+    "taxaVenda": 7.57,
+    "puCompra": 2610.02,
+    "puVenda": 2584.73
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2038-12-15",
-    "taxaCompra": 7.42,
-    "taxaVenda": 7.54,
-    "puCompra": 2435.95,
-    "puVenda": 2409.12
+    "taxaCompra": 7.41,
+    "taxaVenda": 7.53,
+    "puCompra": 2439.04,
+    "puVenda": 2412.73
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2039-12-15",
-    "taxaCompra": 7.37,
-    "taxaVenda": 7.49,
-    "puCompra": 2280.0,
-    "puVenda": 2252.38
+    "taxaCompra": 7.36,
+    "taxaVenda": 7.48,
+    "puCompra": 2283.1,
+    "puVenda": 2255.97
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2040-12-15",
-    "taxaCompra": 7.32,
-    "taxaVenda": 7.44,
-    "puCompra": 2135.53,
-    "puVenda": 2107.31
+    "taxaCompra": 7.31,
+    "taxaVenda": 7.43,
+    "puCompra": 2138.63,
+    "puVenda": 2110.85
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2041-12-15",
-    "taxaCompra": 7.29,
-    "taxaVenda": 7.41,
-    "puCompra": 1997.4,
-    "puVenda": 1968.81
+    "taxaCompra": 7.27,
+    "taxaVenda": 7.39,
+    "puCompra": 2002.79,
+    "puVenda": 1974.57
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2042-12-15",
-    "taxaCompra": 7.27,
-    "taxaVenda": 7.39,
-    "puCompra": 1866.95,
-    "puVenda": 1838.17
+    "taxaCompra": 7.25,
+    "taxaVenda": 7.37,
+    "puCompra": 1872.33,
+    "puVenda": 1843.89
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2043-12-15",
-    "taxaCompra": 7.25,
-    "taxaVenda": 7.37,
-    "puCompra": 1745.51,
-    "puVenda": 1716.69
+    "taxaCompra": 7.23,
+    "taxaVenda": 7.35,
+    "puCompra": 1750.87,
+    "puVenda": 1722.35
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2044-12-15",
-    "taxaCompra": 7.25,
-    "taxaVenda": 7.37,
-    "puCompra": 1628.04,
-    "puVenda": 1599.38
+    "taxaCompra": 7.22,
+    "taxaVenda": 7.34,
+    "puCompra": 1635.68,
+    "puVenda": 1607.24
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2045-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 1520.91,
-    "puVenda": 1492.47
+    "taxaCompra": 7.21,
+    "taxaVenda": 7.33,
+    "puCompra": 1528.47,
+    "puVenda": 1500.22
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2046-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 1418.89,
-    "puVenda": 1390.8
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 1428.64,
+    "puVenda": 1400.68
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2047-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 1323.82,
-    "puVenda": 1296.18
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 1333.41,
+    "puVenda": 1305.87
    },
    {
     "titulo": "Tesouro Educa+",
     "vencimento": "2048-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 1235.12,
-    "puVenda": 1207.99
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 1244.54,
+    "puVenda": 1217.47
    },
    {
     "titulo": "Tesouro IGPM+ com Juros Semestrais",
     "vencimento": "2031-01-01",
-    "taxaCompra": 7.59,
-    "taxaVenda": 7.71,
-    "puCompra": 8217.27,
-    "puVenda": 8181.04
+    "taxaCompra": 7.61,
+    "taxaVenda": 7.73,
+    "puCompra": 8216.12,
+    "puVenda": 8182.72
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2029-05-15",
-    "taxaCompra": 7.32,
-    "taxaVenda": 7.44,
-    "puCompra": 4035.05,
-    "puVenda": 4021.67
+    "taxaCompra": 7.24,
+    "taxaVenda": 7.36,
+    "puCompra": 4043.89,
+    "puVenda": 4031.42
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2032-08-15",
-    "taxaCompra": 7.55,
-    "taxaVenda": 7.67,
-    "puCompra": 3169.55,
-    "puVenda": 3147.62
+    "taxaCompra": 7.53,
+    "taxaVenda": 7.65,
+    "puCompra": 3174.15,
+    "puVenda": 3152.92
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2035-05-15",
-    "taxaCompra": 7.53,
-    "taxaVenda": 7.65,
-    "puCompra": 2603.89,
-    "puVenda": 2578.04
+    "taxaCompra": 7.52,
+    "taxaVenda": 7.64,
+    "puCompra": 2606.97,
+    "puVenda": 2581.67
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2040-08-15",
-    "taxaCompra": 7.25,
-    "taxaVenda": 7.37,
-    "puCompra": 1845.06,
-    "puVenda": 1816.05
+    "taxaCompra": 7.23,
+    "taxaVenda": 7.35,
+    "puCompra": 1850.47,
+    "puVenda": 1821.79
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2045-05-15",
-    "taxaCompra": 7.23,
-    "taxaVenda": 7.35,
-    "puCompra": 1331.41,
-    "puVenda": 1303.59
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 1338.78,
+    "puVenda": 1311.1
    },
    {
     "titulo": "Tesouro IPCA+",
     "vencimento": "2050-08-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 922.91,
-    "puVenda": 898.37
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 931.41,
+    "puVenda": 906.85
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2030-08-15",
-    "taxaCompra": 7.42,
-    "taxaVenda": 7.54,
-    "puCompra": 4671.66,
-    "puVenda": 4651.7
+    "taxaCompra": 7.36,
+    "taxaVenda": 7.48,
+    "puCompra": 4682.05,
+    "puVenda": 4663.12
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2032-08-15",
-    "taxaCompra": 7.51,
-    "taxaVenda": 7.63,
-    "puCompra": 4560.77,
-    "puVenda": 4533.74
+    "taxaCompra": 7.49,
+    "taxaVenda": 7.61,
+    "puCompra": 4566.64,
+    "puVenda": 4540.62
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2035-05-15",
-    "taxaCompra": 7.5,
-    "taxaVenda": 7.62,
-    "puCompra": 4385.26,
-    "puVenda": 4350.35
+    "taxaCompra": 7.49,
+    "taxaVenda": 7.61,
+    "puCompra": 4389.7,
+    "puVenda": 4355.77
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2037-05-15",
-    "taxaCompra": 7.37,
-    "taxaVenda": 7.49,
-    "puCompra": 4358.37,
-    "puVenda": 4318.33
+    "taxaCompra": 7.36,
+    "taxaVenda": 7.48,
+    "puCompra": 4363.23,
+    "puVenda": 4324.13
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2040-08-15",
-    "taxaCompra": 7.3,
-    "taxaVenda": 7.42,
-    "puCompra": 4368.07,
-    "puVenda": 4321.38
+    "taxaCompra": 7.28,
+    "taxaVenda": 7.4,
+    "puCompra": 4377.18,
+    "puVenda": 4331.37
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2045-05-15",
-    "taxaCompra": 7.28,
-    "taxaVenda": 7.4,
-    "puCompra": 4219.5,
-    "puVenda": 4166.12
+    "taxaCompra": 7.25,
+    "taxaVenda": 7.37,
+    "puCompra": 4234.0,
+    "puVenda": 4181.33
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2050-08-15",
-    "taxaCompra": 7.28,
-    "taxaVenda": 7.4,
-    "puCompra": 4221.0,
-    "puVenda": 4162.78
+    "taxaCompra": 7.25,
+    "taxaVenda": 7.37,
+    "puCompra": 4236.74,
+    "puVenda": 4179.17
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2055-05-15",
-    "taxaCompra": 7.26,
-    "taxaVenda": 7.38,
-    "puCompra": 4117.92,
-    "puVenda": 4056.74
+    "taxaCompra": 7.23,
+    "taxaVenda": 7.35,
+    "puCompra": 4134.41,
+    "puVenda": 4073.79
    },
    {
     "titulo": "Tesouro IPCA+ com Juros Semestrais",
     "vencimento": "2060-08-15",
-    "taxaCompra": 7.29,
-    "taxaVenda": 7.41,
-    "puCompra": 4138.33,
-    "puVenda": 4075.49
+    "taxaCompra": 7.26,
+    "taxaVenda": 7.38,
+    "puCompra": 4155.28,
+    "puVenda": 4092.96
    },
    {
     "titulo": "Tesouro Prefixado",
     "vencimento": "2027-01-01",
     "taxaCompra": 13.53,
     "taxaVenda": 13.65,
-    "puCompra": 990.97,
-    "puVenda": 990.39
+    "puCompra": 991.47,
+    "puVenda": 990.9
    },
    {
     "titulo": "Tesouro Prefixado",
     "vencimento": "2028-01-01",
-    "taxaCompra": 13.77,
-    "taxaVenda": 13.89,
-    "puCompra": 871.34,
-    "puVenda": 869.92
+    "taxaCompra": 13.73,
+    "taxaVenda": 13.85,
+    "puCompra": 872.12,
+    "puVenda": 870.69
    },
    {
     "titulo": "Tesouro Prefixado",
     "vencimento": "2029-01-01",
-    "taxaCompra": 14.03,
-    "taxaVenda": 14.15,
-    "puCompra": 763.87,
-    "puVenda": 761.82
+    "taxaCompra": 13.95,
+    "taxaVenda": 14.07,
+    "puCompra": 765.36,
+    "puVenda": 763.32
    },
    {
     "titulo": "Tesouro Prefixado",
     "vencimento": "2031-01-01",
-    "taxaCompra": 14.41,
-    "taxaVenda": 14.53,
-    "puCompra": 580.52,
-    "puVenda": 577.76
+    "taxaCompra": 14.34,
+    "taxaVenda": 14.46,
+    "puCompra": 582.27,
+    "puVenda": 579.5
    },
    {
     "titulo": "Tesouro Prefixado",
     "vencimento": "2032-01-01",
-    "taxaCompra": 14.52,
-    "taxaVenda": 14.64,
-    "puCompra": 504.95,
-    "puVenda": 502.02
+    "taxaCompra": 14.47,
+    "taxaVenda": 14.59,
+    "puCompra": 506.34,
+    "puVenda": 503.4
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2027-01-01",
     "taxaCompra": 13.57,
     "taxaVenda": 13.69,
-    "puCompra": 1039.31,
-    "puVenda": 1038.71
+    "puCompra": 1039.84,
+    "puVenda": 1039.24
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2029-01-01",
-    "taxaCompra": 13.9,
-    "taxaVenda": 14.02,
-    "puCompra": 979.09,
-    "puVenda": 976.7
+    "taxaCompra": 13.82,
+    "taxaVenda": 13.94,
+    "puCompra": 980.84,
+    "puVenda": 978.46
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2031-01-01",
-    "taxaCompra": 14.38,
-    "taxaVenda": 14.5,
-    "puCompra": 919.55,
-    "puVenda": 915.95
+    "taxaCompra": 14.32,
+    "taxaVenda": 14.44,
+    "puCompra": 921.6,
+    "puVenda": 917.99
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2033-01-01",
-    "taxaCompra": 14.57,
-    "taxaVenda": 14.69,
-    "puCompra": 872.59,
-    "puVenda": 868.18
+    "taxaCompra": 14.53,
+    "taxaVenda": 14.65,
+    "puCompra": 874.38,
+    "puVenda": 869.96
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2035-01-01",
-    "taxaCompra": 14.65,
-    "taxaVenda": 14.77,
-    "puCompra": 838.48,
-    "puVenda": 833.53
+    "taxaCompra": 14.6,
+    "taxaVenda": 14.72,
+    "puCompra": 840.82,
+    "puVenda": 835.85
    },
    {
     "titulo": "Tesouro Prefixado com Juros Semestrais",
     "vencimento": "2037-01-01",
-    "taxaCompra": 14.61,
-    "taxaVenda": 14.73,
-    "puCompra": 815.71,
-    "puVenda": 810.36
+    "taxaCompra": 14.57,
+    "taxaVenda": 14.69,
+    "puCompra": 817.8,
+    "puVenda": 812.44
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2049-12-15",
-    "taxaCompra": 7.33,
-    "taxaVenda": 7.45,
-    "puCompra": 2070.95,
-    "puVenda": 2045.04
+    "taxaCompra": 7.31,
+    "taxaVenda": 7.43,
+    "puCompra": 2075.92,
+    "puVenda": 2050.39
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2054-12-15",
-    "taxaCompra": 7.27,
-    "taxaVenda": 7.39,
-    "puCompra": 1469.96,
-    "puVenda": 1443.49
+    "taxaCompra": 7.24,
+    "taxaVenda": 7.36,
+    "puCompra": 1477.02,
+    "puVenda": 1450.73
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2059-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 1043.09,
-    "puVenda": 1018.61
+    "taxaCompra": 7.2,
+    "taxaVenda": 7.32,
+    "puCompra": 1051.59,
+    "puVenda": 1027.13
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2064-12-15",
-    "taxaCompra": 7.24,
-    "taxaVenda": 7.36,
-    "puCompra": 737.09,
-    "puVenda": 715.81
+    "taxaCompra": 7.21,
+    "taxaVenda": 7.33,
+    "puCompra": 742.7,
+    "puVenda": 721.4
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2069-12-15",
-    "taxaCompra": 7.25,
-    "taxaVenda": 7.37,
-    "puCompra": 519.3,
-    "puVenda": 501.51
+    "taxaCompra": 7.22,
+    "taxaVenda": 7.34,
+    "puCompra": 523.97,
+    "puVenda": 506.13
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2074-12-15",
-    "taxaCompra": 7.27,
-    "taxaVenda": 7.39,
-    "puCompra": 364.3,
-    "puVenda": 349.87
+    "taxaCompra": 7.24,
+    "taxaVenda": 7.36,
+    "puCompra": 368.09,
+    "puVenda": 353.59
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2079-12-15",
-    "taxaCompra": 7.29,
-    "taxaVenda": 7.41,
-    "puCompra": 255.07,
-    "puVenda": 243.62
+    "taxaCompra": 7.26,
+    "taxaVenda": 7.38,
+    "puCompra": 258.08,
+    "puVenda": 246.54
    },
    {
     "titulo": "Tesouro Renda+ Aposentadoria Extra",
     "vencimento": "2084-12-15",
-    "taxaCompra": 7.29,
-    "taxaVenda": 7.41,
-    "puCompra": 179.8,
-    "puVenda": 170.78
+    "taxaCompra": 7.26,
+    "taxaVenda": 7.38,
+    "puCompra": 182.18,
+    "puVenda": 173.07
    },
    {
     "titulo": "Tesouro Selic",
     "vencimento": "2027-03-01",
     "taxaCompra": 0.07,
     "taxaVenda": 0.08,
-    "puCompra": 20445.64,
-    "puVenda": 20434.66
+    "puCompra": 20455.97,
+    "puVenda": 20445.0
    },
    {
     "titulo": "Tesouro Selic",
     "vencimento": "2028-03-01",
     "taxaCompra": 0.05,
     "taxaVenda": 0.06,
-    "puCompra": 20435.62,
-    "puVenda": 20422.62
+    "puCompra": 20446.04,
+    "puVenda": 20433.06
    },
    {
     "titulo": "Tesouro Selic",
     "vencimento": "2029-03-01",
     "taxaCompra": 0.07,
     "taxaVenda": 0.08,
-    "puCompra": 20419.39,
-    "puVenda": 20404.39
+    "puCompra": 20429.64,
+    "puVenda": 20414.63
    },
    {
     "titulo": "Tesouro Selic",
     "vencimento": "2031-03-01",
     "taxaCompra": 0.12,
     "taxaVenda": 0.13,
-    "puCompra": 20345.49,
-    "puVenda": 20326.46
+    "puCompra": 20355.65,
+    "puVenda": 20336.62
    }
   ]
  },
  "ativos": {
   "BBAS3": {
    "classe": "Ação",
-   "cotacao": 15.29,
-   "cotacaoEm": "2026-12-08T14:11:03+00:00",
-   "variacaoDia": 1.66,
+   "cotacao": 16.16,
+   "cotacaoEm": "2026-12-08T21:05:40+00:00",
+   "variacaoDia": 7.45,
    "nome": "Banco do Brasil S.A.",
    "documentos": [
     {
@@ -525,40 +525,40 @@
    ],
    "noticias": [
     {
-     "titulo": "Banco do Brasil (BBAS3): ação sobe com notícia de velho conhecido no comando da instituição",
-     "fonte": "Seu Dinheiro",
-     "data": "2026-12-08T14:06:30+00:00",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQmdIdU5fMlJPV0p1QWk4OEV1SEstd1Y2OTY1UVUwbkNjR09UNWp2bWFBcFdpak1sMEMyVnFiVDZHT0dFM250eHg5QTltYUtTOFlmNndwU3Jpa3VCMWJsTGZQUHl0VGY5Qk5lS3ZqdUhEYVV2Zkd4dzNvcDZZdU9aWkhWSzVmTWo2N2NhQk9HU2NkQkh1M0dmU0JOM2NUeXVDN1BDMTdoeXlBZVZkRlppSm8tc3dYNW1SZmZxbjRTcw?oc=5"
-    },
-    {
-     "titulo": "BBAS3: Maranhão assume banco com lucro 66% menor",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-08T13:33:39+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORVl1LXp4emJoQ0lKOF9McEFITmhvSG02MzRiTE1RNW4xS1ZxUGplb1NjMUhjaXNjYjV1SGFveGpBLTNHWTRCdm1FbjZFVlpSVDJrLW9aSk5NVVF5SnJleDQ2ZkVyeENoaTRvTld3S1Bjd2IwMl9FaVIxbWRLTTFsUTJEQ3g5cDdIcjR0YWdHbXNYRlI0V0ZtTg?oc=5"
-    },
-    {
-     "titulo": "Lula já tem um nome para comandar o BB (BBAS3), diz jornal",
-     "fonte": "Money Times",
-     "data": "2026-12-08T13:17:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWm5CcG1ZckpVVkFPUjNjdElHeU9IRDY0ZUlXSm14eno2YmxpWVZhZ1NaUHIxU0k3ck1mX2VPRkYya3Awems2UGxwbWlUY2l3SU94eEwwZzF3WDU5Vk1KbVNxV2tnQzZZVmxrT1FxSHpnUkhiQW9NUGxaZWc5NmZPVUp0RFNad0h1Sl92ekRkZS1ndjNGMWc?oc=5"
-    },
-    {
-     "titulo": "Itaú x BB: cortes de 3% e 65% separam os bancos",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-08T13:06:25+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbU43MFNlRGptVm11YnJURVQwVjNOaldsU0pwMzRvcWhnZTFWVU9XZjEwdEhCRGNPcXhqaUlPeVN6YmlXel9rdVZudDBVdnVaUU5jcmpqOElpNDdWeTg1MFRZODB2cDBYTjFSbW5sNE5LSmpTbW8wbE1vMkFPdzJ1d3lzWTNrTktNZ2lnd1Z3UDlwZjZhS3c?oc=5"
-    },
-    {
-     "titulo": "NATU3 e BBAS3: o que o 1,40% do day trade não diz",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-08T12:48:28+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVUtEWjhXUXNMX3lpaXh6YWV1Y0FwNER0eTM1cks5d29rT3JUVVlQUW1NNFlfOTJXallUazlMaVFsRmJMNDdLRE1ZRU04U1R5MlV4TVBKZ2d2b18tcWhFV1hDNzZqdGs2SkdsQ1dnMGZVRFBRbkNBR3RvWEMxY0xBZmdTNW9sQ2RIN0M2VWtzajlRamh4SE9SNA?oc=5"
-    },
-    {
-     "titulo": "BBAS3: o que a troca de comando do Banco do Brasil significa para as ações?",
+     "titulo": "IBOV, WINZ26, WDOF27, PETR4, VALE3 e mais. Bco Brasil (BBAS3) +7,45%",
      "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
-     "data": "2026-12-08T12:39:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObUcwVlREaUQ1TzM5U0VzMWhJbldXNnZFQ296ME1sUGp4ak4tMXNrcnFXSVA4cFVuRUFYN1haNDJjSm81WGhPZUNLdjhwTWZPSjZiUzBhT29xcHlBVWt6ZkNRaVFuM2FZRDZhcU5PMjB1NklLczF2X1BpRVBCdzRHTGpTV1gtYnFiREtMMnVkTDVOWW5SZXhYVkY5Qks5NVBEVVBPbzFuMnJ0eUpuSFVqOEk1ejJBSVhhNjMxYjdTTHgxUlhUZDFGQw?oc=5"
+     "data": "2026-12-08T22:12:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbUpXXzIyU05jaTUtdjA3QjBHcDgwX0FxRkxCN1lRUEVBc2tRelNvWUQ5RThMWkE0VHd1TzIxbktGMTZnN3hoWERHNE0wSXJrWEdLeWJMVEhvcENrVC1OTnNqUmRjQjdmSWYzcmJueHZreFdrdmFJTUxWcnFuOUQyc3B3QzNuelAwSktJb3BQNFNkdDVmTTRMM3RKWEVWaVVPd2hvXw?oc=5"
+    },
+    {
+     "titulo": "IBOV é engolido por corte na carne dos bancões, apesar de euforia em BBAS3",
+     "fonte": "Investidor10",
+     "data": "2026-12-08T22:06:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcWliNlk3Wm5yZm5UVHRxR054MFFQbG1XZmplVzRmbkRzQlZCbHBHVDNfZ0hIQXdrNjJHQXF2eV9CaGFjNmZpN1pKTG9kZnJRMXJqVkZpaEZaOVVYUFdtX0hJUGNuQnZDR1ZOOGdKRU9JZTQ4Rzh3UXpDUXpBM0dLYTZaVy1PSldtR254UXYzdzk1aFhpV0ZjNE5fVzJyWUJNSHlGaThTdExrRmxqSzYzSURsVnFVU1k5d0p5WTVsONIBvwFBVV95cUxOcWliNlk3Wm5yZm5UVHRxR054MFFQbG1XZmplVzRmbkRzQlZCbHBHVDNfZ0hIQXdrNjJHQXF2eV9CaGFjNmZpN1pKTG9kZnJRMXJqVkZpaEZaOVVYUFdtX0hJUGNuQnZDR1ZOOGdKRU9JZTQ4Rzh3UXpDUXpBM0dLYTZaVy1PSldtR254UXYzdzk1aFhpV0ZjNE5fVzJyWUJNSHlGaThTdExrRmxqSzYzSURsVnFVU1k5d0p5WTVsOA?oc=5"
+    },
+    {
+     "titulo": "Ibovespa amarga sexta queda seguida, mas Banco do Brasil (BBAS3) dispara 7%",
+     "fonte": "Suno - Investimentos Inteligentes",
+     "data": "2026-12-08T21:57:26+00:00",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE03MHY1TTFxZTZnTHVRaDktMXYxZkRJRkdKOHVUTWl3N1BsMnlDeU9fWUVfSW1GN3BkOGVrZ3ZDQ25EQjRDdDkybHE3RTZkd00zVkJrMWZqVXFHYjdFWUxyeG1VaVJSTHVsb2xXLVdTRjZvMGI1SlR5RtIBfkFVX3lxTE43RWMyZ2luV0lXMnZtOEYyUDlSeUVFU1VrUGxfZ3FfRnhacVJjaFVESE44b1MyVXFlNThRUl93RUxkcHRINi0wNkNJTlVnamZsVzRFNzQwU21MakpyeU9xZVdraGloVDJoZll1aHMtdzJlWUdIZTVXSUNaR1dBQQ?oc=5"
+    },
+    {
+     "titulo": "Ibovespa cai pela sexta sessão seguida com pressão fiscal, PETR4 em baixa e BBAS3 e PCAR3 disparando",
+     "fonte": "ADVFN",
+     "data": "2026-12-08T21:47:53+00:00",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TbGlHMHhXbUZXbk1wWUZ1WkZhR3FVUjBENFJTVjVBUUtRUDRlWGdtdk5IOC14aHpGU2E4YlVhUFpKTS1McENnNGtvVkxoZmxnY3czMWJVbFJUYWtkOFJJNF9KRFNIN3h2NC1ZREZ4dzE0b2VWSnhYMmY1OA?oc=5"
+    },
+    {
+     "titulo": "Ibovespa cede 0,68% com fiscal e dólar fecha a R$ 5,724",
+     "fonte": "SpaceMoney",
+     "data": "2026-12-08T21:43:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVkYzdWY2d0dDWG9BWW1zMndzTENmeHgtOHFPRDJkSkd2dG0xN3BITjNvZlNUeUk2TnFpd1NYN3dWYjdGTXFwZk5IODN0Sk9QRzhRT285S1FFZFRDdmRHUFV4RTZaZklqdVpNeG8xc2tpaDVVdmF0eV9tZUwzQUNLSXJnalp3TFVmQXlyWENPcVVwbVlON3pjZA?oc=5"
+    },
+    {
+     "titulo": "Banco do Brasil (BBAS3): o ‘combo’ que fez ação virar foguete e liderar ganhos do Ibovespa",
+     "fonte": "Money Times",
+     "data": "2026-12-08T21:19:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1FXam0tbW9oTTc5SC1fc0JLVWpMQm03WkJYZUxjemlqUjlFeVFqc0dSM3VUdldfZ1lVOUJDbVc3SUt2YlZHbmc5TzZpMHR3S2lSTnFJQXlGbEI3MXpSYlVNREp4b0RIZy1XMWYyVDRadDZIRzZGX2RIQ1ZPWlV5RXFKeW5vZml5RnBUYUlCVWFUTTM3YllMaER4dDVRY0JzM09nN3dEcm1Wb1R4WFEyUzNMU0RKNTQ?oc=5"
     }
    ],
    "proventos": [
@@ -591,7 +591,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 3.51,
+   "dy12m": 3.32,
    "proventos12m": 0.5372,
    "ultimoProvento": {
     "dataCom": "2026-09-01",
@@ -603,9 +603,9 @@
   },
   "BBDC3": {
    "classe": "Ação",
-   "cotacao": 12.91,
-   "cotacaoEm": "2026-12-08T14:11:02+00:00",
-   "variacaoDia": 0.55,
+   "cotacao": 12.8,
+   "cotacaoEm": "2026-12-08T21:05:54+00:00",
+   "variacaoDia": -0.31,
    "nome": "Banco Bradesco S.A.",
    "documentos": [
     {
@@ -773,7 +773,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 11.35,
+   "dy12m": 11.45,
    "proventos12m": 1.4658,
    "ultimoProvento": {
     "dataCom": "2026-12-01",
@@ -785,9 +785,9 @@
   },
   "BBSE3": {
    "classe": "Ação",
-   "cotacao": 35.77,
-   "cotacaoEm": "2026-12-08T14:11:09+00:00",
-   "variacaoDia": 0.87,
+   "cotacao": 35.84,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": 1.07,
    "nome": "BB Seguridade Participações S.A.",
    "documentos": [
     {
@@ -829,22 +829,22 @@
      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0RockV5TEZWX0NLMVdnMHdtcnRzaW1YdjRSVk92blJLZ0wwU3RlcXB4Z1NPWmVZOWNUOV9TTmtSdkJ0Zk81OWc0ZFlZS1ZGc2w4dEI0cUg5ZFVzcVdVaHdNM3F1WjdobWJQQ1dpVjdjNlh4aG96V2o2ZEpEYkRuU3J5YkVUc1I2Q240?oc=5"
     },
     {
+     "titulo": "BBSE3: alguns analistas começaram a mudar de lado",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T08:54:13+00:00",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9IQi1hMU1JMWxWeVc3Q2pSX3ZldDJqMHkzY2lJZ0RLLWsxdndpOUloY1lTd0x0MEFnbjIycm9jbXdXMVRVUDV0SFRKRFpDUXRNZmcyZi1qeENWOHNsTFpiXzI2U0w2ZFJiMWpWQkN0UF9iaWp0eVJNbjZkM1FsaUk?oc=5"
+    },
+    {
      "titulo": "BB Seguridade (BBSE3) lucra R$ 830 milhões, mas enfrenta pressão operacional",
      "fonte": "Acionista.com.br",
      "data": "2026-12-08T03:03:16+00:00",
      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNa1NieHdpMVBRTy0weUJpVWtUdHVHd1M4bkdoT2xDSWpKWEtwaVhVMm9DeGtuMGJFeU96YWtzNFNVZWNLS2tIM3FjT2tuMEM3YVNPQTVXV2NqazhNZlFOcTlqYkNCMUFEeERGSFM4ZUhPWk9aNktzQlBWZF92TW15Q2dpT2ZVa09pYXZqaUZvRXM5NC1WYmtDTXI0RkNtTTQ?oc=5"
     },
     {
-     "titulo": "Caixa Seguridade (CXSE3) lucra R$ 1,1 bilhão e anuncia dividendos",
-     "fonte": "Nord Investimentos",
-     "data": "2026-12-07T18:21:40+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd1lpTXM2WV9jU0pROXBwTEZPNDQwN2QyNElKVkJPcWVaa0Z0TlVweGhOR2VLVnBFdXNteTA3eG1FM2U0TlZiRnFoTEozbXdRNjFkYkFqZDFnT1VHdEF3cUs2cmo0Y2I2dHJzblFOVkppckI4aEtGTHFwN1ZpS1FyQUZVSGlwMURI0gGOAUFVX3lxTFBqMk9TcE1rRW1lQUlfQmJqMjd2Zy1hQ2daTFJzNVFBLURibHdvTXJtX2FYVk4xWS1NcG4yNnd6OWNOZE5MTWpRbXAydU5YYkk0a0FpNXNvYUxHWTY4dW94cjdGRU1MTmlQSUhmRkFZSkh1VHBDQmVqNmsxc255bXlVRGRJWVlWUmo3R01PZHc?oc=5"
-    },
-    {
-     "titulo": "BB Seguridade (BBSE3) despenca na Bolsa: oportunidade ou alerta para os investidores?",
-     "fonte": "O Petróleo",
-     "data": "2026-12-04T20:31:11+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUE43UTAtdHo2MUhUQkE3T3RraFQ5TTdsb3Q4WFdtcWMyR1NrRUY0dzhEcm9weU9mTzRJMFBoaGJFQ0ZBak5SZTV1WnpLaGxtN2xWR0lvUUpqOXM1bjU0eGktWlZuMXpSRmJ4SUxPM3pLVjR6UnI5RzFRQjZybmNrSUo0ajkwVzZaUi1aMGx1ZkF1OGxfaFZaZXFRUTZCRHAwM3p6aE9TSFUyNEE?oc=5"
+     "titulo": "Carteira semanal da Terra Investimentos supera Ibovespa e troca Motiva por Copel",
+     "fonte": "ADVFN",
+     "data": "2026-12-07T18:12:19+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5KeFZzU0R4X3FNYUFxOVN2bzNrLVNWUTAweVhZaklRcEVpcVlqdDFOanJXNURiOG5ESEFfZTBwWS1QMlZyV3NSSzFYR3RXVDB1T2UwdUtjQUduaUZRcVVxNVI0dFNGa29aNFE?oc=5"
     },
     {
      "titulo": "BB Seguridade (BBSE3) despenca na Bolsa: ação barata ou armadilha para quem busca dividendos?",
@@ -875,7 +875,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 12.83,
+   "dy12m": 12.81,
    "proventos12m": 4.5901,
    "ultimoProvento": {
     "dataCom": "2026-08-06",
@@ -888,9 +888,9 @@
   "BTLG11": {
    "classe": "FII/Fiagro",
    "cnpj": "11839593000109",
-   "cotacao": 96.46,
-   "cotacaoEm": "2026-12-08T14:11:06+00:00",
-   "variacaoDia": -0.35,
+   "cotacao": 96.8,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -0.0,
    "nome": "BTG Pactual Logística Fundo de Investimento Imobiliário",
    "vpCota": 106.142381,
    "vpData": "2026-10-01",
@@ -951,40 +951,40 @@
    ],
    "noticias": [
     {
-     "titulo": "BTLG11 Embolsa R$ 35,9 Milhões com Venda de Galpão no Interior de SP, Gerando Lucro de R$ 0,12 por Cota",
-     "fonte": "Forbes Brasil",
-     "data": "2026-12-08T13:42:32+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRk5VdTFxOVROMXBrV21mdWxKUTV4THZILTFNU0ZRVHFwVWNSdzNPUkxrcE4tVmVYbTBWVXVGS0VYOFpiaWdSLTJSM2ttaW05Ym5ib2tCMnAtb1pwTDIxMG1ManhwZmFvbkdsUS1nWU1wUlZSYWFXV2ZQWDR1c2RSOXgyTHc2U09iVmZnTGZTVHNBVzJVR0E?oc=5"
-    },
-    {
-     "titulo": "O que esperar dos Fundos Imobiliários em 2027? BB-BI responde",
-     "fonte": "InvesTalk",
-     "data": "2026-12-08T12:45:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNODJISlhnZ2dXcUg1WTFyb1hzX2ViaVFhNHdUQm1iODNZb1lPT3JEeXVybUdNbXZqN0M1aEhUaGZQUGFXbzFWZkpqOHpKUFJELWw2eThNRVA0bzBiSnd1empraFBVM193X29GYzdkbVhXd1ZTbmJ1YmpyQ1hZX2xLU1dLU2lsUEg1aFVYd2gzbWRWaUk?oc=5"
-    },
-    {
-     "titulo": "KNCR11 lidera indicações de FIIs para dezembro",
+     "titulo": "FIIs de recebíveis: os 5 Top Picks da XP",
      "fonte": "www.ativovirtual.com.br",
-     "data": "2026-12-08T10:19:54+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZHlFN2ZhVkl0d193amdaTll3SkNPZXB5aU1qWC03aVlaRUtoTklPb0VZOVc5WFR6MG9XVHYxX0x0TkhRbWgtSjEtWWc3S05DdGxOSV8zUDN6aUhNQ0R3eURJdmRoMFNqb05aUVlLU2w1OVBrbG5UZE9kS2x1V2JTRWE4UGxNV243X2RWaUk1SHFsX3pCYWJLRQ?oc=5"
+     "data": "2026-12-08T20:03:09+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS3dKWDdRM2ZCS1JqajRvbk5tT1ZFckhpNWw3a0oxMHA5WlRWQnZMNExLenVfek9ycHpKQ1ZieEtDVFVwMU5Ic1ZpZGNlaTdLd29CY3NWd2NpYjdCR2p6aC1OTDlGSFN4ZG4tSHhiQlpReGxMUHNOMjdMelV6aGZ3UDc3bWJJMTZFWEZsUGpKdw?oc=5"
     },
     {
-     "titulo": "Juros nas alturas fazem fundo imobiliário disparar como favorito dos analistas; veja os FIIs mais indicados para este mês",
-     "fonte": "Money Times",
-     "data": "2026-12-08T10:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQeUlQdS14YV8ycktfaVBIbEkyRDNvOWV4RjA5elBZVHhITjRFb0Y5WjdIOUhjNjE5VFVhUjhKSmE1ajNwYm5VMUswd1RsejZUbkdjWnBSWXlCWTRKWWZ5OXFHcGNmajh0WmM1YVliNkRNYmFibVI1ZElHbmJaMkZHWDFCX29Ec2tGVmxRRzJxRlJsdnpRbGtGUGR3Q1lLVm5Jd0R1Y3Zlb3k1a3Y2T0hzM0hxbktNOHBBU3RjczFlRWtJMkc2NXpQUXlpT3VIRWxReXJGUDVDX3FzMzBtSmFRRDRjQkY?oc=5"
+     "titulo": "BTLG11 vende 49% de galpão por R$ 56,1 milhões e registra lucro de R$ 0,12 por cota",
+     "fonte": "Gazeta Mercantil",
+     "data": "2026-12-08T18:20:38+00:00",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE90VVpXbkFjalJSS2NnRGdZZS1WcUdaUXowOE9SM0M1V0VUa2kzRVcteWUwRng1bGE2MGJjSjVOdWJXTksyaEctVmN3LTZfb2NwTVlzdVJnSVlLbkNlWHM0YjkwRTlxUm5SYnVWcnQwUEhfSlFTeWc?oc=5"
     },
     {
-     "titulo": "Como escolher os melhores FIIs para investir em 2026",
-     "fonte": "Nord Investimentos",
-     "data": "2026-12-07T17:28:39+00:00",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4zTThjNjhvMkxqaEVCNS1JaDdQOHBvaHpWbFdWZXJuUGlDOFptYlVIeG5BTndaOFZaN01kMV90SHgzZ3ZmUExXUTVzczc1WjRXSmtIc1ZKNkJVWFZVTEJiLWRzLVlIY2hDUUlqOG12UjVQSGhz0gF6QVVfeXFMTTllQzM1UnNvTFZpaFNRTjFJUGpvWWhZQm9NVjdxSTFjeUFvU0pGZ1JTd0pKQ1pUQ1Jzb0U0aC13ZlpfSjIwQnA5cGhockx4VXV4a1B2M2o2SHR0cGQtQThtUU9vSHhxd1Myb25GMThzekdNS1h4OHViZVE?oc=5"
-    },
-    {
-     "titulo": "MXRF11, GARE11, BTLG11 e XPML11 são destaques do Bom Dia FIIs (7/12)",
+     "titulo": "BTLG11 recebe R$ 35,9 milhões por venda de imóvel e lucra R$ 0,12 por cota",
      "fonte": "Fiis",
-     "data": "2026-12-07T10:33:05+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1YS3dCNWE1UmE3a1FycndkQ2JIeEJQNzRCeDFlVXVXdFA4Sy1peGt1Zjd3QlZSV19vUG1COTYtbW9vZ0pOdFBtcmstMUJ3dU4tQUFIeHBnMndUOWVTVmc?oc=5"
+     "data": "2026-12-08T17:38:05+00:00",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ZNFFoUU5INWtHMjVPamViWDllb0VMajlHOExkREdJQXZXdG5ILXRXQ1RwNXA3cmVCcnVvUTYyRDQ2cU1ibzBRdWdvb1RCelIwMnRqSVBvSS1OYXhWZFN3NlZ5Mk1XR2llWWo4V2FkaVhaZw?oc=5"
+    },
+    {
+     "titulo": "BTLG11 recebe R$ 35,9 mi por venda de 49% no Embu",
+     "fonte": "SpaceMoney",
+     "data": "2026-12-08T17:07:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbjFwZHRtb3QtRVQxRTl3ektqYWJUTm9BaUw2NGlIM2tSdzZXbHNTVDNBTks5eWpWVFl2SkFFaHJ6N2JjRUFWQmpPYnVCQWdVYUtoMy1xVURtcWtRSVJmcDcwbmlNSXVKQTA1U3FxOXFQbjdUZlNXVGVad0hDMGExampnTUViQlRRN1QwcjRtQkx1TThnRFE?oc=5"
+    },
+    {
+     "titulo": "BTLG11: venda de 49% do Embu gera R$ 0,12 por cota",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-08T16:46:41+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLUstUHpqWkhHcnVpaUFCc21Hb3gzRkVYVE1GWWhhUU9xR0pQT1NuNUlVZEFiWmVPRndJYWJMU25ZajRKS0x0aTNaUmd1U0NkZk84bndWa24yLVFtdm9TUHhQSFlwT3p3YmlHMzRtM2N6SG03V2s0cVlPR0V3NjV6Q0ZZbllHYnEyZ2twVHVCLWIxUV8yMHpoLQ?oc=5"
+    },
+    {
+     "titulo": "BTLG11: fundo lucra R$ 0,12 por cota com venda de imóvel",
+     "fonte": "Suno - Investimentos Inteligentes",
+     "data": "2026-12-08T16:39:45+00:00",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9KM3l4clJkOExiMlIwaXlHRFNrRkhicGE2aVpMXzhxd2R5YTV0LXZ0TC1DM2xIOU5KRjRiSFBlRG9uUFdlV1o4OS1OM1JYNnRkNnJrWllCLXFZWUlpamxoWmhwZDdzZk1XR3JMMllkYlFOc0N2aC12Nmp5dFVxZ9IBgwFBVV95cUxPeUdfVU5Hem9UdkJmVXI0LTNMaEEyTVNTTjlPa1pZQ00zeXE0bm1yVDFzd3VDbDlGbE9VVG52bHhya25GS1V6QnIwem14aWRkODdMWUhBNVZZQXR4a3Q0bVlXSXluLUdkOUxuTkNBSE1ZRUpVQW9IM1lIbFhiWnRjR2dTQQ?oc=5"
     }
    ],
    "proventos": [
@@ -1073,7 +1073,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 10.0,
+   "dy12m": 9.97,
    "proventos12m": 9.6507,
    "ultimoProvento": {
     "dataCom": "2026-11-13",
@@ -1082,14 +1082,14 @@
     "valor": 0.81,
     "fonte": "Yahoo"
    },
-   "pvp": 0.909
+   "pvp": 0.912
   },
   "HGLG11": {
    "classe": "FII/Fiagro",
    "cnpj": "11728688000147",
-   "cotacao": 140.82,
-   "cotacaoEm": "2026-12-08T14:11:07+00:00",
-   "variacaoDia": -0.83,
+   "cotacao": 141.6,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -0.28,
    "nome": "Cshg Logistica - Fundo De Investimento Imobiliario",
    "vpCota": 165.02474631029,
    "vpData": "2026-10-01",
@@ -1122,16 +1122,16 @@
      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWGtnbEdUUDBJTXAteHk0LVZhVXBERnpIX29zcXhNOFhHZkhmS3YwWFlMaHBheXQwYkFQSXNLOThLWm1PNlg4NDV5dVYwV1hHanFxYjYtc0M3VXdaTDM5VFZnelhSVXZ2MzcxYlY3bGJXT3N4ZTloX2VCTHhoX1JwOEw2LWtfNVdaY2toQ1A0ZXRwM1pOLUtUYXdWTkw4MWRrbGNOS1ZWQzdXNXF2MWxnWXliY0k1d0E?oc=5"
     },
     {
-     "titulo": "XPSF11 movimenta carteira e mantém pagamento em outubro",
-     "fonte": "SpaceMoney",
-     "data": "2026-12-07T13:10:52+00:00",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUjYzUjN6RnQ0MUVyZEY4LXBKb1hjcDdyMTdJeF9JeXY5eC1YNjRVbWFUQ29pVkloSXZuVkNTY3JuZmVDZnRyYmMybTdhTlZvVERRU0xNQkpGclRLQ09xRVNzS0tpX3ZRVXNmOU9vblVlU0dFNFQ0X25tSVNxanBBZUpXd3g3dGRoNGNJS2FaekczcHZtRTVtaEh4VjdEUVU?oc=5"
-    },
-    {
      "titulo": "FII da XP vende HGLG11 e compra cotas de 6 fundos imobiliários",
      "fonte": "Suno - Investimentos Inteligentes",
      "data": "2026-12-07T13:00:11+00:00",
      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBVNDJmbnA1czMtdVQtMGNCVmpvaXRpMG9TQXBIQWFkQlJHSEF4dW5JT21JbFI2c1hQQ0JTS1NOZm9vaUcydzZLc0xoTnJhTEl6RnFIQ1lZa0NIakJxeHY3TWNocmQzTjg2R2hNaVZqSFR3SG_SAXhBVV95cUxOYUJmWWdQN0FkRmtXVVFxNFhyeHAxTnBza2hKLTVKQXFfT1pkeUlQWm9FbGJTVUFQaXFtRW1TbW1kTXhDWklseWg2RklCSXNGSU05RC1uT29GX3JBQWZLYVFsb1JjdDJvWlF0Z21leDg0clFwblo0a3Y?oc=5"
+    },
+    {
+     "titulo": "Fundo imobiliário com yield de 17,46% vende HGLG11; entenda",
+     "fonte": "Fiis",
+     "data": "2026-12-03T15:56:11+00:00",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0wRHBUTW9ULXFsbHZiRF9uVUw4UFdCSlAzejY3TzhORVJzMWtrdHJjc0YyTl8zUjlaMV9uQWdobExQSTFyaGxGcE9jRHhsYkNrZGRvVXVWeXZ2bGdPVzBBNE1ES01mMnktT1FoUE94cGpjV0hYeU1B?oc=5"
     }
    ],
    "proventos": [
@@ -1220,7 +1220,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 9.62,
+   "dy12m": 9.57,
    "proventos12m": 13.55,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1229,7 +1229,7 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.853,
+   "pvp": 0.858,
    "_fnetCache": [
     {
      "id": 1365796,
@@ -1297,9 +1297,9 @@
   },
   "ITUB4": {
    "classe": "Ação",
-   "cotacao": 39.32,
-   "cotacaoEm": "2026-12-08T14:11:04+00:00",
-   "variacaoDia": -1.18,
+   "cotacao": 39.14,
+   "cotacaoEm": "2026-12-08T21:05:49+00:00",
+   "variacaoDia": -1.63,
    "nome": "Itaú Unibanco Holding S.A.",
    "documentos": [
     {
@@ -1317,10 +1317,28 @@
    ],
    "noticias": [
     {
+     "titulo": "Itaú (ITUB4) é o favorito do Bradesco BBI para 2027; BBAS3 enfrenta corte de 65% no lucro",
+     "fonte": "Guia do Investidor",
+     "data": "2026-12-08T19:16:17+00:00",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbzlJR3lwc3ZSRWNYZ2J6RmlvbF9DLWVzV0xqZDJ2VGVjOWdUeXN0T1VfczlmLU1RcUVrNnRGLWNTZE85Z01kNHhRWjByRmFlUmlkVm5ZMUdaUmdoVEk5RDVablZ1cWVZQnBNcVBmMWFwRk5kXzBoeUtVNF9Zc3k4WXhtUVBpdmxqa1dsZXB2OVlQcVR6ZVNZYXJSTWdlZlFWSGMxb1hPYXZuUUhjdXFsbWwyOFh3dk1kVkNiQmV1MTlaT2lU?oc=5"
+    },
+    {
+     "titulo": "ITUB4, BBDC4, BBSA3: o banco que pode sofrer mais com medida do governo",
+     "fonte": "Money Times",
+     "data": "2026-12-08T15:55:25+00:00",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQ3FKb0xHckNrQjFWZ0pHRmN3VlNCUUxvbm44Q0t4UUM4VTl5UC1KajBfMUpRR3VuV0pkOTJ5akp5cERaa3JxVXVOSmhTYUhUSGdWWWdWNWdrOHFtRUc3NU9nemlYa3cwY211VGd0WExCQWxnOU1BU0hjUFU0ZERFU0VFbV9tYlVERnZMc19ETzZDbi1qc2p1d0UyTXNYOVA5?oc=5"
+    },
+    {
      "titulo": "Itaú x BB: cortes de 3% e 65% separam os bancos",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-08T13:06:25+00:00",
      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbU43MFNlRGptVm11YnJURVQwVjNOaldsU0pwMzRvcWhnZTFWVU9XZjEwdEhCRGNPcXhqaUlPeVN6YmlXel9rdVZudDBVdnVaUU5jcmpqOElpNDdWeTg1MFRZODB2cDBYTjFSbW5sNE5LSmpTbW8wbE1vMkFPdzJ1d3lzWTNrTktNZ2lnd1Z3UDlwZjZhS3c?oc=5"
+    },
+    {
+     "titulo": "Lula escolheu como ministro o pior banqueiro do mercado?",
+     "fonte": "Claudio Dantas",
+     "data": "2026-12-08T12:46:23+00:00",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FUTBmVXUxNnByQktiLTllNHFJcGFKbTFjRXp6aWZtU050ZmN6U2VuVWJEWXp3TTNZLWpDTTh1dWFJOGNEOHNFYzFhWFVJZ2drLTdRZUNCa2JOMWVxaWZtOVViU2d1YUR0akdMRkZyUThjUnhLc21wU1VnVkhwMG8?oc=5"
     },
     {
      "titulo": "Itaú (ITUB4) ou Banco do Brasil (BBAS3)? Veja qual ação tem maior potencial",
@@ -1329,28 +1347,10 @@
      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOd0NoeGJ2US1QcTQ2ZURCSmxCb1VlN2pLci1YOTZLZmViTXJjZGI4UThMT1l0RjBtRzhZN1hwR3A3QVpqU2lJbW9CcWkydTdHNC1tRmJVLXBJNjlBMTl2XzNya0NmeWkxUDVkdnc1NkYxWnBrdjQ1cHNmSkFFbUVUV3U5M2pwdW5aOWZpeklPZ0dxYTNUQ01GRzUzTkE?oc=5"
     },
     {
-     "titulo": "BBDC4, ITUB4, BBSA3, BPAC11: bancos aprofundam perdas com mais impostos pelo caminho; entenda",
-     "fonte": "Money Times",
-     "data": "2026-12-07T20:36:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOd01EQldhekZ0Rl82TzUyamJfcUxDUk1yRjh4dEl4WEV6aWJmT3hJMVl2SjJadjNLVWZsR1BxWnQtV3NySnZQbDdfM1lzMndvSE94RWxSX056bDhKbE1KYlJMVUcyb05EbUtSV0lYUC1DTTMwWkJlNWxyV1dxX3RxUXV0VTdicTVMR0ZLczZWS0tKdXMyWThSVlotTC1UVmtoSGNBN0ZDbnZFdkZCc082ZGhCX0RKb1YzMGpR?oc=5"
-    },
-    {
-     "titulo": "Bancos caem até 3,71% com CSLL maior: o que muda",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-07T20:32:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOLTJKdVlTa1JnczRXc1FpXzg0eFNYLWhoa1JHVGhFazZmOUxoemhvcEFONTFUd0xMRUtUMjVqWWNpeVVrX2VyVGFFa3E2QUl1emhFT0FRU0hVT1RhTXNCSGVyWjNnellSSzRocFF4cnhsTlJhNnZKWkZWdm5QSGxrNkVZQU1weWZYRHJqQS0zZlpEb1hGZ2t3?oc=5"
-    },
-    {
-     "titulo": "A ação que voa soberana entre 15 analistas para dezembro e derrubou Petrobras (PETR4) e Itaú (ITUB4)",
-     "fonte": "Money Times",
-     "data": "2026-12-07T18:30:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNakJ4VHYyU3BxS2RnemFhanRLS2RYRExCOU5LM2MySFpPTkNQWmdQNE1ReHFXRWthcUVDczVmekFDLXpJblNFQTRlTGxxUXVmaWpBSjR0OG5BVC1Fd3RGZ1R3WFlGZmVaa2xGbTNrcGd5RmtoZ1hXUTNDMXBGTDNvLWJQbFZyUmJQVHNPTW5teHZkVEJ0eTI3NWtRU0hSMG81OWFiQWhKWlJlTWNoLVdKeVhpYXotWkxNZ1l4VWhWTUEtdnVWTGc?oc=5"
-    },
-    {
-     "titulo": "Itaú (ITUB4) cai 6,84% em dezembro, mas mantém tendência de alta; veja o preço decisivo",
-     "fonte": "Guia do Investidor",
-     "data": "2026-12-07T16:38:56+00:00",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUXk0U0JpRGNyTTJTaWp2RlREeDJHc3NqTnloeFNwaWZmQkNmOE04Q0x5dGMtc0Jvb1ZWMFg2a3ktXy1BVUpQWWo0dTJKQThET05BbEYyMVJwOVBvSkVYaS0telZMbVRnMGJzTnRLRWFfc2NSbF9LRW55NGVCZVRHY3MwVmJmazBRbTd2YjZteWU4SjdUY19oaGJHVnNWZG5DdmlYRHAtd05LRXMxV2pfendjbGtCdnJjeUVfMHRaWQ?oc=5"
+     "titulo": "ITUB4: recomendações apresentam um porém perigoso",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T06:42:48+00:00",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1kTXFjemhjN1BISlh3dy0tRzBEdko4d3JlWXV4VnJjZjJ6eVZzSTJFN3pMYk5MQlEycGNtVUxjVktvVWxVYnRoX01PSzBDTkg5R3owTnU1TWF1V1g0NnVHSnA0SHNwYzJtNi1BVlo3M0NZYWJfUnRMUExGaHhKZFU?oc=5"
     }
    ],
    "proventos": [
@@ -1509,7 +1509,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 7.89,
+   "dy12m": 7.92,
    "proventos12m": 3.1017,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1522,9 +1522,9 @@
   "JURO11": {
    "classe": "FI-Infra",
    "cnpj": "42730834000100",
-   "cotacao": 90.16,
-   "cotacaoEm": "2026-12-08T14:10:57+00:00",
-   "variacaoDia": -0.38,
+   "cotacao": 90.85,
+   "cotacaoEm": "2026-12-08T21:00:00+00:00",
+   "variacaoDia": 0.39,
    "nome": "Sparta Infra Fundo Investimento Cotas Fundos Incentivados Investimento Infraestrutura Renda Fi Cr Pr",
    "vpCota": 99.9073157,
    "vpData": "2026-12-03",
@@ -1605,7 +1605,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 9.43,
+   "dy12m": 9.36,
    "proventos12m": 8.5,
    "ultimoProvento": {
     "dataCom": "2026-10-30",
@@ -1614,14 +1614,14 @@
     "valor": 0.75,
     "fonte": "Yahoo"
    },
-   "pvp": 0.902
+   "pvp": 0.909
   },
   "KNCA11": {
    "classe": "FII/Fiagro",
    "cnpj": "41745701000137",
-   "cotacao": 83.73,
-   "cotacaoEm": "2026-12-08T14:10:56+00:00",
-   "variacaoDia": -1.09,
+   "cotacao": 83.88,
+   "cotacaoEm": "2026-12-08T20:54:43+00:00",
+   "variacaoDia": -0.91,
    "nome": "Kinea Credito Agro Fiagro-Imobiliario",
    "_fnetCache": [
     {
@@ -1651,6 +1651,12 @@
    ],
    "documentos": [
     {
+     "titulo": "Relatórios: Relatório Gerencial",
+     "data": "2026-12-08",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1405118",
+     "fonte": "B3/FNET"
+    },
+    {
      "titulo": "Assembleia: AGO/E",
      "data": "2026-12-03",
      "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1400458",
@@ -1678,12 +1684,6 @@
      "titulo": "Aviso aos Cotistas - Estruturado: Rendimentos e Amortizações",
      "data": "2026-10-30",
      "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365635",
-     "fonte": "B3/FNET"
-    },
-    {
-     "titulo": "Assembleia: AGO",
-     "data": "2026-10-22",
-     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1356769",
      "fonte": "B3/FNET"
     }
    ],
@@ -1786,7 +1786,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 13.63,
+   "dy12m": 13.6,
    "proventos12m": 11.41,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1799,9 +1799,9 @@
   "KNCR11": {
    "classe": "FII/Fiagro",
    "cnpj": "16706958000132",
-   "cotacao": 102.18,
-   "cotacaoEm": "2026-12-08T14:11:07+00:00",
-   "variacaoDia": -0.25,
+   "cotacao": 101.94,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -0.49,
    "nome": "Kinea Rendimentos Imobiliários Fundo de Investimento Imobiliário - FII",
    "vpCota": 102.185259550577,
    "vpData": "2026-10-01",
@@ -1809,6 +1809,12 @@
    "patrimonio": 12593203888.12,
    "cotistas": 601937,
    "noticias": [
+    {
+     "titulo": "KNCR11 é o FII mais recomendado em dezembro de 2026 com juros elevados",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T14:34:51+00:00",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4ybm5hc1pXQkk5c0pRRThuaFgxcnNiTzhNUTUtdWtEQjVWb3dlbnRoZnZxbHFzUFZQaXR6QlFuZWx3Ykx3NnBsLS14MDdDd2djTUM1OGRod2tGSEYtRFhRTjZDQXVjU0twaTNxTGNUYjU?oc=5"
+    },
     {
      "titulo": "MXRF11 x KNCR11: duelo de dividendos dos FIIs de papel",
      "fonte": "ativovirtual.com.br",
@@ -1838,12 +1844,6 @@
      "fonte": "Money Times",
      "data": "2026-12-08T10:00:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQeUlQdS14YV8ycktfaVBIbEkyRDNvOWV4RjA5elBZVHhITjRFb0Y5WjdIOUhjNjE5VFVhUjhKSmE1ajNwYm5VMUswd1RsejZUbkdjWnBSWXlCWTRKWWZ5OXFHcGNmajh0WmM1YVliNkRNYmFibVI1ZElHbmJaMkZHWDFCX29Ec2tGVmxRRzJxRlJsdnpRbGtGUGR3Q1lLVm5Jd0R1Y3Zlb3k1a3Y2T0hzM0hxbktNOHBBU3RjczFlRWtJMkc2NXpQUXlpT3VIRWxReXJGUDVDX3FzMzBtSmFRRDRjQkY?oc=5"
-    },
-    {
-     "titulo": "13º salário em fundos imobiliários: quantas cotas dá para comprar com R$ 3 mil?",
-     "fonte": "Fiis",
-     "data": "2026-12-07T16:53:06+00:00",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5SRGozWXhhZzJ2Nk1ZdjJYWDJRZEpLYlBaNUhhWm5hclFvcV9sX0FxQ0ItWXQ2WlNhNnZxSHU5V09wRHlBc21MaUZQRUgySGc3dy1CalNvelhJUnJyYU5lZElKbXhuUlBrRVRUUDRZRVNNUFBuLVE?oc=5"
     }
    ],
    "proventos": [
@@ -1932,7 +1932,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 13.28,
+   "dy12m": 13.32,
    "proventos12m": 13.5737,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -1941,7 +1941,7 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 1.0,
+   "pvp": 0.998,
    "_fnetCache": [
     {
      "id": 1365624,
@@ -2009,9 +2009,9 @@
   },
   "MXRF11": {
    "classe": "FII/Fiagro",
-   "cotacao": 8.69,
-   "cotacaoEm": "2026-12-08T14:11:12+00:00",
-   "variacaoDia": -0.69,
+   "cotacao": 8.73,
+   "cotacaoEm": "2026-12-08T21:03:00+00:00",
+   "variacaoDia": -0.23,
    "nome": "Maxi Renda Fundo De Investimento Imobiliaro - FII",
    "cnpj": "97521225000125",
    "vpCota": 9.163862,
@@ -2085,40 +2085,40 @@
    ],
    "noticias": [
     {
+     "titulo": "Novo FII terá cotas de R$ 100 e prevê captar até R$ 464 mi",
+     "fonte": "Fiis",
+     "data": "2026-12-08T22:48:25+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZVFkZU4zeEdBSGZVLUhmbzgzTGhrUHpWdk1vX01PRFRWR2JpRUNtNmZQd0xteDlFVzdGTDNXMXpVckVkSGVGODMxbVdxdE81ajFDMWFVY1hTWGk4Z0lpVkJfbjlJTS1BWjd6OU8tUHFkdkRJaDcwYm1MeTNnYlAyeWRR?oc=5"
+    },
+    {
+     "titulo": "IFIX recua 0,42% e fecha abaixo dos 3.570 pontos; MXRF11 lidera negociações",
+     "fonte": "Fiis",
+     "data": "2026-12-08T21:35:08+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CZS1QVWpUWk05enpXUl9Fa1Fpd2JmRnBZMVkzdTloUGpCVi1lSnZ2RWs2MXZETUhnVHpPY2liRXE4eTlodGcydnNIcGpBa05BOGVwNXRZbkkxTUUzekxjM2Zn?oc=5"
+    },
+    {
+     "titulo": "FII aprova nova emissão de cotas; veja detalhes da oferta",
+     "fonte": "Fiis",
+     "data": "2026-12-08T21:21:59+00:00",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5vN2xlYUpqQVl0eTd2QlZNNlJ3dno2R085bTZzQlBqQTZCWHBZV3V6RmNMVlZvNDBqTnlKMmpZV2VtOUtGR2dUa1NBLWFUc0hHYUVBd1ZTMHY3ejk3OGcxUXhGdnFKMDlmQjNHNElOSGxFdzg?oc=5"
+    },
+    {
+     "titulo": "13º salário em FIIs: R$ 3 mil rendem até R$ 33,77",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-08T14:23:23+00:00",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRkx6WGNYTlNzQWs0bk9UWUdTaGZNYWVjd2tpQmxOdTFTNmdzbk5ISS1JRHc5cTExTklsUUZGLTVJNXdkX1BSUlNmbnpoSHRqRTYyanFlXy1Bc0ZRcVBwcEc1czhmM2ZhODNsanRjYUVBMUVvVzFKa3ZscXBGWVJ2QmY3OW9MdXhNelB6dUNGeUt6MS0wZ2c?oc=5"
+    },
+    {
+     "titulo": "13º salário em FIIs: veja quanto rendem R$ 3 mil em seis fundos",
+     "fonte": "Suno - Investimentos Inteligentes",
+     "data": "2026-12-08T14:00:20+00:00",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQTRGZFdWcWc1OTB4SGRMeFV5cElpMzhlcDVWdWFURTVhYzA0WVJkUWFZUHh0NndXaDBtaG83NERCd1otVlpVaVY1SXI4NW1veUwxSEY1RFZZa05LOElvV3J2SFR1VU1MR0xENURsRmVWWnpjX0ZGVElxbjcxUnNXOdIBgAFBVV95cUxQQTRGZFdWcWc1OTB4SGRMeFV5cElpMzhlcDVWdWFURTVhYzA0WVJkUWFZUHh0NndXaDBtaG83NERCd1otVlpVaVY1SXI4NW1veUwxSEY1RFZZa05LOElvV3J2SFR1VU1MR0xENURsRmVWWnpjX0ZGVElxbjcxUnNXOQ?oc=5"
+    },
+    {
      "titulo": "MXRF11 x KNCR11: duelo de dividendos dos FIIs de papel",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-08T13:19:39+00:00",
      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNY3NTNWNqSDg1cXFMRjNJTGRnZ2x5QXJ0bGtzcW12ZHRJWXI4SGhURFBnTncwcWpNcDlRc2V3ZmN4NFVFck9XaFNROGNkeVliMkhMMTl2UjVraGpVb3F6RzVrdDdtYnpaZDczSHpMcks5RjlRT3d1eVFzLVRzeHBueXpNNVhPTnA1cFBtWWJITnFOY1llai0xV0ZhejRPa3lKaHc?oc=5"
-    },
-    {
-     "titulo": "MXRF11 e KNCR11: dividendos e múltiplos em foco",
-     "fonte": "SpaceMoney",
-     "data": "2026-12-08T13:07:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMzYyazVaTzEtZ0I4cHNmdkwwOWxLOTkzUHFqejc0QzNWanM4cXdjVi1JZU5lSkV6R3ZzWkVUVHJzZDdkalY1SHF6VUtDNkU3NnI1Q2Jlc09VVGtWVW10WGphQ1pSVUdnUG51blVUUllsTjBSTTRXVi1odVd1ak8yTHlZVm9HRFZWb2JsVzhDMmVDSFdEZHFnRQ?oc=5"
-    },
-    {
-     "titulo": "MXRF11 ou KNCR11: veja qual fundo paga mais dividendos hoje",
-     "fonte": "Suno - Investimentos Inteligentes",
-     "data": "2026-12-08T13:01:32+00:00",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1QY2lrcXRfRzRkelk4a1ZLTGQxXzlocjFxTGNnQ3F3Z3RpNEhKdkwyY2JuNXc5NEJRTmwwTmsxMlRIeFllbk5hOGhldmhfR1R0RC1uY05Sb2xWV2xfY05SXzFCSXBPOEd5aTl6Z01weHdqd2l0YWZnaHJTNWtSQdIBgwFBVV95cUxQeGdNc0FYa2N1S0Exd2JfS1J2YUlUR2NjTVAwZXVVRnBmNHJvMFEycW5rNl9NN01DOEc0UTd4bEFtN1F6Njc4M0pXT3BlOHhVVTg5UzlRLXVWRmgyemZIRDNkN1Y3SkdrNmowSEZ6dXpubTBqNHhpSGQ3SjQ1TS1iTkUtSQ?oc=5"
-    },
-    {
-     "titulo": "IFIX cai 0,19% e CACR11 recua 5,87%; veja os destaques",
-     "fonte": "Fiis",
-     "data": "2026-12-07T21:45:31+00:00",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0wcTMtNTQ0d3hZY0ViMzBnNzNXSU51ekRQXzBSeXZoMmVwVXVDTGd3OTdBeElKeU01WXhPOVk2UTE5U2luMGpadXNfdDhjT3E5WjlXR2xoT2tBWERQUkx0bVIzTTN2SGxQYVl1bUJoZEVyd3F5?oc=5"
-    },
-    {
-     "titulo": "13º salário em fundos imobiliários: quantas cotas dá para comprar com R$ 3 mil?",
-     "fonte": "Fiis",
-     "data": "2026-12-07T16:53:06+00:00",
-     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5SRGozWXhhZzJ2Nk1ZdjJYWDJRZEpLYlBaNUhhWm5hclFvcV9sX0FxQ0ItWXQ2WlNhNnZxSHU5V09wRHlBc21MaUZQRUgySGc3dy1CalNvelhJUnJyYU5lZElKbXhuUlBrRVRUUDRZRVNNUFBuLVE?oc=5"
-    },
-    {
-     "titulo": "MXRF11 ou KNCR11: qual FII de papel tem melhores indicadores?",
-     "fonte": "Fiis",
-     "data": "2026-12-07T14:52:12+00:00",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90bGxpMlFUS0poRkJUelNZSld0X2NjcDNHdmtnLTNYQjJTQjR0UF9kOVU5c0x4RzBudGJERXV2V0ZiU2pFMFp5VXFMMTRkU2VQQnRES25UQnlLME1ldGRpSkh4R2R6SDlmZTV3RlRqVkZVTU5JT01EYWZIeG4?oc=5"
     }
    ],
    "proventos": [
@@ -2207,7 +2207,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 13.63,
+   "dy12m": 13.57,
    "proventos12m": 1.1845,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
@@ -2216,13 +2216,13 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.948
+   "pvp": 0.953
   },
   "PETR4": {
    "classe": "Ação",
-   "cotacao": 40.43,
-   "cotacaoEm": "2026-12-08T14:11:12+00:00",
-   "variacaoDia": -4.15,
+   "cotacao": 40.59,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -3.77,
    "nome": "Petróleo Brasileiro S.A. - Petrobras",
    "documentos": [
     {
@@ -2264,6 +2264,30 @@
    ],
    "noticias": [
     {
+     "titulo": "IBOV, WINZ26, WDOF27, PETR4, VALE3 e mais. Bco Brasil (BBAS3) +7,45%",
+     "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+     "data": "2026-12-08T22:12:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbUpXXzIyU05jaTUtdjA3QjBHcDgwX0FxRkxCN1lRUEVBc2tRelNvWUQ5RThMWkE0VHd1TzIxbktGMTZnN3hoWERHNE0wSXJrWEdLeWJMVEhvcENrVC1OTnNqUmRjQjdmSWYzcmJueHZreFdrdmFJTUxWcnFuOUQyc3B3QzNuelAwSktJb3BQNFNkdDVmTTRMM3RKWEVWaVVPd2hvXw?oc=5"
+    },
+    {
+     "titulo": "Ibovespa cai pela sexta sessão seguida com pressão fiscal, PETR4 em baixa e BBAS3 e PCAR3 disparando",
+     "fonte": "ADVFN",
+     "data": "2026-12-08T21:47:53+00:00",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TbGlHMHhXbUZXbk1wWUZ1WkZhR3FVUjBENFJTVjVBUUtRUDRlWGdtdk5IOC14aHpGU2E4YlVhUFpKTS1McENnNGtvVkxoZmxnY3czMWJVbFJUYWtkOFJJNF9KRFNIN3h2NC1ZREZ4dzE0b2VWSnhYMmY1OA?oc=5"
+    },
+    {
+     "titulo": "Petrobras (PETR4) prepara novo poço na Foz do Amazonas e pode ampliar descoberta de petróleo em 2027",
+     "fonte": "Guia do Investidor",
+     "data": "2026-12-08T18:06:05+00:00",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxONS1EN2MtR2hyOGQzdzMyVV9GbUFjTXpYYmtubzB1bzR3M3VVU3pHTklTUlZLcnBsYXpnMUp0N2tsNlJqcjBwQURfeVc4dHlDQzZ3UWxjTjV6Y0R4cVlCVzhHTVIwWF9KZ2lnV3Nma1loemxLX09QczNiM0dlaG5YbFlhZURRSGFEekdRaVJEWG4yMC1XcWZoZHJERE42RnowYXhMcnE5aHFFVWVORm9DVE9kdnBhTFhqWXdMY0R6NUhfZDQ5ZlFUdW5sS20yd1c3QUZaOFhn?oc=5"
+    },
+    {
+     "titulo": "Petrobras (PETR4) pode pagar 14% em dividendos em 2027, projeta Bank of America",
+     "fonte": "Investidor10",
+     "data": "2026-12-08T17:11:42+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdkwzcFQ0TkhxUVdmOHJVYm1Vc0MyNXNvR0FMeURtbEpMYjJwYnowZ2RUQm5mTkJjSk1Sb01MNjQ1bEdGcjhhNmQ3aHVCQ1lwZUhTeXRRT0p5bW41NkM3RnRKOFhrZlhKb2FKZXRpakFmek5WYzhGVU5tMmdobEtUUEpRSklDazd1Y2U1U3RGWUlxN2ltMlJHN2VQZXk3SGJTR0tnenROTjVFM2t1Ym5lY3N6SkFQUmdHdUdPM0VWY3Fwd9IBwgFBVV95cUxOdkwzcFQ0TkhxUVdmOHJVYm1Vc0MyNXNvR0FMeURtbEpMYjJwYnowZ2RUQm5mTkJjSk1Sb01MNjQ1bEdGcjhhNmQ3aHVCQ1lwZUhTeXRRT0p5bW41NkM3RnRKOFhrZlhKb2FKZXRpakFmek5WYzhGVU5tMmdobEtUUEpRSklDazd1Y2U1U3RGWUlxN2ltMlJHN2VQZXk3SGJTR0tnenROTjVFM2t1Ym5lY3N6SkFQUmdHdUdPM0VWY3Fwdw?oc=5"
+    },
+    {
      "titulo": "Petrobras (PETR4) avalia ao menos mais um poço novo na Foz do Amazonas",
      "fonte": "Investidor10",
      "data": "2026-12-08T12:27:07+00:00",
@@ -2274,30 +2298,6 @@
      "fonte": "Acionista.com.br",
      "data": "2026-12-08T11:50:56+00:00",
      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa0RockV5TEZWX0NLMVdnMHdtcnRzaW1YdjRSVk92blJLZ0wwU3RlcXB4Z1NPWmVZOWNUOV9TTmtSdkJ0Zk81OWc0ZFlZS1ZGc2w4dEI0cUg5ZFVzcVdVaHdNM3F1WjdobWJQQ1dpVjdjNlh4aG96V2o2ZEpEYkRuU3J5YkVUc1I2Q240?oc=5"
-    },
-    {
-     "titulo": "PETR4 lidera com 10 de 15 carteiras de dividendos",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-08T11:37:05+00:00",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOU0ZiX2dnYXp1UjFsNlh3aV9YMWdjRGx4ZEs2UmFMc1p4RG1tSXdtbXlId24xVFhyM0FsU0hHQlFvVTNGSWw3Ym92YXpFSVlZRnlhREJaVVJQZjRzQ3ZzaDJ6UjdmZVJ1a2NtT21VaktuejRkdFZESUloLWtPQmsybS1XYjZzN29JT2xTR3hXdk9aZWZkaEFnYzk3emI?oc=5"
-    },
-    {
-     "titulo": "Dividendos: Petrobras (PETR4), elétrica e shopping; as ações para lucrar em dezembro, segundo 15 analistas",
-     "fonte": "Money Times",
-     "data": "2026-12-08T11:14:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcUdhNm5hb2FxTVZJVnhla3ZqbXJDZktHME5oMDBpOXFNdXN1aVRyNWpWbVllbk0ydVpjM1otS0czbWVIUzFudzd5d1c0Q1BZVDVPcXlpOGV5aHBYa0k1eFRuYnhOLU1UVHUycnRBRS12SXd2aVh2UW1ZQ21uYktEVjZRSXFtRUpjaXplVzVOMk5GcVFQUnZyVlQyLXFDdmF6aWtPd2M4NXh0RDZjNnJ1NWlmSWY2LTdNNE5rMEEtQ2lYSHJ4UlFpcW1EMA?oc=5"
-    },
-    {
-     "titulo": "Petrobras (PETR4) x Vale (VALE3): como o segundo turno pode mudar o jogo das commodities",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-08T10:57:34+00:00",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVG1HOU9tMl9qdFJNMzVZdGI4czJpWWUtX0xSa0RoTjA3UFlNWUVWLTVlYWVaWlJxT0kxWFd0OHY5TlhaVEpTVGJjSnlRYW1IWlk3NGFRYWZIZXJDYVFhS09JZWRDelJLeC1qaDdWZmJjUDlJNVJNRzRlVXU1SVB1eTBwVm1Mb0k?oc=5"
-    },
-    {
-     "titulo": "Petrobras (PETR4) reduz preços e abre espaço para distribuidoras",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-08T09:43:34+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1VWXQxT09hYl9sX1lmM3lrYUMzVWxFa0NJOXBnNU1GVGNEZDFRTUJja1piU3dzVGYtNnZ2NzlCMEV3NVROd0lLbGN3?oc=5"
     }
    ],
    "proventos": [
@@ -2379,7 +2379,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 10.39,
+   "dy12m": 10.35,
    "proventos12m": 4.2022,
    "ultimoProvento": {
     "dataCom": "2026-12-07",
@@ -2392,9 +2392,9 @@
   "SNEL11": {
    "classe": "FII/Fiagro",
    "cnpj": "43741171000184",
-   "cotacao": 6.84,
-   "cotacaoEm": "2026-12-08T14:11:06+00:00",
-   "variacaoDia": -1.16,
+   "cotacao": 6.76,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -2.31,
    "nome": "Fundo De Investimento Imobiliario Suno Energias Limpas",
    "vpCota": 8.06636654193874,
    "vpData": "2026-10-01",
@@ -2455,6 +2455,12 @@
    ],
    "noticias": [
     {
+     "titulo": "SNEL11: fundo imobiliário de energia solar bate recorde de geração e negocia abaixo do valor patrimonial",
+     "fonte": "O Petróleo",
+     "data": "2026-12-08T20:26:18+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeXBjQWx0WVhHVEgyRXFjM2U3dVA1T3RpTUtTN21jQWlJSjh6WkRwbU1qYXNHSGlPcU54R0l0NXROQ0I5QVBXSUt4N0tacGlIZUdoTkJVWGFNX2pzX29mdzUtZ2g4OUNmQ0VIREg0RG5zWXNzYldmeGtXUm5pcURsQ1BOeWowVi1oVENvN09YNVI5aVVHT0RYbGotQzlMeVowT0ZoNlY4NnZDeWFXRk1PUWdCdlFMTFMyTlhqZjBQZHdZUURKMGQ3eg?oc=5"
+    },
+    {
      "titulo": "SNEL11 cai na Bolsa, paga R$ 0,10 por cota e enfrenta desafio bilionário em 2026",
      "fonte": "O Petróleo",
      "data": "2026-12-07T15:34:34+00:00",
@@ -2473,22 +2479,16 @@
      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1MV2NqSUxoMy1WQkNYQ1FLYjJmeU0yaU12VGhCU2gwaE93bnEtalhPUk0wazZONnRyamZ1WVdGeWFqYmpUTmJpWUxDcU1ERFZJRnF2c0NyVmtpMVNibkxTUWxncGJJMnZ0SWQ4ZV9ab2FpODhUNUNWcVl3?oc=5"
     },
     {
-     "titulo": "VGIP11 tem lucro de R$ 6,32 milhões e revela carteira bilionária",
+     "titulo": "GARE11, VGHF11: veja os 65 FIIs que pagam dividendos nesta semana",
      "fonte": "Fiis",
-     "data": "2026-12-06T20:57:17+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMUxUQ1F1bTlxNUVrcmtac0R3am5WTVk4YW8zV1pGaFA4YmZldV9nYjU0b2hTU2swVVJ2aFktVm51MXB3eDR3OEV5Um9uY0ZmdmM4MVJsTG9laEotUTFwOGl5ZTVwRER6UU1DclpHdlp0SGI4elNjdV9nMnlwZF8zOHhn?oc=5"
+     "data": "2026-12-07T11:37:07+00:00",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcnN3Q1dRbmdPUFBwZG5Pdm1rOGc1OFJrUzdfVlFxcEF0S3U0U3BYVnEydkVzSTlTX2FiRHRQb2o5QWR0YlF5WjJ2TkgyTmQ0RXo0c1l2bHFhclQxV1JoQ1U4RDVPTllZR1d6aGhEQ2QyT3lxdWdKVHV6clRtdnl5ZzAtTDJjOUk?oc=5"
     },
     {
-     "titulo": "FII mantém imóvel 100% ocupado, mas deixa de pagar proventos",
+     "titulo": "MXRF11, GARE11, BTLG11 e XPML11 são destaques do Bom Dia FIIs (7/12)",
      "fonte": "Fiis",
-     "data": "2026-12-06T18:43:04+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQR3FTRk8zWlRQZ1RLS0I3UXBOUW5JXzd1SmswUFVBRnBoeTd4cGV0aDhsaUpqOFA3SDZkYU8tUlNMcThmdy1YTGJsQkJxV0hSMEdnOU5yRHh2SFJfNHBRNUw1MGtzd29vcW5iODRrZTNTcDg1WGQ0VGpPX09xZmFtdWo1UTFSb29lbHRRR1R4TExVVXhRV0Nn?oc=5"
-    },
-    {
-     "titulo": "IFIX sobe 0,22%, mas encerra a semana com queda de 1,99%",
-     "fonte": "Fiis",
-     "data": "2026-12-04T21:45:54+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KckNTejVxNmQ2T2stTXEtVVQ1NzhmQjNLMEo2MEhxMVpmd1YzYzZ4azNQaDdIOW1kRm1LQTQzYTk5OWQzaVpYdTN2Wl9IYzlCRmc5OENtN1VOU0pzallyU1VB?oc=5"
+     "data": "2026-12-07T10:33:05+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1YS3dCNWE1UmE3a1FycndkQ2JIeEJQNzRCeDFlVXVXdFA4Sy1peGt1Zjd3QlZSV19vUG1COTYtbW9vZ0pOdFBtcmstMUJ3dU4tQUFIeHBnMndUOWVTVmc?oc=5"
     }
    ],
    "proventos": [
@@ -2577,7 +2577,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 17.54,
+   "dy12m": 17.75,
    "proventos12m": 1.2,
    "ultimoProvento": {
     "dataCom": "2026-11-13",
@@ -2586,13 +2586,13 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.848
+   "pvp": 0.838
   },
   "TAEE11": {
    "classe": "Ação",
-   "cotacao": 38.63,
-   "cotacaoEm": "2026-12-08T14:11:10+00:00",
-   "variacaoDia": -0.67,
+   "cotacao": 38.6,
+   "cotacaoEm": "2026-12-08T21:04:00+00:00",
+   "variacaoDia": -0.75,
    "nome": "Transmissora Aliança de Energia Elétrica S.A.",
    "documentos": [
     {
@@ -2628,6 +2628,12 @@
    ],
    "noticias": [
     {
+     "titulo": "AXIA Energia (AXIA3) aprova nova taxa teto da 15ª emissão de debêntures",
+     "fonte": "Suno - Investimentos Inteligentes",
+     "data": "2026-12-08T13:00:15+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPc3U2WURGenZ1U3B4NEVkR2tHR1Z1M2VybFl3enVYNlRSTkFTZ2FUcHcxY3hKMGd6MUJmWEQ0a3FoZlVqLTNFbWxUZjg2cDAwTkFId1lvTmFJd0JCcDJlS0J5c1hXM0lpY25Ed2dDQjhZSkxLVWt6NTNfeXZWeC1icGJWOFdqUFFEZ1BoRNIBjAFBVV95cUxPc3U2WURGenZ1U3B4NEVkR2tHR1Z1M2VybFl3enVYNlRSTkFTZ2FUcHcxY3hKMGd6MUJmWEQ0a3FoZlVqLTNFbWxUZjg2cDAwTkFId1lvTmFJd0JCcDJlS0J5c1hXM0lpY25Ed2dDQjhZSkxLVWt6NTNfeXZWeC1icGJWOFdqUFFEZ1BoRA?oc=5"
+    },
+    {
      "titulo": "Taesa marca novo pagamento para 27/01/2027",
      "fonte": "SpaceMoney",
      "data": "2026-12-07T20:08:00+00:00",
@@ -2646,22 +2652,16 @@
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAzVFpnaEZJVDJLcTliN2lhZlM0TWoyVVQzWHVqMHgzWXhOZjlFSmN0WVljQUszNUxOajExZS1MOE1hMHZxdlV5SUlkNjk2aVRic3poX09iYXRya21vV3lkRzRJQzhGQVpHa2RlWGVxNHFwa1VCOHfSAXtBVV95cUxNWXJBT2h3eG1IMlk4WnduVTlIWDhsXzFKNlJ0dkZqTDltNHVQY0VyTXk4RndIODlvcEVUQ1p4bG5HTEdyMDdJSm8xZXpqaVpmVWhiVDd3My1wQjRiaXNXeHBva0s1WWU5ZV9RdkVwd2hpR1FrdW5PLTlNQ00?oc=5"
     },
     {
+     "titulo": "BMFBOVESPA:TAEE11 Imagem do gráfico por Nico_holder14",
+     "fonte": "TradingView",
+     "data": "2026-12-07T19:22:53+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0VVA3aUJiRjVfaXNfZmM5cU56ME1ESDNHc1NJSnFFVXRPa1plejBLT0Mxd2dZRFZWbDJRQm9NQ3RhMk81emo2eFltLVJKeFU?oc=5"
+    },
+    {
      "titulo": "Taesa anuncia entrada em operação comercial total do reforço da EATE",
      "fonte": "Finance News",
      "data": "2026-12-04T12:38:05+00:00",
      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZHZoWG9MaThBMmZNdnpZT1dzaUExMW5HVFlPVXNZMUJLanZCWnVTVDNCcGdrM3RrdGc0UkZPb3RVNnJlcGM0aFIxd3hKMHhBckVvRmhIWndzMjJwWU9XNXhNaXlGX0RZajR5T3d0dW90STRXLUQtWHhoaGk5bGlURWxXdEcyb0RodkVjcG55QXllUHJ4UXJURTRJM1RKSXJRMzNXS2w3SQ?oc=5"
-    },
-    {
-     "titulo": "Taesa (TAEE11) conclui reforços na EATE e soma RAP de R$ 48,9 mi",
-     "fonte": "Visno Invest",
-     "data": "2026-12-04T11:55:25+00:00",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcDV0a0habnJPVG5WZXBFN1ZOaHdiVWR3S25tcERNTHJ4S3hxQ2lFVmxSS0FuTEFpVHNCWWRjVU8wM2lPYVcxV0hpU1BRdlJFR2J5TVItaGR5dF9xZ0xkejNSMHNRUDZYaUdvZzFCdnJlM0ZDa1NQczBDank1anU1cjRCdzNlMlNwU1ZzYlI4Und3QjlFYlJyQmpwUzJuUE0?oc=5"
-    },
-    {
-     "titulo": "Equatorial anuncia novo JCP de R$ 167,7 milhões",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-03T22:32:10+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmlfMjhiUnlsZk13R0NkeHpYY2dWMVBjaDJVRWJ1eHRyYWw2UGcwVWdteFFzbXpNUFNHU1ZvQnVWTFNVRVAzRjN3bnIzV1BiQlRxNXQ0cjdZRmdLTkR5TDBiekhYTjZ6a1VpVk1QdjZFT0NTZmFDYmx1WmJ2Y1ZZZWR3NFVtYXBWWlI5emllMXI3WUZhaEFkVA?oc=5"
     }
    ],
    "proventos": [
@@ -2706,9 +2706,9 @@
   },
   "VALE3": {
    "classe": "Ação",
-   "cotacao": 58.4,
-   "cotacaoEm": "2026-12-08T14:11:02+00:00",
-   "variacaoDia": 0.15,
+   "cotacao": 58.6,
+   "cotacaoEm": "2026-12-08T21:05:47+00:00",
+   "variacaoDia": 0.5,
    "nome": "Vale S.A.",
    "documentos": [
     {
@@ -2750,7 +2750,25 @@
    ],
    "noticias": [
     {
-     "titulo": "VALE3: Vale apresenta estratégia de dois motores de crescimento",
+     "titulo": "IBOV, WINZ26, WDOF27, PETR4, VALE3 e mais. Bco Brasil (BBAS3) +7,45%",
+     "fonte": "Investing.com Brasil - Finanças, Câmbio e Investimentos",
+     "data": "2026-12-08T22:12:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbUpXXzIyU05jaTUtdjA3QjBHcDgwX0FxRkxCN1lRUEVBc2tRelNvWUQ5RThMWkE0VHd1TzIxbktGMTZnN3hoWERHNE0wSXJrWEdLeWJMVEhvcENrVC1OTnNqUmRjQjdmSWYzcmJueHZreFdrdmFJTUxWcnFuOUQyc3B3QzNuelAwSktJb3BQNFNkdDVmTTRMM3RKWEVWaVVPd2hvXw?oc=5"
+    },
+    {
+     "titulo": "VALE3: cobre mira 1 milhão de t e muda a tese",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-08T14:33:31+00:00",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOLS1zc3MxNUVlZDNaYlk5Tm1seENXMnN3UmZvQVJwTDNVcUxHOXU0S1ZEYWY3UnBfUkZDNG5pWFdDRGdLQUkyNG9kZ3BuQnhaeHk3WVRSWnk0SHFvRGZPNU1xQklXRG9YeTJTWGJKWXQ3YjU2Um1Zb0RVdXpJckRTNVkyOHV2VmM0Q0tzSmFTQndGTFJFUXc?oc=5"
+    },
+    {
+     "titulo": "Vale (VALE3): Apresenta estratégia com foco em cobre e minério de ferro",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-08T14:19:18+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWWJtMGtCT0VqcVRHY2s4TFJJb21XbzBOc3pXRUk5S0pRQjhFQm9OUmJKWEw5aHZSeWI0QW8xcVF2ZVBNNUNVSDl1dDk4QU1yQy1KR1A3aUVIRlY0NDRzWnR2NmJmeEJhRFRHdlRvbWFRb2ZtVGZJVjJuNVdDSC1GVnQwYzhmc3lCbjhrbVRhVW5NLVlKTjRNTVZn?oc=5"
+    },
+    {
+     "titulo": "Vale (VALE3) apresenta estratégia de dois motores de crescimento",
      "fonte": "Suno - Investimentos Inteligentes",
      "data": "2026-12-08T14:00:19+00:00",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQ0g4cEhqRjAyRXFJOTRYb3dHR0VBQUdPbXRiZ19ic28wN0J4UkpxZlJIUjhsbnZ5ckNZekdYa1F6SW9HVGJBakxlUFFXbTBNZEdjWkM3ZVhPaXpaaENRQ2ZrQlpuZDI4TVZReldrWWNpYVgwTjA5TF9OUmExcmNlWVdDZUFaOFhNbUMxetIBkgFBVV95cUxOZWJ6TzY1WUphNnRCWDJ1UVB4cmtoZ3lPdkJoZDBGc1hxTkViSHMwanU3dUlSSEQzUUpzU2NWbW51aUs2SGJmY1UxUGtCSXZpY05kbUZnX3R2eGJIakVLWTYzSjFudnJqd2dXNDFQc2VpdmJ0RVZXcnJsWmp5dXJQVmtxa2lUbG5UcXd4WmZCc2FPZw?oc=5"
@@ -2762,28 +2780,10 @@
      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQcl8wSzBBOVpOeUlpRXBKc252M0xoZE11VlZLUXpkUlp3ZDVWU0p5R3ZvSXBoZHd6RjNFd0E0b1pQbW9aSW1BWDkyRGFUVDZJVmZhOEcwNVZobm93S3N2MElSSy1mUUdXZ0NOUkVHWlBEYlVxLXlJRmJPM25mSWx1S0RNd3l1ajAxQ0c3alZsNTFYdk10dXB1R0oxdzYzQkFmNWhScjZ0RkZmRTRVMDJPSlVSUGFKbFdRZTRIQm5PM1l1UVNBalMwQ0dSeXdZSDlNeVdrN0J5RWxrZF9DaTlWTElqNWxzb3gz0gHuAUFVX3lxTE9LS09vY0VnRTdDczVoaWIxVFV3VHBCNjZWUU02SXRIcHZzNTBUM3VULUptbEUtcUlwOTNnY3lWNVpMS0N6SGt0MnhWbTkweE9UVVJYOU9zQ2d5MWFlRWJ0Z0JQOTQzejF2ZFhUbTFPSU14amdRSXExVklhaW1TWDlqdk12Z21qMk9sdHBfV1k0ZzIzMWdUOWJJTWY4b0FjZ0l2VHNPQzhLUW1zc25ZTVppMDdfbUxVQ0VPb0s2MXU4Rm5GUnItUFVtcmNJZy12b3ZPeXV6eWpVVTg4Wl9oX08wWnRuYlZuVUZHczctd2c?oc=5"
     },
     {
-     "titulo": "VALE3: este metal pode ser o verdadeiro diferencial da ação",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-08T11:43:21+00:00",
-     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQlQtaHMzbzJUb3ZSdjRDeUdvT3RDUE5sZklGRWhFVUlzQWhSN0ZnQ2NGUkVXMlJDZmdkeWZZS1NKSWxVLVRfOGVtUC1jcDBzXzduNHJsdUhDcXhuc2pmalJFbGRTSjZ1bU1BWG92c3lsUEtRRDNwR0h5Zkd4M0xWTUNGemlHNFE1d29ZWA?oc=5"
-    },
-    {
      "titulo": "Vale (VALE3) apresenta projeções positivas, mas bancos fazem alerta aos investidores",
      "fonte": "Acionista.com.br",
      "data": "2026-12-08T11:17:13+00:00",
      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9sbnFsakNYX3ZpTG1DSW4yMzJqaUpoZGNydWFtZS1RSC1LQmVxUUYxTGdSZWhaUUlwd0Z2aW9OczctQmxvOFl3cXI2RmhHY3hJVmw4QjN5N18?oc=5"
-    },
-    {
-     "titulo": "Petrobras (PETR4) x Vale (VALE3): como o segundo turno pode mudar o jogo das commodities",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-08T10:57:34+00:00",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVG1HOU9tMl9qdFJNMzVZdGI4czJpWWUtX0xSa0RoTjA3UFlNWUVWLTVlYWVaWlJxT0kxWFd0OHY5TlhaVEpTVGJjSnlRYW1IWlk3NGFRYWZIZXJDYVFhS09JZWRDelJLeC1qaDdWZmJjUDlJNVJNRzRlVXU1SVB1eTBwVm1Mb0k?oc=5"
-    },
-    {
-     "titulo": "Por que Vale (VALE3) está protegida enquanto CSN Mineração (CMIN3) sofre?",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-08T10:07:09+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUE5zZ1p4RFRwMTNVU1ctdmh5RWVpbWxJZGw4dEZHX0l2NmczSXBJa3BTaW5nX3liTDZRNHU4a1JLWF9ER3FyeURQc3pfVGZLSG5BYVRiX2ZHRUs5YmY4Sm9wVUJVUDg0VVRDOUk1ZWdHRXNMSXBhTDRKLVpFOUVxMHZDdnQ2dm82R2s2anJXZDdNbG1VemQwNHB3?oc=5"
     }
    ],
    "proventos": [
@@ -2823,7 +2823,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 9.61,
+   "dy12m": 9.58,
    "proventos12m": 5.6125,
    "ultimoProvento": {
     "dataCom": "2026-08-11",
@@ -2837,45 +2837,45 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-08T14:26:02.020017+00:00",
-   "sucesso": "2026-12-08T14:26:02.020017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-08T14:26:02.020017+00:00",
-   "sucesso": "2026-12-08T14:26:02.020017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
    "ok": true,
-   "tentativa": "2026-12-08T02:58:41.338017+00:00",
-   "sucesso": "2026-12-08T02:58:41.338017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": "6 fundos"
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-08T14:26:02.020017+00:00",
-   "sucesso": "2026-12-08T14:26:02.020017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
    "ok": true,
-   "tentativa": "2026-12-08T02:58:41.338017+00:00",
-   "sucesso": "2026-12-08T02:58:41.338017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": ""
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-08T14:26:02.020017+00:00",
-   "sucesso": "2026-12-08T14:26:02.020017+00:00",
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
    "ok": true,
-   "tentativa": "2026-12-08T02:58:41.338017+00:00",
-   "sucesso": "2026-12-08T02:58:41.338017+00:00",
-   "detalhe": "2026-12-04"
+   "tentativa": "2026-12-09T00:06:17.412550+00:00",
+   "sucesso": "2026-12-09T00:06:17.412550+00:00",
+   "detalhe": "2026-12-07"
   }
  },
  "log": []
