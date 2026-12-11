@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-11T06:36:24.718234+00:00",
+ "geradoEm": "2026-12-11T08:04:43.495863+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -525,12 +525,6 @@
    ],
    "noticias": [
     {
-     "titulo": "VALE3 sob pressão, PETR4 avança na exploração e BBAS3 enfrenta novo desafio bilionário",
-     "fonte": "O Petróleo",
-     "data": "2026-12-11T01:41:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOLV91OWVQejN1SWw4QUJleHl2aHFRWlQySjMtTnFhTFhTOWZpa1VKZmhwR192MHROMmZuUVA3SlVVdHl0UEhLRy01Vi1uOGR3TFNxZHZxSkRHZFBXNnE2cGRVV0FobFRPX0xMdHdEWEJhRktzcWlWcGF1SGF2V3lldzY2NGt6V0REQXA2RERWMkFNUG5jRjBOYld6MHdvWE1kdm1fclM2cEpTWDIzZVNZMg?oc=5"
-    },
-    {
      "titulo": "Banco do Brasil (BBAS3) diz que não recebeu aviso sobre troca de presidente",
      "fonte": "Visno Invest",
      "data": "2026-12-10T23:34:21+00:00",
@@ -559,6 +553,12 @@
      "fonte": "Money Times",
      "data": "2026-12-10T21:49:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPWUI0M3ZsZWNUbWVObFVyR1RZT3J1Ymp6T2J5bXdkbHgzc0I5anNseGFHd1hVUjlJQVl5RldYZjJNbDBUNXMxMWVvVVdrTEtYYmhtV1RvaDQxQ09teGNEbThpbzlldXdiejB3T2xlUVdQUF9ma3dZbjFPZVlmY1phaDVIMUsycEFBV0locm9YUUUya2lNS2ZRQklTajhxUERoMW9Jc2RmSU55YVNadWdJajFlNHcyUGtLZGU3ODc2aGU4dDJmdnZJdlNSRXBfRGM0T0VXUHBkODRvLU5EN3c?oc=5"
+    },
+    {
+     "titulo": "BBAS3: queda não é mais o problema, este é o verdadeiro perigo",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-10T19:56:32+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRzZXMWFaV1RGZ2lOZmk4VlIyQ1NYZXk4dnpnUnpKUDZGZmVUQWlBUFg1QTZ1S2FTblV2ckpndnJ5d0ctN19USElXeGxhNXVwVTdTeG9PNUJxVzMyY2lwbEE2czk0V3dfV2N6SG1DU2hVVVFhNzJPWXlwR2N1dXJBYjg5dFZIaWFYYWtlcndNbw?oc=5"
     }
    ],
    "proventos": [
@@ -635,12 +635,6 @@
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbDF2SW43VllZd09Dd3JOc1FxWWt3MGYzZjk3elBzemVYLUtRSDlEcEF1bzNOZmpBTXNBNnRzSUU2eFZPMjQ1dW04OVFzdjBYNjA4Unhxa2NYQUt0aFZCTS02am5RczlJZkVKVkx1b0owbnBITDBrQ0JONGJ3WGdRaNIBhgFBVV95cUxNdHdEZU8zamY2QUhhR0VDZ3h3UGVyRnFkWjhlWTd5NEljeXRhV3V6U1cyaWZ6V0wtVGNVMkJBY1hhc2VhazZUSndLeHFwaDdTVm1hemJ3ME5BRmlhS3VSUTZ2QXljZ2JmRU9LczNLeGZiaXhjaUhzSEVzcklURHdxR3dmbDlDZw?oc=5"
     },
     {
-     "titulo": "BBDC3: cotação hoje, dividendos e indicadores do Banco Bradesco",
-     "fonte": "Visno Invest",
-     "data": "2026-12-04T08:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5HbzlvOWVuRHZpMXdFbFBMX2lvVWNDcjgtbkdRS3Vac0JkVlRmQnB1OE5aN01oSXhSckFid2xueXFIc1VVdExXd0xFbmFEYmEt?oc=5"
-    },
-    {
      "titulo": "Equatorial anuncia novo JCP de R$ 167,7 milhões",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-03T22:32:10+00:00",
@@ -657,6 +651,12 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-03T13:21:20+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOVFMVjdQdkw1cGFnU1R5bDFmWGVNNzl2SWJhUnlRMjNReDZ1blQxRW9JWmdrZm1YVG91bWUtcUE0Mlc3U3RQRW5JdzJySkc2UVdCQmVvTThmQlVTdHdSTnR1SjlrRHZhRS1qREF0VTVLdHlLbWFiU3NmYjAyUnZHX3NkVUlKMXhRZEtYc29SWQ?oc=5"
+    },
+    {
+     "titulo": "Itaúsa (ITSA4) ou Bradesco (BBDC3)? O indicador que pode fazer a diferença na sua carteira",
+     "fonte": "O Petróleo",
+     "data": "2026-12-03T03:28:58+00:00",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGY2TWRzWGdhY2wyWUoxVHY2UWpIRVNsTE11MTYwQU5sUXZYakFqcTZsakVoakZTSU9jTXRjNy01amV5NXRhVklQeUMzRUdEemV5cTdacGZGVkljT05US0U3X1VuZ0R6QjVlT0pUa0pZNlF2TkN0Z0s1ejh0OFl1MG5nTWc5SlR2QUtyeHhXWWFJZHhsQlpkNXRTTnBYTzByWm1xOHhwSzludmtWcWtFbA?oc=5"
     }
    ],
    "proventos": [
@@ -2471,12 +2471,6 @@
      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oaFh6XzNwSTlLcl82akY0dTR4T05Fd1VxQ240REJfS19lRUR5Nl90SGRJeW1sN2FRbVp1UXg2clE3NjFObkN4dWxQbkpXS1hDN0stRU9VMnNjdnBDVUdzZm9B?oc=5"
     },
     {
-     "titulo": "Fundos da Suno Asset chegam a 500 mil cotistas e patrimônio sob gestão supera R$ 6 bilhões",
-     "fonte": "Fiis",
-     "data": "2026-12-09T20:50:58+00:00",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMjlEV2h0akx1TnB6eEF4aDJzQVJ0eXBzMDFYWUhvU1hXb0JLMEdRaVhaMTJqX3AyZ2U4amVTQktTNmVadTNqdDc5UWxrZUVxQ0JLanhHSUZ0eGw1Qng3SDFMaklsQ0VrakJ3ZFVEU2N4NnpvS2lWNjRFSjhnVmhTdWxwdWdCWlh5bldKcmxVb3RhcWx5OXhkQlpUVzA5dnV2Vk1Rdw?oc=5"
-    },
-    {
      "titulo": "Complexo renovável na Bahia sinaliza novo desafio do setor; SNEL11 investe no estado",
      "fonte": "Fiis",
      "data": "2026-12-09T18:13:13+00:00",
@@ -2499,6 +2493,12 @@
      "fonte": "Fiis",
      "data": "2026-12-08T15:15:07+00:00",
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbE0wVnNEM1E0cW5BX0YtSUFyNU5HNzNNcklhVldNQ0RfSVpqajZDTlVRY2F3cEJqczF4SWFHVmpsRE4wS1R0TndCX3RiODB2dm13ZThGYlZHWTh2VjE3OGVFU0xiSjRrc0RhQmRSVUltVmZQY0tjTFZzU012UEx2Tw?oc=5"
+    },
+    {
+     "titulo": "SNEL11 cai na Bolsa, paga R$ 0,10 por cota e enfrenta desafio bilionário em 2026",
+     "fonte": "O Petróleo",
+     "data": "2026-12-07T15:34:34+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOY19yQzBoMnJRSkN4STF6ZmlJNEx5OXVuR0tVY0FsWE5vSXZOWVRhT1JOQWVfdGdzWUZpMUlya0Q5LXE5ZW1qYkZLRFFtVVhmR3RnYWQ2VGZPc1dqUGw1TG84SktVTEpQUkJ0QjJOcG9GZzBBVDRKOERxRUMwUHpPYjBWcXVuMnpORmoxbVhhaTQ2S2NnUHBPSWZGdHBnblFQLWJ1TFhn?oc=5"
     }
    ],
    "proventos": [
@@ -2668,10 +2668,10 @@
      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0VVA3aUJiRjVfaXNfZmM5cU56ME1ESDNHc1NJSnFFVXRPa1plejBLT0Mxd2dZRFZWbDJRQm9NQ3RhMk81emo2eFltLVJKeFU?oc=5"
     },
     {
-     "titulo": "Taesa anuncia entrada em operação comercial total do reforço da EATE",
-     "fonte": "Finance News",
-     "data": "2026-12-04T12:38:05+00:00",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZHZoWG9MaThBMmZNdnpZT1dzaUExMW5HVFlPVXNZMUJLanZCWnVTVDNCcGdrM3RrdGc0UkZPb3RVNnJlcGM0aFIxd3hKMHhBckVvRmhIWndzMjJwWU9XNXhNaXlGX0RZajR5T3d0dW90STRXLUQtWHhoaGk5bGlURWxXdEcyb0RodkVjcG55QXllUHJ4UXJURTRJM1RKSXJRMzNXS2w3SQ?oc=5"
+     "titulo": "TAEE11 vale a pena? O que o lucro de R$ 364 mi e a dívida a 4,7x mudam na tese",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-06T10:45:35+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYUpDRFZNZGw1Tk43SGJCUGVqQkxNMjkwaXFWNEVSTTQ2RGJTZ1lCSjA5NlhqenBNWVFhLThUaUNFU2VTaXI2T1Z0NVU1bEdXT2YzSGdnbXJjcW1vMjBpZEVJdUk0TDhNY21YTkI1Y2dDMEZSOUtxQ2xCemRkVWxfUmI5aFNwdVFyOEo3Rkk5RHk0cDFNSEQ1V25tdC1wMVRYZEpEeFRRLWcxNFA0VndveG4xbkVRYk1tR3VzQy1PdjQ?oc=5"
     }
    ],
    "proventos": [
@@ -2847,14 +2847,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-11T06:36:24.718234+00:00",
-   "sucesso": "2026-12-11T06:36:24.718234+00:00",
+   "tentativa": "2026-12-11T08:04:43.495863+00:00",
+   "sucesso": "2026-12-11T08:04:43.495863+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-11T06:36:24.718234+00:00",
-   "sucesso": "2026-12-11T06:36:24.718234+00:00",
+   "tentativa": "2026-12-11T08:04:43.495863+00:00",
+   "sucesso": "2026-12-11T08:04:43.495863+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2865,8 +2865,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-11T06:36:24.718234+00:00",
-   "sucesso": "2026-12-11T06:36:24.718234+00:00",
+   "tentativa": "2026-12-11T08:04:43.495863+00:00",
+   "sucesso": "2026-12-11T08:04:43.495863+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2877,8 +2877,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-11T06:36:24.718234+00:00",
-   "sucesso": "2026-12-11T06:36:24.718234+00:00",
+   "tentativa": "2026-12-11T08:04:43.495863+00:00",
+   "sucesso": "2026-12-11T08:04:43.495863+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
