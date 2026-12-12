@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-12T06:33:36.108330+00:00",
+ "geradoEm": "2026-12-12T08:13:38.051797+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -623,12 +623,6 @@
    ],
    "noticias": [
     {
-     "titulo": "BBDC4: Bradesco retifica formação de Trabuco na CVM",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-07T17:17:28+00:00",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQejdXT19tamw0cTZwUnJyMEhPR1JXQ3AtLU94UE43RS1NOUMxaFgtbGtHRWVDaTktSEF4cXNiRDBtNWI1Skp2OEVqU0NZVGhZVENmcm1XZHh3eFJ5aWczbHdtTzZZNVZGNWxBelRVd0R3a1lxcXpXS1kydVVUQkh5YzJOT2RCNUltM1I2SGJTV0tyUEhZNE81NktZbG1vZw?oc=5"
-    },
-    {
      "titulo": "BBDC4: Bradesco esclarece formação acadêmica de Trabuco",
      "fonte": "Suno - Investimentos Inteligentes",
      "data": "2026-12-07T17:00:20+00:00",
@@ -657,6 +651,12 @@
      "fonte": "O Petróleo",
      "data": "2026-12-03T03:28:58+00:00",
      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGY2TWRzWGdhY2wyWUoxVHY2UWpIRVNsTE11MTYwQU5sUXZYakFqcTZsakVoakZTSU9jTXRjNy01amV5NXRhVklQeUMzRUdEemV5cTdacGZGVkljT05US0U3X1VuZ0R6QjVlT0pUa0pZNlF2TkN0Z0s1ejh0OFl1MG5nTWc5SlR2QUtyeHhXWWFJZHhsQlpkNXRTTnBYTzByWm1xOHhwSzludmtWcWtFbA?oc=5"
+    },
+    {
+     "titulo": "Fato relevante Maestro Locadora: a renegociação dos CRAs em curso",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-02T22:02:29+00:00",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcFFnMW8tdnJURk5SVGxjcFlqakZ2bHFTUTVtN2hwN1BFUjl0M1RxOTZEQUhkeXBTd0VHeVJraWUwSlVaOF8zYnc3M1hXUGpEa0J4R0g4emtWczhPU2xmdGJ0STRhTTRLR2RZRlRKVGRXbi1ZRjBKdlAtOU9haFM3Y0NBeFFQS1dOc3V4SEdZRTY3bjNsQ1dhczJ2WUhnN1F6cTd1emI1Zm51QVhZQkloag?oc=5"
     }
    ],
    "proventos": [
@@ -963,12 +963,6 @@
      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNODJISlhnZ2dXcUg1WTFyb1hzX2ViaVFhNHdUQm1iODNZb1lPT3JEeXVybUdNbXZqN0M1aEhUaGZQUGFXbzFWZkpqOHpKUFJELWw2eThNRVA0bzBiSnd1empraFBVM193X29GYzdkbVhXd1ZTbmJ1YmpyQ1hZX2xLU1dLU2lsUEg1aFVYd2gzbWRWaUk?oc=5"
     },
     {
-     "titulo": "Como escolher os melhores FIIs para investir em 2026",
-     "fonte": "Nord Investimentos",
-     "data": "2026-12-10T00:24:14+00:00",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4zTThjNjhvMkxqaEVCNS1JaDdQOHBvaHpWbFdWZXJuUGlDOFptYlVIeG5BTndaOFZaN01kMV90SHgzZ3ZmUExXUTVzczc1WjRXSmtIc1ZKNkJVWFZVTEJiLWRzLVlIY2hDUUlqOG12UjVQSGhz0gF6QVVfeXFMTTllQzM1UnNvTFZpaFNRTjFJUGpvWWhZQm9NVjdxSTFjeUFvU0pGZ1JTd0pKQ1pUQ1Jzb0U0aC13ZlpfSjIwQnA5cGhockx4VXV4a1B2M2o2SHR0cGQtQThtUU9vSHhxd1Myb25GMThzekdNS1h4OHViZVE?oc=5"
-    },
-    {
      "titulo": "Carteira de FIIs do BTG tem DY de 14,1%; veja os 15 fundos recomendados",
      "fonte": "melhorinvestimento.net",
      "data": "2026-12-09T17:32:33+00:00",
@@ -979,6 +973,12 @@
      "fonte": "Portal UAI",
      "data": "2026-12-09T15:04:32+00:00",
      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZTZnX1h1Znl1ZC04ejJjUmdJN2djblJpT2FsM0xETlFjN3hYT3J6Q2g3SDVERU1GQkU4OXV4VWh5RFBCNW5JSFFlSlF5aWtCbmpzNUdOdTF6Tmg1c19XbjljOTdCcVYwVHdJYjhUWDRBN2VnYk1uaHRnNWNXdmRDcTdTYXU?oc=5"
+    },
+    {
+     "titulo": "FIIs do BTG: rendimento de 14,2% e cota em queda",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-09T14:33:02+00:00",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMnJqRkE4X2JOaGhaRWNNdVp0RkpmaEhqWEh1WW0wZ2FiTjFMcFFVYU5RZkhwdGhWNEY5YlBxc05HU2RyaWZXSjNtc3BxRVRBeG1mQWxUWExNYnpydTQybE9CYkNuZlZaMUtBc2l3eVBYRERMa2Q5QXc5a0tPdnM2Y3loYWxva2xmMXdxUXB1ZEtqUFRzRWRN?oc=5"
     }
    ],
    "proventos": [
@@ -2253,6 +2253,12 @@
    ],
    "noticias": [
     {
+     "titulo": "PETR4: queda não é o problema, verdadeiro perigo é outro",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-12T06:22:19+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11UmJraWdOSF84RUpaN1l2dHMxaHh0TXhGRnlfRlc5eTVKN2R0Y1h4VUJwbzVpSXloMVB2Z1FPTWN2cl9FRFk4M29n?oc=5"
+    },
+    {
      "titulo": "PETR4: comprar agora ou esperar uma queda?",
      "fonte": "Acionista.com.br",
      "data": "2026-12-12T02:35:25+00:00",
@@ -2277,16 +2283,10 @@
      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOcDhXbzhnek9PM3lGakVhUTBlQ1J2R2VJdkhPQXBqZjFZZXg2dWg4ZnZsWHFEZlRwSUY5ZFV3NHo5WXNiZzhWSWthR3NBWEhjNkxYSTJEbHlrejB1MHZvZmIwcmNaWlN5UUJoQjV1V2pLWFhMQW4tamxZczQtRXVuSDFJbm1oWHNlOW440gGQAUFVX3lxTE5LSmduZ3ZWampkUkRCVFhiNjNDQ3VtWEtVbXBVb1p6SFdLeDZYc0ZGemtqZjNfejNURENtS2NUN1lhdGxBUVIxQ0hMblhkckpLMTMtakJMeldzbk5rdzdpNXluRXRCb2JNSVo1NzV2XzVpOExyOFlaYUV4cXdReUU0aEVrTUNoSE43QWtINEZlQQ?oc=5"
     },
     {
-     "titulo": "Dividendos: Tem Petrobras (PETR4), Vale (VALE3) e Itaú (ITUB4) na carteira? Estratégia busca ‘turbinar’ proventos",
-     "fonte": "Empiricus",
-     "data": "2026-12-11T18:40:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRlRrekRmTEwxejYxNEJFM29kajU2dTlpMGRESnRLV29HRDJRUWJiWWNNNW54aks5WmEtMjFncWhSUEJPRVdvRkVoVVpnWlF0UGRCUkYzVGJMNDNVaTFZX2piUmlZNGh0STV2UDl1VzNadE1mVjA5MzM0V3ItbDJjSUE0ZlJPeHpEdENydUdzaEJSUGRCWVNLeXAtSzhyVXZjeGNlNGpkM1NTRjBFLXJXZmxvMHlpTzQ2ZUJmX0FzazA5ZFluN19ZcVZzdjdRTlJtMkl3Qmc0MkIyaFNpVW1ibUdSLUc3b3gyYlkwNkxWcFNpNjYwUEJJ?oc=5"
-    },
-    {
-     "titulo": "Petrobras despenca na Bolsa: PETR4 pode voltar aos R$ 36 com queda do petróleo?",
-     "fonte": "O Petróleo",
-     "data": "2026-12-11T16:45:16+00:00",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPejFLQ1dqVTFOX3p2bWpRNXY4TXRLT0RvWmFRUnBaREhpM0JyeS1uVmdlZWVqakM1UWV0M0E4MmZGWUZyaGllMkhLZzBjZy1HbFZOZ3hGSllYTTNIc0hoaHBLTlREaFlwODFWTXpaSVd0TFhTajhWZHAyMVlIMTVLTVdfRWZ3VlNQX2luWEpYWU94bEIzdHJEQ214WXZvcDR3dlRiMw?oc=5"
+     "titulo": "Ibovespa fecha aos 165 mil pontos e cai 3% na semana com Petrobras",
+     "fonte": "ADVFN",
+     "data": "2026-12-11T21:46:18+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9qWURwMGJaOGRxWEhVYUU5eGV5UzZsU29NZV9lVW9ONlYzZDZ6cHpaWFRkbHYyZ01XYWFzMkh2UlhJN3Z4ZWZ3UHYyVHcwOTEtN3hycXRHYlZkT005M1k4cVdJdXZmWWV4VEE?oc=5"
     }
    ],
    "proventos": [
@@ -2650,22 +2650,22 @@
      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA0VVA3aUJiRjVfaXNfZmM5cU56ME1ESDNHc1NJSnFFVXRPa1plejBLT0Mxd2dZRFZWbDJRQm9NQ3RhMk81emo2eFltLVJKeFU?oc=5"
     },
     {
-     "titulo": "Taesa anuncia entrada em operação comercial total do reforço da EATE",
-     "fonte": "Finance News",
-     "data": "2026-12-04T12:38:05+00:00",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZHZoWG9MaThBMmZNdnpZT1dzaUExMW5HVFlPVXNZMUJLanZCWnVTVDNCcGdrM3RrdGc0UkZPb3RVNnJlcGM0aFIxd3hKMHhBckVvRmhIWndzMjJwWU9XNXhNaXlGX0RZajR5T3d0dW90STRXLUQtWHhoaGk5bGlURWxXdEcyb0RodkVjcG55QXllUHJ4UXJURTRJM1RKSXJRMzNXS2w3SQ?oc=5"
+     "titulo": "Equatorial anuncia novo JCP de R$ 167,7 milhões",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-03T22:32:10+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmlfMjhiUnlsZk13R0NkeHpYY2dWMVBjaDJVRWJ1eHRyYWw2UGcwVWdteFFzbXpNUFNHU1ZvQnVWTFNVRVAzRjN3bnIzV1BiQlRxNXQ0cjdZRmdLTkR5TDBiekhYTjZ6a1VpVk1QdjZFT0NTZmFDYmx1WmJ2Y1ZZZWR3NFVtYXBWWlI5emllMXI3WUZhaEFkVA?oc=5"
+    },
+    {
+     "titulo": "Suzano (SUZB3) aprova novo JCP",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-03T22:02:08+00:00",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVFhMYzhqN1h4U2UxMUhnM2pmU3BUelRCME05QlZINTdRUmFzVHJjeUhWSDhHZy14TFR2U1owY2J1WF9FMUJTOFZ2aWdlLXhEVTJLeHZxcHhqNWE2RmM1aUM3TWZ5VVI2Tm5DWTJrQUtmbHE3TXMtR2FmYVkyWjU1MA?oc=5"
     },
     {
      "titulo": "Adeus, Taesa (TAEE11) e Caixa Seguridade (CXSE3): Safra tira dupla da carteira de dividendos; veja quais entraram",
      "fonte": "Money Times",
      "data": "2026-12-03T17:14:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSVg0QldaUWk1b05JWUUzYTM4T0hFdmZUTFpNb2xkTzM3MnNWYlh0NjN3d3pqcm5vOVE3ckkyVXQtazFJS1VsVHEwRm1sSVdMQ3hfRGtST1k4MGdqTkFQQ041eVFjQk93M0UzbHV3S09FSk10U1ZvNlVhV29jZ1NOeTVobkwtZkpQSVhuTjA5SGxxWTRyanE0cUg1WWpfbTlBMmJFcG54SVNHUHYtdU9HaVQ4WTVsblVXWmREdC00UktCekY1TDJRSU9idU11TW5rb1VXRDJBaGhBZw?oc=5"
-    },
-    {
-     "titulo": "SUZB3: BlackRock fica com 4,979% da Suzano",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-03T13:21:20+00:00",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOVFMVjdQdkw1cGFnU1R5bDFmWGVNNzl2SWJhUnlRMjNReDZ1blQxRW9JWmdrZm1YVG91bWUtcUE0Mlc3U3RQRW5JdzJySkc2UVdCQmVvTThmQlVTdHdSTnR1SjlrRHZhRS1qREF0VTVLdHlLbWFiU3NmYjAyUnZHX3NkVUlKMXhRZEtYc29SWQ?oc=5"
     }
    ],
    "proventos": [
@@ -2841,14 +2841,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-12T06:33:36.108330+00:00",
-   "sucesso": "2026-12-12T06:33:36.108330+00:00",
+   "tentativa": "2026-12-12T08:13:38.051797+00:00",
+   "sucesso": "2026-12-12T08:13:38.051797+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-12T06:33:36.108330+00:00",
-   "sucesso": "2026-12-12T06:33:36.108330+00:00",
+   "tentativa": "2026-12-12T08:13:38.051797+00:00",
+   "sucesso": "2026-12-12T08:13:38.051797+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2859,8 +2859,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-12T06:33:36.108330+00:00",
-   "sucesso": "2026-12-12T06:33:36.108330+00:00",
+   "tentativa": "2026-12-12T08:13:38.051797+00:00",
+   "sucesso": "2026-12-12T08:13:38.051797+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2871,8 +2871,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-12T06:33:36.108330+00:00",
-   "sucesso": "2026-12-12T06:33:36.108330+00:00",
+   "tentativa": "2026-12-12T08:13:38.051797+00:00",
+   "sucesso": "2026-12-12T08:13:38.051797+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
