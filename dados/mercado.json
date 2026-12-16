@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-16T08:59:32.738877+00:00",
+ "geradoEm": "2026-12-16T10:18:30.489872+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -623,16 +623,16 @@
    ],
    "noticias": [
     {
-     "titulo": "Histórico de preços de BBDC3",
-     "fonte": "trademap.com.br",
-     "data": "2026-12-14T21:04:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOY0xGY0tDemFURHRNa2NuY3NKa1JZNm11X1pSdzYzYVFIUU9VRk52MUJ5SVJVQzFqNGZGeFpVY0RIUVhzX2lZZURnZlFFSzRkQjhnRHhjbGRTSlI2VHFJODl0YUVONTBsWTk1dzJiMnNaRzFOZTdsQk1jNDh6Q3RrNExKY0c1bERPVTV3WFAtMHpvX2x2a2lDX2s5LWI1WjhuX3VOWElxaEx6OUk?oc=5"
-    },
-    {
      "titulo": "BBAS3 vale a pena? O Safra vê de -45% a +100% e alvo de R$ 23",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-13T08:00:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY1FWc2YxRUdiNVRfMU1LbGZPWk9QRmRURFNTRGV3S2dmOXl5UFZXZFVoajh0M1docXhadXJMblR0TV9CZ2cyVTRKMVNjVVFIR29QT0lpM0VQTXJiZE1SYnI0b08tc08yOEh3WGJyWmRITU54aXdiSEJTNk00X0FYdm1ESHRsNk9TSEdJUFROTzdRZ014MFFSVW9aTzZSYi11a002dg?oc=5"
+    },
+    {
+     "titulo": "Bradesco (BBDC3)",
+     "fonte": "trademap.com.br",
+     "data": "2026-12-11T22:37:38+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE85bWZqdWl5bjZfZnVzbWI5bHRoQkppdGJtSUtydlltaE1uTWp2RVp5NTdOQlp2RHctM0FRMVFDZnFWZUsyMFRqNTFUYnJCYUc2UER1bjVJZzE?oc=5"
     },
     {
      "titulo": "Petrobras (PETR4), Itaú (ITUB4) e Bradesco (BBDC3) lideram perdas de ações brasileiras no exterior",
@@ -647,16 +647,16 @@
      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMFJhZXJlS1F4OFU4RVZSUHZmZWpya002OC0yX2pGU051LVNmSWxGTEt1eEtreHlya3IteUtqSEJ2M0Z2Wm82V1FqMjdzRTN2a3lpY080Vk9TUlhsOEdBdTZJX25MQWt1RDVFQW9zWEtmTWJEbzI0MERfb3AxanY1TDRTaURIVmfSAYwBQVVfeXFMTWp4enR2NnlYWU9xYjZrX2xlai1jT2I3U3ItT2w4M1d4YXYyQzhQWUlDTEhXOWdMMFdmcnlvSWZYR1RIemlPMkh2aHV5SHRWbVRLZ1FvdlVUZFdrbV9qRC1Yb0lDdjJ4T0Y4OFNOUlFQMi1uOGllWDViSUpmcWRVYjNlZ0ZITDZqREd2REg?oc=5"
     },
     {
-     "titulo": "ITSA4 vale a pena? O que o lucro recorde e o desconto de holding mudam na tese",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-05T08:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQakllVVUtSVlkaTczUDJub1V5SDdXcTFBWE1xNkotSDRaSThEMkZFb2RXaThlSHpkUFhfZUcwcVRLaEoyUXJKMnFNQ0E0blFYbUZoZVhNNTc4a1B5NVVGcUdCZjE1WV9icDIyMjA3Y29IMkJsVk82MGNfWmlRM0pZeDNRSzNfaFVvcTNidWRIZ3Zqck9pNkNaNnFYcUlJYXV1bldKbXdRbHV6SGRDVVlDdFhfdDFFWV9ISlJaVlo0cmZjdw?oc=5"
-    },
-    {
      "titulo": "SUZB3: BlackRock fica com 4,979% da Suzano",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-03T13:21:20+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOVFMVjdQdkw1cGFnU1R5bDFmWGVNNzl2SWJhUnlRMjNReDZ1blQxRW9JWmdrZm1YVG91bWUtcUE0Mlc3U3RQRW5JdzJySkc2UVdCQmVvTThmQlVTdHdSTnR1SjlrRHZhRS1qREF0VTVLdHlLbWFiU3NmYjAyUnZHX3NkVUlKMXhRZEtYc29SWQ?oc=5"
+    },
+    {
+     "titulo": "Itaúsa (ITSA4) ou Bradesco (BBDC3)? O indicador que pode fazer a diferença na sua carteira",
+     "fonte": "O Petróleo",
+     "data": "2026-12-03T03:28:58+00:00",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGY2TWRzWGdhY2wyWUoxVHY2UWpIRVNsTE11MTYwQU5sUXZYakFqcTZsakVoakZTSU9jTXRjNy01amV5NXRhVklQeUMzRUdEemV5cTdacGZGVkljT05US0U3X1VuZ0R6QjVlT0pUa0pZNlF2TkN0Z0s1ejh0OFl1MG5nTWc5SlR2QUtyeHhXWWFJZHhsQlpkNXRTTnBYTzByWm1xOHhwSzludmtWcWtFbA?oc=5"
     }
    ],
    "proventos": [
@@ -1330,6 +1330,12 @@
      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5lUzhIUHVpZTc0ZGZFV0FIMnJzSGdJbVJPcTNUbWV2UWMtNXdWMGFOLXcxb1JqQUZRNi1MazB2elRaelJCVjF2Rlpkb0NGbEc1NGJ5LVdEYmwxTUZMNzVFaG81LU4?oc=5"
     },
     {
+     "titulo": "Senado vota redução da quarentena para agências reguladoras",
+     "fonte": "Claudio Dantas",
+     "data": "2026-12-15T19:23:57+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1Hc1dXZC01eUdZU0lfd01UV0Fmb01sdGdlV0U5OW1vRkxZU2lQbWo0M3N1bG8tTzM1cjBKLUpuYXNsMTRVMUE?oc=5"
+    },
+    {
      "titulo": "Brasil perde espaço entre investidores americanos, mas dois bancos resistem ao pessimismo",
      "fonte": "Estadão",
      "data": "2026-12-15T19:05:16+00:00",
@@ -1342,16 +1348,10 @@
      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5pY2VPbnRsNDRPVVhrRjJVOXVCeU0yRDc3cjJYNFpEQ1hmVHZFUy1PVVdIdnBNVnFnMXlXTkJWRUwxNFhKTFRPT3dTQXFHVFlIWTVrSUlBYWhQdXRTY01sYlI5X0I5VWtkSkF6M1VyYzlGd0dET1RJ?oc=5"
     },
     {
-     "titulo": "BBAS3: queda não é mais o problema, este é o verdadeiro perigo",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-15T17:30:21+00:00",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRzZXMWFaV1RGZ2lOZmk4VlIyQ1NYZXk4dnpnUnpKUDZGZmVUQWlBUFg1QTZ1S2FTblV2ckpndnJ5d0ctN19USElXeGxhNXVwVTdTeG9PNUJxVzMyY2lwbEE2czk0V3dfV2N6SG1DU2hVVVFhNzJPWXlwR2N1dXJBYjg5dFZIaWFYYWtlcndNbw?oc=5"
-    },
-    {
-     "titulo": "PF cancela depoimento de Vorcaro sobre Jaques Wagner",
+     "titulo": "Lula reconduz mulher de Chico Buarque à Comissão de Ética",
      "fonte": "Claudio Dantas",
-     "data": "2026-12-15T15:40:21+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNa2I0WXp2d1ZpUnFIQ2lNcW1BZ0J4a0swQUw3TDdXNnFOMW5oSEJWTVBhcFdTb2FpOEljRlJkdkd3WHBDT0h4OGVfS3QyYlBMR3hsU3ZxZW05cjBIQ1dVd3JobEg3c1ZXd3dlbG5QaXk1T0ZTYzA0b21rWUh5MHlLS2I0d2Y4c0x1MWc?oc=5"
+     "data": "2026-12-15T17:45:12+00:00",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTVlvUTh4Q1NwZXI2cXNYelp1S1hmN25NcE91NEZjMVRYUERuWWpwRDdZeVY1eWN4QnZMak1SbzJOX0FHOVluRXVvdXg3R2N6dVA0alJlLV9LME1mX21FWjA1bTBpYXJIUU52TTdZb29mTVNSSjRkUEhsRlpLZXJ6SjJ6VDZ5emVvcmctQlAzT20?oc=5"
     }
    ],
    "proventos": [
@@ -2302,10 +2302,10 @@
      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY1dKalVrbDRXdTJNelJCa1pSbnE0RHVOcjN0SGVKYmJ0QjZUZzBfRGFiWWtLX1U5b1dfTmtiU25ORU51UHoyeDFMYUR5bk1BbWlMU3YycjFZaVROd3E0c0NpWDB0RUtOY1laRGdWajRnUjJ2bzFuWkhHUkp1dFFNbFBQLXhNbEx5QzRNbktCSTl4bDVNekZDMzRfRGxUWENZdE0yZDBUSmtkWUZ6SkkzR3NjOE1JZ1Vqamx2RjhHVdIBxAFBVV95cUxPZGFFaEhmVkhHT0RsOEIwOVUwa0JNRkJGQW5fdGFBMkJiZDlDenVmRFc3RHVsSWg1UHlELWNGclM0NWFjTUV3TjdDODM4RHVzbl83dXpoc3NOQjJIRE9odEZqYVUzWFViUVJDU2xZTU43emxhRmpSNVh2VTd0YXd1R2U1dmVMMW9fNDJFeC1JXzZUMVNJYTF5Snh5c2x1STVRVlRKSHFCZElhWnJYdGwtcVJVaFhBMklvMEFieDJnUkpxaVVY?oc=5"
     },
     {
-     "titulo": "Búzios rompe marca de 1,3 milhão de barris diários e vira novo recorde da Petrobras",
-     "fonte": "BPMoney",
-     "data": "2026-12-15T19:11:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNX2dVSml0MFFCNnV4aUpHRDkzRnVmY1FxU2ZTcURQZXNSVDE4dE1RSFIteXR2YU0yRTFwdGdFMVRCNDVLS2ZxaWlfTlBIdG4wMmMzcjIyLVlZTjJpMk92ek9KNXZWeUVNMEJDWWd4Y2hFMmVTM29iWk1JYkRhdWhjZ0cxWGNBcjJBSUx0N215cHhaNFloMDJlcy01Yll3NDdnWTRYVFA0U2pzN2s?oc=5"
+     "titulo": "PETR4 e a queda do Ibovespa na última sexta-feira (11): o que mudou?",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-15T19:57:44+00:00",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVFZ2RU1WRTR3bjNPZng3RmtSakFvb2Rfc3BsU21FU0NwRVRGalV1VlJiTWgxdXhOWWQyWVN3UF9YMUtaR2xTdHI5eUNaYzJOZVJZX1l5cXFyWlowd2gzdDNERVpzUHhPemE4M3g4anlTaE1mS0Q1UlNyV2ZuRnkyYmRnSHdEbmpXcHU2LWJZbHk4R0NS?oc=5"
     }
    ],
    "proventos": [
@@ -2664,6 +2664,12 @@
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORVpnYzJhM24zRHR6UG0yUlNjWjBEZ3YwT0xVQXdEWEdranlsR2tJd3lvcTd5ZHFjckY4emFtZm42N3VxWkstVGNWMDQtYzdwdnFlOU5SdHhnUDR0c29KQ21RdjVmanJvcXl2TzBpZGgtcnJrcU5WTXhjS2ZFaXl6cUxwRUo2bUR4SnNRRmdQMGVfTW02ZDlhdW81Q3J6WVpsN1N5SVFITXREWkdfckQxU1pnSTVadw?oc=5"
     },
     {
+     "titulo": "TAEE11 vale a pena? Lucro +12,5%, R$ 363,8 mi em dividendos e dívida a 4,7x",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-11T08:00:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNb19Gd3BZZUJodFdpVEV1aURQYjRmalZVM01PTldYN0JFMlljT3FFUzJ0WmZTY2NIc0h3Um9pMjJXZ19jMzNKYmVQR01tQ1F2X21jQUc1YkkwV3R1SXJwVFB0Q3pOTmMzZ0ZSYURmR1IxaVZhTmk4WUV6Zzh4Ry1nRG9ia2YxVEpnQjRnaVp5OUVONm1JS1VQMlhHUThXMlY0OXE1MGZpd2l4U3o3b3BCaTJUREdEcGM0?oc=5"
+    },
+    {
      "titulo": "TAEE11: R$ 1,06 por unit em janeiro, sem data fixa",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-07T20:07:37+00:00",
@@ -2686,12 +2692,6 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-03T13:21:20+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOVFMVjdQdkw1cGFnU1R5bDFmWGVNNzl2SWJhUnlRMjNReDZ1blQxRW9JWmdrZm1YVG91bWUtcUE0Mlc3U3RQRW5JdzJySkc2UVdCQmVvTThmQlVTdHdSTnR1SjlrRHZhRS1qREF0VTVLdHlLbWFiU3NmYjAyUnZHX3NkVUlKMXhRZEtYc29SWQ?oc=5"
-    },
-    {
-     "titulo": "Adeus, Taesa (TAEE11) e Caixa Seguridade (CXSE3): Safra tira dupla da carteira de dividendos; veja quais entraram",
-     "fonte": "Money Times",
-     "data": "2026-12-03T08:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSVg0QldaUWk1b05JWUUzYTM4T0hFdmZUTFpNb2xkTzM3MnNWYlh0NjN3d3pqcm5vOVE3ckkyVXQtazFJS1VsVHEwRm1sSVdMQ3hfRGtST1k4MGdqTkFQQ041eVFjQk93M0UzbHV3S09FSk10U1ZvNlVhV29jZ1NOeTVobkwtZkpQSVhuTjA5SGxxWTRyanE0cUg1WWpfbTlBMmJFcG54SVNHUHYtdU9HaVQ4WTVsblVXWmREdC00UktCekY1TDJRSU9idU11TW5rb1VXRDJBaGhBZw?oc=5"
     }
    ],
    "proventos": [
@@ -2867,14 +2867,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-16T08:59:32.738877+00:00",
-   "sucesso": "2026-12-16T08:59:32.738877+00:00",
+   "tentativa": "2026-12-16T10:18:30.489872+00:00",
+   "sucesso": "2026-12-16T10:18:30.489872+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-16T08:59:32.738877+00:00",
-   "sucesso": "2026-12-16T08:59:32.738877+00:00",
+   "tentativa": "2026-12-16T10:18:30.489872+00:00",
+   "sucesso": "2026-12-16T10:18:30.489872+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2885,8 +2885,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-16T08:59:32.738877+00:00",
-   "sucesso": "2026-12-16T08:59:32.738877+00:00",
+   "tentativa": "2026-12-16T10:18:30.489872+00:00",
+   "sucesso": "2026-12-16T10:18:30.489872+00:00",
    "detalhe": "6/7"
   },
   "ipe": {
@@ -2897,8 +2897,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-16T08:59:32.738877+00:00",
-   "sucesso": "2026-12-16T08:59:32.738877+00:00",
+   "tentativa": "2026-12-16T10:18:30.489872+00:00",
+   "sucesso": "2026-12-16T10:18:30.489872+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
@@ -2909,6 +2909,6 @@
   }
  },
  "log": [
-  "FNET BTLG11: https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados?: HTTP Error 502: Bad Gateway"
+  "FNET BTLG11: https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados?: The read operation timed out"
  ]
 }
