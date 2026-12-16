@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-16T06:33:44.709744+00:00",
+ "geradoEm": "2026-12-16T07:42:11.736709+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -525,12 +525,6 @@
    ],
    "noticias": [
     {
-     "titulo": "ITUB4 sob pressão: suportes de BBAS3, PETR4 e VALE3",
-     "fonte": "SpaceMoney",
-     "data": "2026-12-15T22:08:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQjRfUGJVNERVcWpqNVFvb1I2TkVGQjdzeUFVdXEwUWVzby01ZTNJUlowRzBfU29DbC1FRnRvNWFTWGR3OXFLZ0F6S3FXckVoekduSHJEUjlsN1pVczR0UHRIcXRINlFVOEp2S3hBQTZnNnNoNGgwTGgxUTZaSEQwYldGSUZxSF83MDE0?oc=5"
-    },
-    {
      "titulo": "BBAS3: analistas recomendam compra, mas até quando?",
      "fonte": "Acionista.com.br",
      "data": "2026-12-15T22:05:38+00:00",
@@ -559,6 +553,12 @@
      "fonte": "Seu Dinheiro",
      "data": "2026-12-15T16:33:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPbGgxUjNQOEREWDlIQnY2NW0yV2JmOGZnZlk1Q3ZHTFVzY2JGMTZiRlVIMlhTWlVrTC1XOGdSSk84THlWVkJmcEZacEI2WU1TUno5bWM1STRYc1ktVVB3cmxFQ3MwWC1rR2hoZUl4NzIxb010aXZFSmRtTVBDcGZxNzFWSzJpbk1pQS1QdXpwQlR1bkhZdEdjRThKMFcyMHEwckF6eDVuV3Vudm1aMUk1U001Ry1VWDZNUnhvTWtNZVoyamtnbk91akdQOXFHR3lTR3lHYk9lYkZWT0cxc2dFR3A1MmsxTHA5VEVBQ2p5eU9tVU9UZVNJYWJoQ2pMRTEzZDdOeWd5dmZhMGs?oc=5"
+    },
+    {
+     "titulo": "Alívio de capital para bancos vem com CSLL maior",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-15T00:30:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeUFVZ2dwc0loU3VESUZ6LTlkb0ZRTjlpTllrdEtkb3I1WDBTLTVNc25zbWJzaThlT254SkdFMXN5amFKS25aYVRJSDZXQ3c4QkU4dEs2S1lWeWZhT0ozYUJMNUhWTU91d2lqUm5rMGNoaVcwSHRzbmdQa1JoUVFORVR0NUdhUHR3aTRPWnQwTFY3aGRRMUxkenhNRQ?oc=5"
     }
    ],
    "proventos": [
@@ -1061,10 +1061,10 @@
     },
     {
      "dataCom": "2026-11-13",
-     "dataEx": "2026-11-16",
-     "dataPgto": null,
+     "dataPgto": "2026-11-25",
      "valor": 0.81,
-     "fonte": "Yahoo"
+     "tipo": "Rendimento",
+     "fonte": "B3/FNET"
     },
     {
      "dataCom": "2026-12-15",
@@ -1208,27 +1208,27 @@
     },
     {
      "dataCom": "2026-10-30",
-     "dataEx": "2026-11-03",
-     "dataPgto": null,
+     "dataPgto": "2026-11-16",
      "valor": 1.17,
-     "fonte": "Yahoo"
+     "tipo": "Rendimento",
+     "fonte": "B3/FNET"
     },
     {
      "dataCom": "2026-11-30",
-     "dataEx": "2026-12-01",
-     "dataPgto": null,
+     "dataPgto": "2026-12-14",
      "valor": 1.17,
-     "fonte": "Yahoo"
+     "tipo": "Rendimento",
+     "fonte": "B3/FNET"
     }
    ],
    "dy12m": 9.5,
    "proventos12m": 13.55,
    "ultimoProvento": {
     "dataCom": "2026-11-30",
-    "dataEx": "2026-12-01",
-    "dataPgto": null,
+    "dataPgto": "2026-12-14",
     "valor": 1.17,
-    "fonte": "Yahoo"
+    "tipo": "Rendimento",
+    "fonte": "B3/FNET"
    },
    "pvp": 0.865,
    "_fnetCache": [
@@ -1342,16 +1342,16 @@
      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5pY2VPbnRsNDRPVVhrRjJVOXVCeU0yRDc3cjJYNFpEQ1hmVHZFUy1PVVdIdnBNVnFnMXlXTkJWRUwxNFhKTFRPT3dTQXFHVFlIWTVrSUlBYWhQdXRTY01sYlI5X0I5VWtkSkF6M1VyYzlGd0dET1RJ?oc=5"
     },
     {
+     "titulo": "Lula reconduz mulher de Chico Buarque à Comissão de Ética",
+     "fonte": "Claudio Dantas",
+     "data": "2026-12-15T17:45:12+00:00",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTVlvUTh4Q1NwZXI2cXNYelp1S1hmN25NcE91NEZjMVRYUERuWWpwRDdZeVY1eWN4QnZMak1SbzJOX0FHOVluRXVvdXg3R2N6dVA0alJlLV9LME1mX21FWjA1bTBpYXJIUU52TTdZb29mTVNSSjRkUEhsRlpLZXJ6SjJ6VDZ5emVvcmctQlAzT20?oc=5"
+    },
+    {
      "titulo": "BBAS3: queda não é mais o problema, este é o verdadeiro perigo",
      "fonte": "Acionista.com.br",
      "data": "2026-12-15T17:30:21+00:00",
      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRzZXMWFaV1RGZ2lOZmk4VlIyQ1NYZXk4dnpnUnpKUDZGZmVUQWlBUFg1QTZ1S2FTblV2ckpndnJ5d0ctN19USElXeGxhNXVwVTdTeG9PNUJxVzMyY2lwbEE2czk0V3dfV2N6SG1DU2hVVVFhNzJPWXlwR2N1dXJBYjg5dFZIaWFYYWtlcndNbw?oc=5"
-    },
-    {
-     "titulo": "PF cancela depoimento de Vorcaro sobre Jaques Wagner",
-     "fonte": "Claudio Dantas",
-     "data": "2026-12-15T15:40:21+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNa2I0WXp2d1ZpUnFIQ2lNcW1BZ0J4a0swQUw3TDdXNnFOMW5oSEJWTVBhcFdTb2FpOEljRlJkdkd3WHBDT0h4OGVfS3QyYlBMR3hsU3ZxZW05cjBIQ1dVd3JobEg3c1ZXd3dlbG5QaXk1T0ZTYzA0b21rWUh5MHlLS2I0d2Y4c0x1MWc?oc=5"
     }
    ],
    "proventos": [
@@ -1527,10 +1527,10 @@
    "cotacaoEm": "2026-12-15T21:04:00+00:00",
    "variacaoDia": 0.51,
    "nome": "Sparta Infra Fundo Investimento Cotas Fundos Incentivados Investimento Infraestrutura Renda Fi Cr Pr",
-   "vpCota": 100.3265456,
-   "vpData": "2026-12-11",
-   "patrimonio": 2063885290.0,
-   "cotistas": 90168,
+   "vpCota": 100.4981064,
+   "vpData": "2026-12-14",
+   "patrimonio": 2067414583.75,
+   "cotistas": 90144,
    "_fnetCache": [],
    "documentos": [],
    "noticias": [
@@ -1622,7 +1622,7 @@
     "valor": 0.75,
     "fonte": "Yahoo"
    },
-   "pvp": 0.88
+   "pvp": 0.879
   },
   "KNCA11": {
    "classe": "FII/Fiagro",
@@ -2302,10 +2302,10 @@
      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY1dKalVrbDRXdTJNelJCa1pSbnE0RHVOcjN0SGVKYmJ0QjZUZzBfRGFiWWtLX1U5b1dfTmtiU25ORU51UHoyeDFMYUR5bk1BbWlMU3YycjFZaVROd3E0c0NpWDB0RUtOY1laRGdWajRnUjJ2bzFuWkhHUkp1dFFNbFBQLXhNbEx5QzRNbktCSTl4bDVNekZDMzRfRGxUWENZdE0yZDBUSmtkWUZ6SkkzR3NjOE1JZ1Vqamx2RjhHVdIBxAFBVV95cUxPZGFFaEhmVkhHT0RsOEIwOVUwa0JNRkJGQW5fdGFBMkJiZDlDenVmRFc3RHVsSWg1UHlELWNGclM0NWFjTUV3TjdDODM4RHVzbl83dXpoc3NOQjJIRE9odEZqYVUzWFViUVJDU2xZTU43emxhRmpSNVh2VTd0YXd1R2U1dmVMMW9fNDJFeC1JXzZUMVNJYTF5Snh5c2x1STVRVlRKSHFCZElhWnJYdGwtcVJVaFhBMklvMEFieDJnUkpxaVVY?oc=5"
     },
     {
-     "titulo": "PETR4 e a queda do Ibovespa na última sexta-feira (11): o que mudou?",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-15T19:57:44+00:00",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVFZ2RU1WRTR3bjNPZng3RmtSakFvb2Rfc3BsU21FU0NwRVRGalV1VlJiTWgxdXhOWWQyWVN3UF9YMUtaR2xTdHI5eUNaYzJOZVJZX1l5cXFyWlowd2gzdDNERVpzUHhPemE4M3g4anlTaE1mS0Q1UlNyV2ZuRnkyYmRnSHdEbmpXcHU2LWJZbHk4R0NS?oc=5"
+     "titulo": "Búzios rompe marca de 1,3 milhão de barris diários e vira novo recorde da Petrobras",
+     "fonte": "BPMoney",
+     "data": "2026-12-15T19:11:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNX2dVSml0MFFCNnV4aUpHRDkzRnVmY1FxU2ZTcURQZXNSVDE4dE1RSFIteXR2YU0yRTFwdGdFMVRCNDVLS2ZxaWlfTlBIdG4wMmMzcjIyLVlZTjJpMk92ek9KNXZWeUVNMEJDWWd4Y2hFMmVTM29iWk1JYkRhdWhjZ0cxWGNBcjJBSUx0N215cHhaNFloMDJlcy01Yll3NDdnWTRYVFA0U2pzN2s?oc=5"
     }
    ],
    "proventos": [
@@ -2866,47 +2866,52 @@
  },
  "fontes": {
   "bcb": {
-   "ok": true,
-   "tentativa": "2026-12-16T06:33:44.709744+00:00",
+   "ok": false,
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
    "sucesso": "2026-12-16T06:33:44.709744+00:00",
-   "detalhe": ""
+   "detalhe": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json: HTTP Error 304: Not Modified"
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-16T06:33:44.709744+00:00",
-   "sucesso": "2026-12-16T06:33:44.709744+00:00",
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
    "ok": true,
-   "tentativa": "2026-12-15T10:49:00.565083+00:00",
-   "sucesso": "2026-12-15T10:49:00.565083+00:00",
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
    "detalhe": "6 fundos"
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-16T06:33:44.709744+00:00",
-   "sucesso": "2026-12-16T06:33:44.709744+00:00",
-   "detalhe": "7/7"
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
+   "detalhe": "4/7"
   },
   "ipe": {
    "ok": true,
-   "tentativa": "2026-12-15T10:49:00.565083+00:00",
-   "sucesso": "2026-12-15T10:49:00.565083+00:00",
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
    "detalhe": ""
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-16T06:33:44.709744+00:00",
-   "sucesso": "2026-12-16T06:33:44.709744+00:00",
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
    "ok": true,
-   "tentativa": "2026-12-15T10:49:00.565083+00:00",
-   "sucesso": "2026-12-15T10:49:00.565083+00:00",
+   "tentativa": "2026-12-16T07:42:11.736709+00:00",
+   "sucesso": "2026-12-16T07:42:11.736709+00:00",
    "detalhe": "2026-12-14"
   }
  },
- "log": []
+ "log": [
+  "BCB: https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json: HTTP Error 304: Not Modified",
+  "FNET JURO11: https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados?: HTTP Error 502: Bad Gateway",
+  "FNET HGLG11: https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados?: HTTP Error 502: Bad Gateway",
+  "FNET BTLG11: https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados?: The read operation timed out"
+ ]
 }
