@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-23T21:20:19.743273+00:00",
+ "geradoEm": "2026-12-23T23:51:53.303489+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -481,9 +481,9 @@
  "ativos": {
   "BBAS3": {
    "classe": "Ação",
-   "cotacao": 14.47,
-   "cotacaoEm": "2026-12-23T20:54:59+00:00",
-   "variacaoDia": -0.21,
+   "cotacao": 14.44,
+   "cotacaoEm": "2026-12-23T21:05:42+00:00",
+   "variacaoDia": -0.41,
    "nome": "Banco do Brasil S.A.",
    "documentos": [
     {
@@ -525,6 +525,12 @@
    ],
    "noticias": [
     {
+     "titulo": "BBAS3: queda não é mais o problema, este é o verdadeiro perigo",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-23T20:45:28+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRzZXMWFaV1RGZ2lOZmk4VlIyQ1NYZXk4dnpnUnpKUDZGZmVUQWlBUFg1QTZ1S2FTblV2ckpndnJ5d0ctN19USElXeGxhNXVwVTdTeG9PNUJxVzMyY2lwbEE2czk0V3dfV2N6SG1DU2hVVVFhNzJPWXlwR2N1dXJBYjg5dFZIaWFYYWtlcndNbw?oc=5"
+    },
+    {
      "titulo": "Banco do Brasil (BBAS3) perde força: XP corta preço-alvo de R$ 21 para R$ 15",
      "fonte": "Acionista.com.br",
      "data": "2026-12-23T18:47:11+00:00",
@@ -553,12 +559,6 @@
      "fonte": "Acionista.com.br",
      "data": "2026-12-23T10:43:13+00:00",
      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0UWhDR2RBZWlINGh4YmM0bkpueHpUaEt6U25Mckd4MGtWRG50WWVYbHN0aWpWZHBYNUpxSzROenV1Tkl2bVR0T2JhXzFIOFZ2MjR3LWhmaktNU1JYazg0RW02N3FIY1ZqMVRIVjZ4U0M3S2JhSGFWWG4zSy0xTzA?oc=5"
-    },
-    {
-     "titulo": "Banco do Brasil (BBAS3): 2026 foi a coroação do desastre e 2027 pode ser ainda pior, dizem gestores",
-     "fonte": "Money Times",
-     "data": "2026-12-23T10:02:17+00:00",
-     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSEg1aWx3d195czgwT2xobDJDS1pMX3ZwOUZlZUozcnZwU1hjbkRhdmRPQWVjX2ZpMlFrNkMtMHlsbnVENTBaREllUzBSaExOUFNGQVQ1MXc5bHExQkFPTUZLMkVaRndQNmF4ZHloWkpWTU5SM2NTNk9fNnRJbFQ2T1NTZ0QxZ3JWdDdyWFhUZi13ZmhqSFRKSGhfQzhuR0tTb0ZQWlZPcU5kSGZGZW8zQ29XbjBCU2ZCMDQtSXpic21LUTY2?oc=5"
     }
    ],
    "proventos": [
@@ -591,7 +591,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 3.71,
+   "dy12m": 3.72,
    "proventos12m": 0.5372,
    "ultimoProvento": {
     "dataCom": "2026-09-01",
@@ -603,9 +603,9 @@
   },
   "BBDC3": {
    "classe": "Ação",
-   "cotacao": 13.04,
-   "cotacaoEm": "2026-12-23T20:54:39+00:00",
-   "variacaoDia": 0.77,
+   "cotacao": 13.07,
+   "cotacaoEm": "2026-12-23T21:05:32+00:00",
+   "variacaoDia": 1.0,
    "nome": "Banco Bradesco S.A.",
    "documentos": [
     {
@@ -791,7 +791,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 11.24,
+   "dy12m": 11.22,
    "proventos12m": 1.4658,
    "ultimoProvento": {
     "dataCom": "2026-12-01",
@@ -803,9 +803,9 @@
   },
   "BBSE3": {
    "classe": "Ação",
-   "cotacao": 36.22,
-   "cotacaoEm": "2026-12-23T20:54:58+00:00",
-   "variacaoDia": 1.12,
+   "cotacao": 36.26,
+   "cotacaoEm": "2026-12-23T21:05:49+00:00",
+   "variacaoDia": 1.23,
    "nome": "BB Seguridade Participações S.A.",
    "documentos": [
     {
@@ -875,7 +875,7 @@
      "fonte": "Yahoo"
     }
    ],
-   "dy12m": 12.67,
+   "dy12m": 12.66,
    "proventos12m": 4.5901,
    "ultimoProvento": {
     "dataCom": "2026-08-06",
@@ -1110,6 +1110,12 @@
    "cotistas": 631025,
    "noticias": [
     {
+     "titulo": "Fundos imobiliários: resumo dos principais fatos da semana",
+     "fonte": "Safra",
+     "data": "2026-12-21T17:00:28+00:00",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pWFNKVHRtUDdyMWdLRzlPQldzNUdmVkh0clN6TU1KR3cyUmtUQ1NhbE1HU1BMdFVkWFhkN24tTUhsc2lxcm9kQlBQcWJZeFdSZUVzOFBUVkxJS1FyMzM5M2JrR0UyVG9BS2dzYU0zS2c0dw?oc=5"
+    },
+    {
      "titulo": "HGLG11 eleva lucro em 20% e mira nova incorporação em 2027",
      "fonte": "Fiis",
      "data": "2026-12-21T13:35:11+00:00",
@@ -1138,12 +1144,6 @@
      "fonte": "Fiis",
      "data": "2026-12-17T19:13:57+00:00",
      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRTRtTjMxVXk1blNpMzRkNFE1Ny1VWkpSSlhVM0FTVF9LOVhPVDNQZEY4SzVOZEJSVEYxa2FRUEJiVUNYcWJPMEtkMzBOdE9sR2ZITHZsdUd1RnhRaUstOFp5elhUekc5M1NPNzlDN2lrSlM3UERpNTFBbFpXSnFwMk9XbE1lUQ?oc=5"
-    },
-    {
-     "titulo": "HGLG11 incorpora LVBI11: veja quando será a troca de cotas",
-     "fonte": "Fiis",
-     "data": "2026-12-16T18:39:10+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdDZtRDRJSjRyZk9CX1Fmc1VIVTBpNkJCUHRFUW90ZWtWdDlPNVJaYkVDY3hUNEJVNlRjSFhua3QzdXFhTUYyQkh4NUF4R2NvRmNhYjhFWTZVd2tCYm5ncVBNdXJDbGZFYVNTWjdQRU5VUG41U0xGMDYwb0FaTGE4dUxB?oc=5"
     }
    ],
    "proventos": [
@@ -1309,9 +1309,9 @@
   },
   "ITUB4": {
    "classe": "Ação",
-   "cotacao": 39.24,
-   "cotacaoEm": "2026-12-23T20:54:58+00:00",
-   "variacaoDia": 0.98,
+   "cotacao": 39.23,
+   "cotacaoEm": "2026-12-23T21:05:38+00:00",
+   "variacaoDia": 0.95,
    "nome": "Itaú Unibanco Holding S.A.",
    "documentos": [
     {
@@ -1329,6 +1329,12 @@
    ],
    "noticias": [
     {
+     "titulo": "ABEV3 e ITUB4: Como o rebaixamento das recomendações virou uma janela incrível?",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-23T21:04:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTlRqOHF4YWJ0ZG1HNUdEaWktM2Z2bzVvUnZBOUlqWWFmeHBSRTJxUFZDbXVsbjdGbUc1Z1lTOGZlZEpQQ3h0d0NTQ0JRM19KMVJmUDBxaGNEdnlPdWh1dXQ1cXJsM1U5emVfWjU2WmhrdEdoa1NveUtvSUxicEQ1S2ltWXVwYkNxWUlnNGpsSGJhRXcwS2pnelhTc3pTU1c2MGFxdTh3?oc=5"
+    },
+    {
      "titulo": "BBAS3: queda não é mais o problema, este é o verdadeiro perigo",
      "fonte": "Acionista.com.br",
      "data": "2026-12-23T20:45:28+00:00",
@@ -1341,10 +1347,10 @@
      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcXU0aGtUSzhEc0R3Sko3M0VHTG5XaWtGbGNOczhkRTBRNGxyNG1lSFd5MHIwSk8tX2VvdXp6Q0gyWi1wbDMySFVVMHd1cXdjRkhfeFp2em5ScUtWM3lTRzJTc2dENGx6ZExLSGphamhHNG0tNXlxa1R0dnY2OHRWUnVpMkFPdUpXbTFJNmdEX3VURWQ1VFlEV3ByNjJQU0tLTGlN?oc=5"
     },
     {
-     "titulo": "ALive: \"Tenho certeza de que vamos nos encontrar de novo\", diz Eduardo sobre Jair",
+     "titulo": "Valdemar: André do Prado será vice-presidente nacional do PL",
      "fonte": "Claudio Dantas",
-     "data": "2026-12-23T17:49:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wQ3Y2OGUzZUtBUmg1VXNad0N3RUJlMnlYMGQ0bUlRc1JkTC1BV0NuRkNoZ1hrQnZpVmg4TVBkUHdMLWZKMWpQU1hySFBocV9IemlfT05hQy1kY2dmZ0ZEOV9PSjBlYkxUaVRFck9MdWFVcV8zYUV3UXBB?oc=5"
+     "data": "2026-12-23T15:55:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOeFFVSHc3cmJwYXU4MWVaM1VLVHdzcU93Y3pDaFk3bnF5dmQ1WXNpdkRONTk4WmItaXhJdUVBdV8yd3ZVcFU4a0cyaXBSeGliMkZ1V0JrWUJWcWtZbUs5Ukd0dC1KdnF1ajV0N04xbGQxbzA0WHRaOWlWY1dhRXFGX2p6Vy1IVHRfZVQxWGg1V3cyR2s?oc=5"
     },
     {
      "titulo": "Dino: STF é criticado por ‘suas virtudes’",
@@ -1357,12 +1363,6 @@
      "fonte": "Claudio Dantas",
      "data": "2026-12-23T13:49:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5YeEZLTGZJd3R4VzJ4SGFHTDdDSDhaMFVLZWlxYmlUR2lNUnVIMHpYU243ZUZTVDUwZHQyYUoyZjFGeDBoc3ZHNUVQZkM3WURqMU9Sc3h6MTlIenJicjAxeUFWelZlSUs4OS1ya1JldHQwcUlBaUhV?oc=5"
-    },
-    {
-     "titulo": "Ditador de Cuba oferece ‘ativos estratégicos’ à Rússia e aliados",
-     "fonte": "Claudio Dantas",
-     "data": "2026-12-23T12:28:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBvYzRZb25ibFBfdGdYZGd1SHBVRDV5ckVwWnVVSVZzVDNfeHhtZUFlSU5sM09mZW05RGFuZEdWaU9maVhXYS1nQjhkV1FRcmIzLU11QjM5dDVEUkVfbEtZb0w4bEJXeWk0amhPQVhIUEZicXJkTER0NQ?oc=5"
     }
    ],
    "proventos": [
@@ -1714,10 +1714,10 @@
    ],
    "noticias": [
     {
-     "titulo": "KNCA11 queda nos dividendos não é o problema, verdadeiro perigo é este",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-23T17:52:38+00:00",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMXF0UUwzWGc4ZlFhTkRBeUYyN1MzdjV4ZlNJc3Rva2NRU1R3YVh3LUctMWxtUjJON3NsbHZsV3oyVTM1N041MWtPcjBlZ3NpNjZ1UEhDRkJUMlhoaXhvSm1WYXdjdTlUUGRIbklWdEpwNk5JQ2lpMzZQV0JCcVhrQ09wbF9iS1ZiOE9zYkgtdnN3MC1BMWtLWWphUQ?oc=5"
+     "titulo": "Fiagro Kinea (KNCA11)",
+     "fonte": "trademap.com.br",
+     "data": "2026-12-18T22:25:13+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5Hd2hrTVpZUEl5dTYxbHNCeVdNSkVYTUN5bWg2cmJEVHdjQWpjRHpET2lIQlgxdk45bDlvSERra3VtZjc1NktGeFZKOElCQQ?oc=5"
     },
     {
      "titulo": "Fiagro da Kinea vê dividend yield de até 18,41% para KNCA11",
@@ -2110,6 +2110,12 @@
    ],
    "noticias": [
     {
+     "titulo": "IFIX dispara 1,85% e fecha semana do Natal com alta de 4,56%",
+     "fonte": "Fiis",
+     "data": "2026-12-23T22:30:10+00:00",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UU0dBMHBmVXRCODVmOEdrenhFaFBzVXg0cUZJUy1nMWhqdjB4NEJaTW5BeExHRFVQbzlZaEZsZ1ppYnd6Sy1sLU9UaHZwSTc5dEI2ZXM0YlhweXd0RDRTWEFGdWFQdjJNRmVBM3NBSWc?oc=5"
+    },
+    {
      "titulo": "GARE11, HGRU11, BRCO11 e ROCA11 são os destaques do Bom Dia FIIs (23/12)",
      "fonte": "Fiis",
      "data": "2026-12-23T10:33:07+00:00",
@@ -2138,12 +2144,6 @@
      "fonte": "Fiis",
      "data": "2026-12-22T02:36:24+00:00",
      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wYTJHQnZkaG9jb0d5N0xNbkhoXzdBU3FEdXUxNlZoM3Y4ZnVJN2lHaHQ1azh5bkloSzRYRkVJY190Q3hNa3g5ZVZoeEVDYTBLUGw0dFhZWHhRVGpjNEJLV0dOckxvSDRUYUk5dEdIUjVKZUludzBrUEM3QQ?oc=5"
-    },
-    {
-     "titulo": "GGRC11 avança 1,87% e movimenta R$ 10,9 milhões",
-     "fonte": "Fiis",
-     "data": "2026-12-22T01:29:01+00:00",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9TemdVVkNhYXZVeXBBYjkwb3Q1cnEyU0hIWEp6Zk93d0R2YTAzQ0VzZE9va3Fsci0waDlUMkpJSEdoNGVhcms2S3lJd2hTOHBxTkxvUU1QSldUZ2lvZEFyeGNxWnNZam44UGxjUTRObFdhdmVjYk8yWUVVUFNkdw?oc=5"
     }
    ],
    "proventos": [
@@ -2245,9 +2245,9 @@
   },
   "PETR4": {
    "classe": "Ação",
-   "cotacao": 40.97,
-   "cotacaoEm": "2026-12-23T20:54:56+00:00",
-   "variacaoDia": 0.42,
+   "cotacao": 41.04,
+   "cotacaoEm": "2026-12-23T21:05:37+00:00",
+   "variacaoDia": 0.59,
    "nome": "Petróleo Brasileiro S.A. - Petrobras",
    "documentos": [
     {
@@ -2425,7 +2425,7 @@
      "fonte": "brapi"
     }
    ],
-   "dy12m": 10.85,
+   "dy12m": 10.83,
    "proventos12m": 4.4463,
    "ultimoProvento": {
     "dataCom": "2026-12-21",
@@ -2438,9 +2438,9 @@
   "SNEL11": {
    "classe": "FII/Fiagro",
    "cnpj": "43741171000184",
-   "cotacao": 6.61,
-   "cotacaoEm": "2026-12-23T20:54:46+00:00",
-   "variacaoDia": 3.28,
+   "cotacao": 6.64,
+   "cotacaoEm": "2026-12-23T21:05:45+00:00",
+   "variacaoDia": 3.75,
    "nome": "Fundo De Investimento Imobiliario Suno Energias Limpas",
    "vpCota": 7.95027578242809,
    "vpData": "2026-11-01",
@@ -2513,6 +2513,12 @@
    ],
    "noticias": [
     {
+     "titulo": "IFIX dispara 1,85% e fecha semana do Natal com alta de 4,56%",
+     "fonte": "Fiis",
+     "data": "2026-12-23T22:30:10+00:00",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UU0dBMHBmVXRCODVmOEdrenhFaFBzVXg0cUZJUy1nMWhqdjB4NEJaTW5BeExHRFVQbzlZaEZsZ1ppYnd6Sy1sLU9UaHZwSTc5dEI2ZXM0YlhweXd0RDRTWEFGdWFQdjJNRmVBM3NBSWc?oc=5"
+    },
+    {
      "titulo": "FIIs, Fiagros e FI-Infra: 12 fundos pagam rendimentos nesta quarta-feira (23)",
      "fonte": "melhorinvestimento.net",
      "data": "2026-12-23T15:27:20+00:00",
@@ -2541,12 +2547,6 @@
      "fonte": "Portal Canaã",
      "data": "2026-12-23T11:47:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObWU3QUw3MmhLNGtsU0xaR3hwR2F0RWlodjJ6eV8xQXVpaGZtZlpVOHB5SjFyMkx6TFNpb24zcm5BTUoxSENRQW42am5aOWZKVy15YTlHNGtwY3R5RnFkYk1PZ3F1NFdrN0wtUWxiZW1CdmV4VGVuVkUwbDd0a24td2NIS3dBLWdvdzRiY2x4VklLcGZ0eGhYQzJselR1X2paaEszQnlnYk5COHdCLW0xYXdJbzE2N0tVUWJRQUVpMzRvUVJSTENFTGhIVlVyTHk2SDgw?oc=5"
-    },
-    {
-     "titulo": "FII paga yield de 10,4% e tem reserva de 2 meses; veja",
-     "fonte": "Fiis",
-     "data": "2026-12-23T11:21:02+00:00",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBBWTlCbXdWcUVLTEVCVkRIZHk1bjVKdU91NmZLWkdLdVAzWUJZV2R3TnhnSVI0YmthdUFMMi04X1A5VXdxRGg4ZVFnd0ZXd011ZkZaRkNxZzJzSmprTnNlVjZZb2FJMkhPLXg1R1V2TUFpN0J3cDZ5Zzdzcw?oc=5"
     }
    ],
    "proventos": [
@@ -2635,7 +2635,7 @@
      "fonte": "B3/FNET"
     }
    ],
-   "dy12m": 18.15,
+   "dy12m": 18.07,
    "proventos12m": 1.2,
    "ultimoProvento": {
     "dataCom": "2026-12-15",
@@ -2644,7 +2644,7 @@
     "tipo": "Rendimento",
     "fonte": "B3/FNET"
    },
-   "pvp": 0.831
+   "pvp": 0.835
   },
   "TAEE11": {
    "classe": "Ação",
@@ -2679,12 +2679,6 @@
     }
    ],
    "noticias": [
-    {
-     "titulo": "Taesa aprova incorporação de subsidiária e unifica operações de transmissão de energia",
-     "fonte": "ADVFN",
-     "data": "2026-12-21T12:40:30+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OQVZRRnhhX0JvOFNQa3RPTk03eEstWllPQ2I5ZUpnNUFOdWF4bTdacjJzeF9zVHRGX0VxRHBnSWhQcXc3S19YRm4tTm14VkNrcUUwcW56VEJBcnMwRW4tVE1IbmlDcWNkRmc?oc=5"
-    },
     {
      "titulo": "Cemig ou Taesa: qual elétrica pagou mais dividendos e quais são os riscos para 2027?",
      "fonte": "O Petróleo",
@@ -2758,9 +2752,9 @@
   },
   "VALE3": {
    "classe": "Ação",
-   "cotacao": 55.0,
-   "cotacaoEm": "2026-12-23T20:54:50+00:00",
-   "variacaoDia": 0.11,
+   "cotacao": 55.1,
+   "cotacaoEm": "2026-12-23T21:05:57+00:00",
+   "variacaoDia": 0.29,
    "nome": "Vale S.A.",
    "documentos": [
     {
@@ -2808,6 +2802,12 @@
      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRGNVc3Y4dDk0cFppcXRhSUJzQ3ZMcVlvWUlhTmNxU2Y2Vm5Tc0dGSWp3a0lvUWZubXNJUlQwbW1WRW1kMnUyN0NtT2ZYQnY0V1ZvOEhtd3djMkJLNmZIN013cUpOUktXcTQxMXh1MmUxY3BaTjh0V3FncVVGX09mSWNJMlZUcDVBdWM0?oc=5"
     },
     {
+     "titulo": "VALE3: ação barata ou risco de nova queda?",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-23T20:24:41+00:00",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE80cnFUQkpmcXpTWUF3dFMyby1IWkhPWmFFVU9mNmpULUNGZThINjBQdzFVcE9rRkp3ZXFKZnBXbWJySVV3bTNxemZYd1E5WTI2VVRQcEZSeS1HQXlKUEhQWmxsNjNiTnBrSTZRYlJvYlB5Umh0?oc=5"
+    },
+    {
      "titulo": "Vale (VALE3): lucro cai 53% e minério pressiona 3T26",
      "fonte": "Guia do Investidor",
      "data": "2026-12-23T19:58:41+00:00",
@@ -2820,22 +2820,16 @@
      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE95V3g5dGc1N0dkS05ZMmE1Y1NHcGZMOWswOGp2cldCVlFYUjNSR1RiU2R6S3JtbHNqMEhqVmxyNmZ1QVVGT242NndzRnpSRS1VZDlySThiMlA2YjVTQjVzaHAwclMzb3dZZUd3bDhHR3o4NGVGMEV0Y25PdUc?oc=5"
     },
     {
+     "titulo": "Tendência do Ibovespa revela sinais perigosos e VALE3 pode ser o motivo",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-23T09:48:44+00:00",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWkRsZURKWUJ1NDJHeTlVY05VSFNSeWlSbXhZNW9rWmd2cTRRNmo1bDJhN3BldE55RERZcmhLbldFS0tWTDFlY1FvRnp6SVJSNjVvWjhyWm91UWpkbDN3d0JIYXpqRkNsOXgxbXdxSk1rXzdkRGxWdFltWWRvUWZNMTB5LVdkWDlmSWV0QXhsS3NRV2Y5VUFvUDhQSGJFdw?oc=5"
+    },
+    {
      "titulo": "VALE3: este metal pode ser o verdadeiro diferencial da ação",
      "fonte": "Acionista.com.br",
      "data": "2026-12-23T09:14:10+00:00",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQlQtaHMzbzJUb3ZSdjRDeUdvT3RDUE5sZklGRWhFVUlzQWhSN0ZnQ2NGUkVXMlJDZmdkeWZZS1NKSWxVLVRfOGVtUC1jcDBzXzduNHJsdUhDcXhuc2pmalJFbGRTSjZ1bU1BWG92c3lsUEtRRDNwR0h5Zkd4M0xWTUNGemlHNFE1d29ZWA?oc=5"
-    },
-    {
-     "titulo": "É hora de vender VALE3 e ITUB4? Rico muda sua estratégia",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-22T22:14:13+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZ3JQZGh1SG1DdmRXa0o2Y0pnMzhoSFV6bmU0SnJpWWpCcnVCbWhTRGlTMTVOdG13OG52WlJ5d05ScG00NklfVkYyX25ITkNwOEp0b2NITXNXcVFPXzBGQy1XUTVrRzdJUmdKcjN6azBzbzdPRC1fNi1yRnR3UTdlVy1mNU1OZ3dR?oc=5"
-    },
-    {
-     "titulo": "Vale (VALE3): ainda vale a pena manter posição na ação?",
-     "fonte": "Acionista.com.br",
-     "data": "2026-12-22T22:04:39+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1qbW13TFU4SjdmTVFVLUttcHBOaVZ2eUJ4UkVtREIxLWZXcndfQi0tT25iZmJ3emVFaGVDNGF0V3BSQUhzVkhERUt3?oc=5"
     }
    ],
    "proventos": [
@@ -2889,14 +2883,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-23T21:20:19.743273+00:00",
-   "sucesso": "2026-12-23T21:20:19.743273+00:00",
+   "tentativa": "2026-12-23T23:51:53.303489+00:00",
+   "sucesso": "2026-12-23T23:51:53.303489+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-23T21:20:19.743273+00:00",
-   "sucesso": "2026-12-23T21:20:19.743273+00:00",
+   "tentativa": "2026-12-23T23:51:53.303489+00:00",
+   "sucesso": "2026-12-23T23:51:53.303489+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2907,8 +2901,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-23T21:20:19.743273+00:00",
-   "sucesso": "2026-12-23T21:20:19.743273+00:00",
+   "tentativa": "2026-12-23T23:51:53.303489+00:00",
+   "sucesso": "2026-12-23T23:51:53.303489+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2919,8 +2913,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-23T21:20:19.743273+00:00",
-   "sucesso": "2026-12-23T21:20:19.743273+00:00",
+   "tentativa": "2026-12-23T23:51:53.303489+00:00",
+   "sucesso": "2026-12-23T23:51:53.303489+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
