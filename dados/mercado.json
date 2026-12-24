@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T19:31:36.025997+00:00",
+ "geradoEm": "2026-12-24T21:18:29.989227+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -525,6 +525,12 @@
    ],
    "noticias": [
     {
+     "titulo": "BB Seguridade (BBSE3) pagará R$ 41,7 mil em dividendos",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-24T13:01:56+00:00",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOd1VKU0xvazI0MEh1R21oQ3VxQk9iemJmMmFURV9XbmF3amdrV2dSQTlETlozb0FUc0prWXdBa0t4TGxOdzNtOXRLMTJMSXZFYVJYWkNSU1RQOHFKLWdCbkhwNzB4NDBSTnp6MV9QMEtCN2RKMFhvMmhDcmpGc0RFYXRUc1lWOHFHYWVsS1JMc1dxUnBDY05XQ095NWNNaXM?oc=5"
+    },
+    {
      "titulo": "BBAS3: CSLL maior pode salvar dividendo? O que a nova lei muda na tese",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-24T10:45:36+00:00",
@@ -553,12 +559,6 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-23T14:46:17+00:00",
      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTDA1SUdJeG9idlIxSVM3YTlfRjZkNEhWQWktUE9xQm96ajdOSEc2V3E4am80cjZTRjk5YVVOZDNvY2V2Q0F1eFM0NzItaWxaOC1MbkNJZlcxZ05uNEZhZVktMnVNMm5WR25yR2RBbFgzUDhYak1qLUhkdkRXN3gtYjlQRG92aE5MQzlaOW5odjhBeVE0ZEE?oc=5"
-    },
-    {
-     "titulo": "BBAS3 reduz payout e condiciona proventos em 2027",
-     "fonte": "SpaceMoney",
-     "data": "2026-12-23T13:08:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9IWkhtX3FTSzFSZXJJN3JPVkx4V0xodXk0MFpCYmplQ0liR2l0Rl9ZNzJoSjhFS2dkaXA3MGpxNDJadDRUZlZtcTVORDJmbWJyXzgxLWpEY0gzMmlqTzdZV1JHQzByWm9qTEE4WHJldDQ3WnlyUmhEWWl5NjI?oc=5"
     }
    ],
    "proventos": [
@@ -823,6 +823,18 @@
    ],
    "noticias": [
     {
+     "titulo": "BBSE3 ou CXSE3: qual vale a pena comprar agora?",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-24T18:49:21+00:00",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVzZRQjJyVmNrMkM0OVVSa1J4cm5ySTRsZnVGbjkwQkZjUm5tNDFrQ2tDU3JQX01VMmZHbEZDQlZWbTkwaTNHX3F5cGZPUTZ6bHBYd0NVNlJKWEpoZkpxOXd0aW9FdE04UGVhMms1TFJPSTUwdG1GcElaUGh1M0VvVExMaHRzcWFwWWVFTTBzSHJuX1lvTE5HNmhWckl6Zm1LdzRyTmRxUk83cTlEMlM5QUF3?oc=5"
+    },
+    {
+     "titulo": "BB Seguridade (BBSE3) pagará R$ 41,7 mil em dividendos",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-24T13:01:56+00:00",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOd1VKU0xvazI0MEh1R21oQ3VxQk9iemJmMmFURV9XbmF3amdrV2dSQTlETlozb0FUc0prWXdBa0t4TGxOdzNtOXRLMTJMSXZFYVJYWkNSU1RQOHFKLWdCbkhwNzB4NDBSTnp6MV9QMEtCN2RKMFhvMmhDcmpGc0RFYXRUc1lWOHFHYWVsS1JMc1dxUnBDY05XQ095NWNNaXM?oc=5"
+    },
+    {
      "titulo": "BBSE3: alguns analistas começaram a mudar de lado",
      "fonte": "Acionista.com.br",
      "data": "2026-12-24T03:49:59+00:00",
@@ -845,18 +857,6 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-23T10:45:32+00:00",
      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVExOZDJxem1pamJZOVppTlR0dHV2YVV0SWZTdFZETUd2WHZ2NHREem1tOWhIaXlSRHlkVi1vQmxwSUJTbThTeHF0M1hSelZGYjhsaTB6UmJmX0w0UUdEbU92Mi1TVTVQNGpjSzM2cDVXeW9PUkRIQk9JaUI2ZHFTaHQycDZnWjZNSGlJenR4ZU1VWjJEOXRyN3lFZnpyT0hCT3hoN2JzZGgwRGF6aDNzQTRR?oc=5"
-    },
-    {
-     "titulo": "Cotações em Tempo Real: Bolsa de Valores, Ações, Criptomoedas, FIIs",
-     "fonte": "Money Times",
-     "data": "2026-12-22T08:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1uVTktRGtFT1NIankyWlUxTkN0WXphV05mVmt1SGt4eDJVdF9Rd1JBRTNpU2F4TjlGSV9DZ0laWHpOWWFadHo2Nm9iYm1mZDBs?oc=5"
-    },
-    {
-     "titulo": "BB Seguridade (BBSE3) vai distribuir 100% do lucro de 2026: quanto os acionistas podem receber?",
-     "fonte": "O Petróleo",
-     "data": "2026-12-21T23:41:54+00:00",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPemowMjA4M3UyMUxubGItSmFKanpnTVg1NnJSNDljUEtXMUdHMWphQXBGNTZDYmFvMnJkeHM2X0NucC1ZNHp1ck9xX0NBbWdDaUJHdWFDMUF4ZF96eEdTYlZ5MmNfaGxzdTNtdXBxUDBSZmhLLXJ5Y3NZbGdwQUNPOEgwSVVhdHlrbW9qdDlybUJWNW9tQkM5TjdyZVYxSlNSSjg5NW8wUU0yRXBNQnZFVXNqTjNjaTA?oc=5"
     }
    ],
    "proventos": [
@@ -963,6 +963,12 @@
    ],
    "noticias": [
     {
+     "titulo": "BTLG11: uma nova fonte de lucro surpreendeu investidores",
+     "fonte": "Acionista.com.br",
+     "data": "2026-12-23T22:43:32+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQV3lNdzItWUYyUXVmS2N4aUZwYlpZcDNpQXNvazlmN0xVak1ZeVFHeXd5R3VZa3VxRkRnaDR4MHRWSDlJbGl1VGVxM3RqclRiSTRjRjFlT2ZQcTJZRGNUeEw3VV9sRkx3Mmw2NEJDaC1sVWpSV1ZlYndaTHpQWm1pbEUxRUdKVDhw?oc=5"
+    },
+    {
      "titulo": "FIIs, Fiagros e FI-Infra: 12 fundos pagam rendimentos nesta quarta-feira (23)",
      "fonte": "melhorinvestimento.net",
      "data": "2026-12-23T15:27:20+00:00",
@@ -991,12 +997,6 @@
      "fonte": "Acionista.com.br",
      "data": "2026-12-22T19:34:33+00:00",
      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZZVpnYXpZM1JhUG5FcThNQ0NuSDRXUVJBMlBGYnF0ei1DVUYtVXo2N3VjQWxxaDRMMVh1NGh3cWtGNEJybUVoYk5ZYS1rRzZmQjRKU01pSDZyYlN5dHFuZVdVV3pNdWdmTnNNYkJ3N1JNZw?oc=5"
-    },
-    {
-     "titulo": "TRXF11 sobe 1,28% e movimenta R$ 39,8 milhões",
-     "fonte": "Fiis",
-     "data": "2026-12-22T02:36:24+00:00",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1wYTJHQnZkaG9jb0d5N0xNbkhoXzdBU3FEdXUxNlZoM3Y4ZnVJN2lHaHQ1azh5bkloSzRYRkVJY190Q3hNa3g5ZVZoeEVDYTBLUGw0dFhZWHhRVGpjNEJLV0dOckxvSDRUYUk5dEdIUjVKZUludzBrUEM3QQ?oc=5"
     }
    ],
    "proventos": [
@@ -1116,10 +1116,16 @@
      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pWFNKVHRtUDdyMWdLRzlPQldzNUdmVkh0clN6TU1KR3cyUmtUQ1NhbE1HU1BMdFVkWFhkN24tTUhsc2lxcm9kQlBQcWJZeFdSZUVzOFBUVkxJS1FyMzM5M2JrR0UyVG9BS2dzYU0zS2c0dw?oc=5"
     },
     {
-     "titulo": "HGLG11 aumenta resultado em 20% e mira nova incorporação em 2027",
+     "titulo": "HGLG11 eleva lucro em 20% e mira nova incorporação em 2027",
      "fonte": "Fiis",
      "data": "2026-12-21T13:35:11+00:00",
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMmR6VzlYSVB3MHdzTS1XdGZGbzQtTlpDOHFrcEwyNEVYQkJ2NmRmLVFHcW1RQ0FQNndNS2NSOVh1Qk84b1RGUG9pUVRzTFlyVGZMbnhzbUg3aWE0eHVhWm9DSDJYV1Y5d0p0TzRYcFB6STBWemNacFluZ0h2YzM4aw?oc=5"
+    },
+    {
+     "titulo": "IRIM11 lucra R$ 26,24 milhões e explica aumento no resultado",
+     "fonte": "Fiis",
+     "data": "2026-12-20T17:30:13+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONjNVSEVTR0Nra2V3VmNHX0p6cDJQRTQ4Wk5NcUhocDBDNHBLbTZkVFlJaEpOY0RpN1RwdWtaWUUydTM3aFlqVXJqV0hpX3BnMGVtM3pfQUxpZWhVTlM1Z281SlB2UHVaTG0tcVhrRU5nRl8yVDhwb0FkZFFXUXlqOWNCRFlBOXh5U3VUY0ltUQ?oc=5"
     },
     {
      "titulo": "HGLG11 e HGRU11 passam por ajuste de índice",
@@ -1138,12 +1144,6 @@
      "fonte": "Fiis",
      "data": "2026-12-18T12:43:12+00:00",
      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9aSm9XaE1qNDVOcTU0SEJsZXpYUHdFX3VYXy1ranlzVGE0TkUzTS0wUG5nUnEtTkJyMUFHVjlwa0JaMmxydURKVlpDVzFYMGVNR182S3dHR1BDOHFjT2RGdFZOdGFBTXFvZmxNaEdiS093SGYxWUhEeHNGRVd2dw?oc=5"
-    },
-    {
-     "titulo": "Fato relevante HGLG11: rebalanceamento de índice pode ajustar a carteira do fundo",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-17T23:03:11+00:00",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQLTNlVEJVNDVFWjV1cS1aRU9SeE5tT0ZIcHRibXUzZXlVN2RSSTUwMGN5cVlrRFFSSVNUWHJ3MUJ3cTVqWm5YRWprczdhdzhDdElTV1B0dEc4dEkxWW1xWXpKOWhsTUJzQ3lrME93akozZW1NcEVfRlpidG1CMklFR1NraXJPVkdDS19CZjJ5a21GUDF4T3FrQVJyeEs1QXoyLUxQR09QZTdvNjVKWGhtWV9uY3lJVGg2OGtxc2FWNHpJQjZTaXc?oc=5"
     }
    ],
    "proventos": [
@@ -1329,40 +1329,40 @@
    ],
    "noticias": [
     {
-     "titulo": "Arsenal estuda nova investida por Vini Jr. em janeiro, e Real aceitaria até empréstimo",
+     "titulo": "Atlético-MG capta R$ 450 milhões em fundo para refinanciar dívida da Arena MRV",
      "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T17:12:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9BVHdLS0JoeHBlaE9VVDlYRVNaY1dFZC1DSWdudG1jTFVlWFY5VGd0LTBMeDhqd3NfbWZ1R2RBcWxJRnBxYlZpRFkyRS1MbDZJRm5JRGNyWW9PTko5WlZVZ3lON0U4ZDFXYTB5Qk1iRWRPczg?oc=5"
+     "data": "2026-12-24T19:40:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd25kRTdlT0wyNlBldWgzNDYwdnVwdXhiUUVFWEd4NmIzQktRcEw5VU5OWmJkcVFFUFFEaWxrR0ZZdzl5TkR0NjZyQnU5bF9fQ1pCdjdMaHBibTc2anpqVVdEd1VnaVhsbDM0TmVobVBneWNpTUwzWDBCWkU2RDFiRDV6dXh2MW55?oc=5"
     },
     {
-     "titulo": "Visa Manaus inspeciona 30 supermercados na operação Natal com Saúde e não apreende produtos",
+     "titulo": "ONU terá uma mulher no comando pela primeira vez em 81 anos, ainda que de forma interina",
      "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T17:10:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5oZUVMbndDTGtJcll0TnlZTi1Yc1laUklrUVVGOUVfMEsxVXA4YXlnbkFJejZ2UVYwd0hfRFc0WWhJZFhNY0lwVDNrVVNTTkgxc2VlN3FLQWMweUdUSk5VTlVld3FlWU1kcEdaSnhXNlBtb0FxaXhYY0xKeWY?oc=5"
+     "data": "2026-12-24T19:28:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbEJEeE42dGZJOXNPUk9vTEZ5TUx4YVFGUHJWNWRWZUxCdkhEUmtjT3BKR3Z4UHpYVFFnX0xUWHNiZXV0d1JfNDZCZ2NsdE5SRWY0VTRCZG9EdU5YSThRczlFc042azJLcDRfekw1XzBKaWtjYVJleHRiZkhxTGRKSHdhLWxFZ0ZyZFdJcg?oc=5"
     },
     {
-     "titulo": "Procon Manaus retira 234 produtos e apreende 50,75 kg de alimentos impróprios na operação Natal",
+     "titulo": "Justiça suspende novos índices do ICMS para 57 municípios do Amazonas e mantém tabela atual em 2027",
      "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T15:42:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBYWlFHaUdHME1PTnFzYnBUZ2ROWW9lekFNWUdYU2ZvZE5sbDBGSVJ1Ymc2aUd5cFQtNlBuREJDN2hqVnlSbXFfVGlZbjFselcyam1UWFlPclltMkRfQnJpY2Vka3I5bVFpTUxKZEJ5TGxIVDlZU3ZF?oc=5"
+     "data": "2026-12-24T19:26:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdk1DX3VISGdjTlJIdnJUX2gtUnc5Vndhdi1EcFpSQWRXWHpaUmVKRkNseURwZWJNczB1SEtNWEUtRktoajMtSXhORlY1N0ROLUp4ZWg0dmt0NWhWM2JETkpZMmJUbXlqQldQLWJkQXRWUUZMOFdPdHlGWERlWWJWMWFTSDduLVRUZ2NEX0p3?oc=5"
     },
     {
-     "titulo": "Dois jovens morrem em acidente de jet ski após colisão com flutuante em Manaus",
+     "titulo": "Ingresso para Flamengo x Portuguesa-RJ em Manaus começa em R$ 250 e chega a R$ 1.500 no camarote",
      "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T14:32:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRjJwdGVJWElhbTljdGNLdGNRMWxIMHdON0NwTTF5RnQxVGN4UGZZOGNvaF9GRUMzcFdUdGdjSnZaaEZ4dmRwUUpiSFZzMVdVVF8zRUNIQTRkVWhLb0MxekZEaHB2aG1aV2lCd3k4ZXlheDJ1WGoyZ0Y0Z2Y4RTl3X3pZVEtEdUdtbjBBUjJCeE10ajRYYkVJekx1ejdpclVLZ0lFVE50SVZRSjRscE1rdVZ1d25NeXUtd2tB?oc=5"
+     "data": "2026-12-24T19:21:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRVU2Z2x2T2FMVVdQb0ZoUlRKQmxqcWRSMjVlenI2WWZ4ZWVNcDl6bVpabjFCVldJV0M5QXZyaU04dDl5TUlodXludENEMGxvTnFyX21TOEdTZHNYaVhSM3dSbDJORW1ScEpSZ052amF5UVhoV0s4emJpLWZOckVjeURIYzE?oc=5"
     },
     {
-     "titulo": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+     "titulo": "Omar Aziz recebe prefeitos e lideranças na antevéspera de Natal e Renato Júnior visita governador eleito",
      "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T14:20:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWC1sSVR2aEZnOXY0VTZtSm55U0toODk5bUV2dDFaTlJHREpwRG9yRUwzRDVYZ0FKZl91MW9yNTlFaWJ6RXhsU1gxTDFfeTZnS3FqVTRzRGdvZWlJZXdqc0J5U1pKcXJrOEhfdU5ISTB1THI0TnRmazJ1dFBxWXJfVnhHYjUtdGNmU29BQ1k3WDZGQldaTG1XTFJtY0k?oc=5"
+     "data": "2026-12-24T19:15:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTHI1dW5CQXVfZjFlNDFWSExUMzMxbWxjQ25Ea1N4UExFaHU4WkVpQUtWUkhkejZFeUg0Rm94UGc4RGRpaDZPRDF0bVVhVllxeEgwSXRpTGhjVEtRZXd0VU9nRTFBbkFYRXNIbUFkbWhSTjJLZlMzQTFjNzZiUU1NT3hyeUFtZw?oc=5"
     },
     {
-     "titulo": "Ibovespa sobe com anúncio da equipe econômica de Luiz Carlos Trabuco e recuperação das ações antes do Natal",
-     "fonte": "ADVFN",
-     "data": "2026-12-24T10:55:39+00:00",
-     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNOUV4VDYyT1Vhd0x4QnZKYTA2N0Y3NHBveTNDMUR5elVNODUyOEhHVWY4bnRYUGpKTFlrXzJCX3JRRE5FYVg3R0RqZGdCWlRCeloyaVJjUUpvdkw4NzB4VFhKSFFMWWkzRHBLRHF1RnkwX010VUJfR293eUsweEJrSFVkLURlMF9hVGlUcDRBQnZRcVk?oc=5"
+     "titulo": "Papai Noel percorre rios de barco para levar presentes a crianças ribeirinhas no Amazonas",
+     "fonte": "O Chefão da Notícia",
+     "data": "2026-12-24T19:14:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ2puSVNsNlRoYW94N1R0Y1VqNzlZbTJDV3pGSFFnUkRtVnNVZDNKSkVRM0hHeGczdHgtOXEtdU1aTEs2dWhmVTBoaVY1djdBeUpjRkxnT19KYnNHeUxYNktGdlM3cC1WNHN2NTktSFhZVVJUZEFQam1HNV9Fa2h2M29rLTE?oc=5"
     }
    ],
    "proventos": [
@@ -2495,16 +2495,16 @@
    ],
    "noticias": [
     {
-     "titulo": "Ações e FIIs: o risco escondido na diversificação",
-     "fonte": "Fiis",
-     "data": "2026-12-24T17:40:10+00:00",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4ySlI4TXZYcDRjZ1R3NkhlOGFOalh4TkJ6S001TWFLbk5mWHpveG9zdG56ckVSZEVMdFljbDhNUmZmRWVXdGd1LW9hZjJiVnotZmROT1FtSDFSZmlrS253LWRhNlh0eS1sZGlvOHJCR1FXRkxpT3loc2tkQQ?oc=5"
-    },
-    {
      "titulo": "SNEL11 sobe 3,75% na quarta-feira após pagamento de dividendos",
      "fonte": "Fiis",
      "data": "2026-12-24T16:10:59+00:00",
      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPb01FRGlIY0VJVUZ3cmVpZTNCc1RTVG1EeDQ5dXpNeVdKR2VqSlNiVTNId0s3dTI1NEsybHpFbGVNN0cyUUJTN0VfT3N4N1A2RUJYajQ1c21HdzBsTEFjMll2eXUtVmY4ZjhRZjJrVHZreXNkUE5PaHZUT0JMQWdIWVVFX09UbDJKN0F6R3Q4T1JrWHJz?oc=5"
+    },
+    {
+     "titulo": "IBBP11 tem valorização de 15,28% após reavaliação de ativos",
+     "fonte": "Fiis",
+     "data": "2026-12-24T14:02:31+00:00",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrdXNMSnM5ZkxmN0pkd2xOVUFzNmYzZVlQQktqLW1KUmROOXZBcGt4bXZkVFhzOGROTTFkalo1RUgyZG1PUERrT2MtWG1GQm1NOTNLVzl6ZWp2c1lUbXR0UTRLSF92M0NEMEh0YS1mallURlQ0OXc?oc=5"
     },
     {
      "titulo": "como a compra de imóveis com cotas afeta dividendos",
@@ -2661,6 +2661,12 @@
     }
    ],
    "noticias": [
+    {
+     "titulo": "Taesa (TAEE11) ou ISA Energia (ISAE4): qual paga o maior dividendo?",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-22T00:30:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRzkwS3RFQmlzcU9xQkRNa0dBSENLSXdQX1JVZFJYRkZLaE1tS3BYVG44eUd2UlBmVk9BZGFjRUIyOHItSGdYejNUUnRWS3hULXlfdWVVSGppczBvZnI1Sy1KMVctU21WYzFEbkhOalRIMlM1ZWl2LUNHR0t1VEtjU3FtUnJzV3pORDIweko1bFpwdTR1eXY2SnVhNXA0WU9hZmc?oc=5"
+    },
     {
      "titulo": "Cemig ou Taesa: qual elétrica pagou mais dividendos e quais são os riscos para 2027?",
      "fonte": "O Petróleo",
@@ -2859,14 +2865,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-24T19:31:36.025997+00:00",
-   "sucesso": "2026-12-24T19:31:36.025997+00:00",
+   "tentativa": "2026-12-24T21:18:29.989227+00:00",
+   "sucesso": "2026-12-24T21:18:29.989227+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-24T19:31:36.025997+00:00",
-   "sucesso": "2026-12-24T19:31:36.025997+00:00",
+   "tentativa": "2026-12-24T21:18:29.989227+00:00",
+   "sucesso": "2026-12-24T21:18:29.989227+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2877,8 +2883,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-24T19:31:36.025997+00:00",
-   "sucesso": "2026-12-24T19:31:36.025997+00:00",
+   "tentativa": "2026-12-24T21:18:29.989227+00:00",
+   "sucesso": "2026-12-24T21:18:29.989227+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2889,8 +2895,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-24T19:31:36.025997+00:00",
-   "sucesso": "2026-12-24T19:31:36.025997+00:00",
+   "tentativa": "2026-12-24T21:18:29.989227+00:00",
+   "sucesso": "2026-12-24T21:18:29.989227+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
