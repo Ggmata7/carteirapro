@@ -1446,7 +1446,7 @@ function abrirDetalhes(t) {
     if (x.cotistas) ind.push(['Cotistas', x.cotistas.toLocaleString('pt-BR')]);
     if (x.patrimonio) ind.push(['Patrimônio do fundo', 'R$ ' + (x.patrimonio / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mi']);
   }
-  if (m && m.qtd > 0) { ind.push(['Sua posição', `${fmtQtd(m.qtd)} un • ${fmtBRL(m.valorAtual)}`]); ind.push(['Seu preço médio', fmtBRL(m.pm)]); }
+  if (m && m.qtd > 0 && !rf) { ind.push(['Sua posição', `${fmtQtd(m.qtd)} un • ${fmtBRL(m.valorAtual)}`]); ind.push(['Seu preço médio', fmtBRL(m.pm)]); }
   const provs = x ? [...(x.proventos || [])].reverse().slice(0, 8) : [];
   const ns = itensNoticias([t], 12);
   const hist = ((x && x.historico) || []).filter(p => num(p[1]) > 0);
