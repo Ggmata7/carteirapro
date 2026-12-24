@@ -3,9 +3,10 @@
 CarteiraPro - coletor de dados de mercado (roda no GitHub Actions).
 
 Fontes gratuitas, sem dado pessoal:
-  - Yahoo Finance: cotação e proventos dos últimos 12 meses (ações, FIIs, Fiagro, FI-Infra)
+  - Yahoo Finance: cotação, histórico semanal e proventos dos últimos 12 meses (ações, FIIs, Fiagro, FI-Infra)
   - brapi.dev: proventos com data de pagamento (PETR4, VALE3, ITUB4, MGLU3 grátis; demais com BRAPI_TOKEN pago)
   - Banco Central (SGS): Selic meta, CDI, IPCA 12 meses
+  - B3 (empresas listadas): dividendos e JCP das ações, com data de pagamento
   - B3 / FNET: avisos estruturados de rendimentos dos fundos (Data-Com, valor, pagamento) e documentos oficiais
   - CVM: valor patrimonial por cota dos FIIs (informe mensal) e FI-Infra (informe diário); fatos relevantes das companhias (IPE)
   - Tesouro Transparente: taxas e preços dos títulos do Tesouro Direto
@@ -123,6 +124,12 @@ def macro_bcb():
     return out
 
 
+def semanal(hist):
+    """Último fechamento de cada semana: suficiente para o gráfico de 12 meses e bem leve."""
+    semanas = {d.isocalendar()[:2]: [iso(d), round(c, 2)] for d, c in hist}
+    return [semanas[k] for k in sorted(semanas)]
+
+
 def yahoo(ticker):
     j = http_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA?range=1y&interval=1d&events=div', tentativas=2)
     r = j['chart']['result'][0]
@@ -130,6 +137,7 @@ def yahoo(ticker):
     preco = m.get('regularMarketPrice')
     ant = m.get('chartPreviousClose') or m.get('previousClose')
     closes = (r.get('indicators', {}).get('quote') or [{}])[0].get('close') or []
+    hist = [(dt.datetime.fromtimestamp(s, dt.timezone.utc).date(), c) for s, c in zip(r.get('timestamp') or [], closes) if c]
     closes = [c for c in closes if c]
     if len(closes) >= 2:
         ant = closes[-2]
@@ -143,6 +151,7 @@ def yahoo(ticker):
         'variacaoDia': round((preco / ant - 1) * 100, 2) if preco and ant else None,
         'nome': m.get('longName') or m.get('shortName'),
         'proventos': sorted(provs, key=lambda p: p['dataCom']),
+        'historico': semanal(hist),
     }
 
 
@@ -167,6 +176,30 @@ def brapi_dividendos(ticker):
         if not (lim0 <= d <= lim1):
             continue
         out.append({'dataCom': dc, 'dataPgto': (c.get('paymentDate') or '')[:10] or None, 'valor': round(float(c.get('rate') or 0), 6), 'tipo': c.get('label') or '', 'fonte': 'brapi'})
+    return sorted(out, key=lambda p: p['dataCom'])
+
+
+B3_CIA = 'https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetListedSupplementCompany/'
+ISIN_TIPO = {'3': 'ACNOR', '4': 'ACNPR', '5': 'ACNPA', '6': 'ACNPB', '11': 'CDAM'}
+
+
+def b3_proventos(ticker):
+    """Dividendos e JCP oficiais de uma ação (Data-Com, pagamento, valor bruto e tipo)."""
+    corpo = base64.b64encode(json.dumps({'issuingCompany': ticker[:4], 'language': 'pt-br'}).encode()).decode()
+    j = http_json(B3_CIA + corpo, tentativas=2)
+    if isinstance(j, str):
+        j = json.loads(j)
+    cia = (j[0] if isinstance(j, list) else j) if j else {}
+    marca = ISIN_TIPO.get(ticker[4:])
+    out, lim0, lim1 = [], HOJE - dt.timedelta(days=400), HOJE + dt.timedelta(days=400)
+    for c in cia.get('cashDividends') or []:
+        com, pg = br_para_date(c.get('lastDatePrior') or ''), br_para_date(c.get('paymentDate') or '')
+        valor = num(str(c.get('rate') or '').replace('.', '').replace(',', '.'))
+        if not marca or marca not in (c.get('assetIssued') or c.get('isinCode') or '') or not com or not valor or not lim0 <= com <= lim1:
+            continue
+        rot = (c.get('label') or '').upper()
+        tipo = 'JCP' if 'JRS' in rot or 'JUROS' in rot else 'Dividendo' if 'DIVID' in rot else rot.capitalize()
+        out.append({'dataCom': iso(com), 'dataPgto': iso(pg) if pg and pg.year < 9999 else None, 'valor': round(valor, 6), 'tipo': tipo, 'fonte': 'B3'})
     return sorted(out, key=lambda p: p['dataCom'])
 
 
@@ -317,8 +350,29 @@ def tesouro():
     return {'data': iso(ult), 'titulos': out}
 
 
-def noticias(ticker, n=6):
-    q = urllib.parse.quote(f'"{ticker}" when:14d')
+# Como cada empresa ou fundo aparece nas manchetes. Para os demais, o nome sai do cadastro do Yahoo.
+APELIDOS = {'BBAS': ['Banco do Brasil', 'BB'], 'BBDC': ['Bradesco'], 'ITUB': ['Itaú'], 'VALE': ['Vale'], 'BBSE': ['BB Seguridade'], 'TAEE': ['Taesa'], 'PETR': ['Petrobras'], 'BTLG': ['BTG Pactual Logística'],
+            'HGLG': ['Pátria Log', 'CSHG Logística'], 'KNCA': ['Kinea Crédito Agro'], 'KNCR': ['Kinea Rendimentos'], 'JURO': ['Sparta Infra'], 'SNEL': ['Suno Energias Limpas'], 'MXRF': ['Maxi Renda'], 'ITSA': ['Itaúsa'],
+            'WEGE': ['WEG'], 'B3SA': ['B3'], 'ABEV': ['Ambev'], 'EGIE': ['Engie'], 'CMIG': ['Cemig'], 'SANB': ['Santander'], 'CPLE': ['Copel'], 'SAPR': ['Sanepar'], 'XPML': ['XP Malls'], 'VISC': ['Vinci Shopping']}
+GENERICAS = {'fundo', 'de', 'do', 'da', 'e', 'investimento', 'investimentos', 'imobiliário', 'imobiliario', 'imobiliaro', 'fii', 'fiagro', 's.a.', 'sa', 's/a', '-', 'companhia', 'cia', 'cia.', 'banco'}
+
+
+def termos(ticker, nome=None):
+    raiz = ticker[:4]
+    if raiz in APELIDOS:
+        return [ticker, raiz] + APELIDOS[raiz]
+    ps = [p for p in re.split(r'\s+', nome or '') if p and p.lower() not in GENERICAS]
+    return [ticker, raiz] + ([' '.join(ps[:2])] if ps and ps[0].upper()[:4] != raiz else [])
+
+
+def relevante(titulo, lista):
+    return any(re.search(r'(?<!\w)' + re.escape(t) + r'(?!\w)' if len(t) < 5 or t == lista[0] else re.escape(t), titulo) for t in lista)
+
+
+def noticias(ticker, nome=None, n=6):
+    nomes = termos(ticker, nome)
+    busca = ' OR '.join(f'"{t}"' for t in [ticker] + [t for t in nomes[2:] if len(t) > 4])
+    q = urllib.parse.quote(f'({busca}) when:14d')
     txt = http(f'https://news.google.com/rss/search?q={q}&hl=pt-BR&gl=BR&ceid=BR:pt-419', tentativas=2)
     raiz = ET.fromstring(txt.encode('utf-8'))
     out, vistos = [], set()
@@ -328,7 +382,7 @@ def noticias(ticker, n=6):
         if fonte and titulo.endswith(' - ' + fonte):
             titulo = titulo[: -len(fonte) - 3]
         chave = titulo.lower()[:70]
-        if not titulo or chave in vistos:
+        if not titulo or chave in vistos or not relevante(titulo, nomes):
             continue
         vistos.add(chave)
         try:
@@ -340,28 +394,29 @@ def noticias(ticker, n=6):
     return out[:n]
 
 
-# ---------------------------------------------------------------- principal
 def mesclar_proventos(*listas):
-    """Junta proventos de várias fontes; para a mesma Data-Com e valor, a fonte oficial ganha."""
-    prio = {'B3/FNET': 3, 'brapi': 2, 'Yahoo': 1}
-    por_chave = {}
-    for lista in listas:
-        for p in lista or []:
-            k = (p['dataCom'], round(p['valor'], 4))
-            atual = por_chave.get(k)
-            if not atual or prio.get(p['fonte'], 0) > prio.get(atual['fonte'], 0):
-                novo = dict(p)
-                if atual and not novo.get('dataPgto'):
-                    novo['dataPgto'] = atual.get('dataPgto')
-                por_chave[k] = novo
-            elif atual and not atual.get('dataPgto') and p.get('dataPgto'):
-                atual['dataPgto'] = p['dataPgto']
-    # Yahoo às vezes repete com valor ajustado: se há oficial na mesma Data-Com, descarta o Yahoo
-    oficiais = {p['dataCom'] for p in por_chave.values() if p['fonte'] != 'Yahoo'}
-    res = [p for p in por_chave.values() if p['fonte'] != 'Yahoo' or p['dataCom'] not in oficiais]
-    return sorted(res, key=lambda p: p['dataCom'])
+    """Junta proventos de várias fontes; para a mesma Data-Com e valor, a fonte oficial ganha.
+    Parcelas iguais com datas de pagamento diferentes continuam separadas."""
+    prio = {'B3/FNET': 4, 'B3': 3, 'brapi': 2, 'Yahoo': 1}
+    todos = sorted((p for lista in listas for p in lista or []), key=lambda p: (-prio.get(p['fonte'], 0), p.get('dataPgto') is None))
+    res = []
+    for p in todos:
+        iguais = [x for x in res if x['dataCom'] == p['dataCom'] and abs(x['valor'] - p['valor']) < 0.0001]
+        if any(not p.get('dataPgto') or x.get('dataPgto') == p['dataPgto'] or x['fonte'] != p['fonte'] for x in iguais):
+            for x in iguais:
+                if not x.get('dataPgto'):
+                    x['dataPgto'] = p.get('dataPgto')
+            continue
+        res.append(dict(p))
+    # A fonte oficial da B3 lista tudo o que foi pago numa Data-Com: nela, as demais só sobram se ela não falar nada.
+    # O Yahoo soma ou ajusta valores: só vale para as Datas-Com que nenhuma outra fonte tem.
+    b3 = {p['dataCom'] for p in res if p['fonte'].startswith('B3')}
+    oficiais = {p['dataCom'] for p in res if p['fonte'] != 'Yahoo'}
+    res = [p for p in res if p['fonte'].startswith('B3') or (p['fonte'] == 'brapi' and p['dataCom'] not in b3) or (p['fonte'] == 'Yahoo' and p['dataCom'] not in oficiais)]
+    return sorted(res, key=lambda p: (p['dataCom'], p.get('dataPgto') or ''))
 
 
+# ---------------------------------------------------------------- principal
 def main():
     cfg = json.load(open(ARQ_ATIVOS, encoding='utf-8'))
     try:
@@ -392,22 +447,30 @@ def main():
         macro = ant.get('macro', {}); marcar('bcb', False, str(e)); log(f'BCB: {e}')
 
     # 2. Cotações + proventos (Yahoo) e proventos com pagamento (brapi)
-    ok_y = 0
+    ok_y, ok_b, acoes = 0, 0, [t for t, a in ativos_cfg.items() if a.get('classe') == 'Ação']
     for t in ativos_cfg:
         try:
             y = yahoo(t)
             s = saida[t]
-            for k in ('cotacao', 'cotacaoEm', 'variacaoDia', 'nome'):
-                if y.get(k) is not None:
+            for k in ('cotacao', 'cotacaoEm', 'variacaoDia', 'nome', 'historico'):
+                if y.get(k) not in (None, []):
                     s[k] = y[k]
             s['_yahoo'] = y['proventos']
             ok_y += 1
         except Exception as e:  # noqa: BLE001
             log(f'Yahoo {t}: {e}')
+            saida[t]['_yahoo'] = saida[t].get('proventos')  # sem a fonte hoje: mantém o que já se sabia
         b = brapi_dividendos(t)
         if b is not None:
             saida[t]['_brapi'] = b
+        if t in acoes:
+            try:
+                saida[t]['_b3'] = b3_proventos(t); ok_b += bool(saida[t]['_b3'])
+            except Exception as e:  # noqa: BLE001
+                log(f'B3 {t}: {e}')
+                saida[t]['_b3'] = [p for p in saida[t].get('proventos', []) if p['fonte'] == 'B3']
         time.sleep(0.6)
+    marcar('b3', ok_b > 0 or not acoes, f'{ok_b}/{len(acoes)}')
     marcar('yahoo', ok_y > 0, f'{ok_y}/{len(ativos_cfg)}')
 
     # 3. CVM: VP por cota (1x por dia)
@@ -457,7 +520,6 @@ def main():
     marcar('fnet', ok_f > 0 or not fundos, f'{ok_f}/{len(fundos)}')
 
     # 5. CVM IPE: fatos relevantes das ações (1x por dia)
-    acoes = [t for t, a in ativos_cfg.items() if a.get('classe') == 'Ação']
     if vencido('ipe', 20):
         try:
             docs = cvm_ipe(set(acoes))
@@ -471,7 +533,7 @@ def main():
     ok_n = 0
     for t in ativos_cfg:
         try:
-            saida[t]['noticias'] = noticias(t); ok_n += 1
+            saida[t]['noticias'] = noticias(t, saida[t].get('nome')); ok_n += 1
         except Exception as e:  # noqa: BLE001
             log(f'Notícias {t}: {e}')
         time.sleep(0.8)
@@ -488,7 +550,7 @@ def main():
     # 8. Consolidar proventos e indicadores
     lim_hist = iso(HOJE - dt.timedelta(days=400))
     for t, s in saida.items():
-        provs = mesclar_proventos(s.pop('_fnet', None), s.pop('_brapi', None), s.pop('_yahoo', None)) or s.get('proventos', [])
+        provs = mesclar_proventos(s.pop('_fnet', None), s.pop('_b3', None), s.pop('_brapi', None), s.pop('_yahoo', None)) or s.get('proventos', [])
         provs = [p for p in provs if p['dataCom'] >= lim_hist]
         s['proventos'] = provs
         ano = iso(HOJE - dt.timedelta(days=365))
@@ -514,7 +576,7 @@ def main():
     }
     os.makedirs(os.path.dirname(ARQ_SAIDA), exist_ok=True)
     with open(ARQ_SAIDA, 'w', encoding='utf-8') as f:
-        json.dump(resultado, f, ensure_ascii=False, indent=1)
+        json.dump(resultado, f, ensure_ascii=False, separators=(',', ':'))
     log(f'OK: {len(saida)} ativos, fontes: ' + ', '.join(f"{k}={'ok' if v.get('ok') else 'falhou'}" for k, v in fontes.items()))
 
 
