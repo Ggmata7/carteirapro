@@ -31,7 +31,7 @@ body { padding-bottom: calc(82px + var(--safe-bottom)); }
 .topo { padding-top: var(--safe-top); }
 .topo::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--safe-top); background: #09090b; }
 .travado, .travado body { overflow: hidden; }
-main > section:not(.hidden) { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+main > section:not(.hidden) { display: flex; flex-direction: column; gap: 16px; margin: 0 !important; }
 main > section > * { min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; }
 main > section > div:empty { display: none; }
 .dark .text-zinc-500 { color: #a1a1aa; }

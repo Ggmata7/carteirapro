@@ -4,7 +4,7 @@
   "description": "Ferramentas de desenvolvimento do CarteiraPro. O app publicado não precisa de nada disto.",
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node tools/build.mjs --conferir && node --test testes/ && python3 -m unittest discover -s testes"
+    "test": "node tools/build.mjs --conferir && node --test testes/app.test.mjs && python3 -B -m unittest discover -s testes"
   },
   "devDependencies": {
     "chart.js": "4.4.1",
