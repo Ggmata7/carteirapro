@@ -23,6 +23,7 @@ function fmtDc(s) { const d = parseISO(s); return d ? `${String(d.getDate()).pad
 const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 function fmtDs(s) { const d = parseISO(s); return d ? `${DIAS[d.getDay()]}, ${fmtDc(s)}` : '-'; }
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const fmtN2 = v => num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtCurto = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 function fmtMes(ym) { const [y, m] = String(ym).split('-').map(Number); return m ? `${MESES[m - 1]}/${String(y).slice(2)}` : ym; }
 function diasEntre(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 864e5); }
@@ -1004,7 +1005,7 @@ function renderCarteira(s) {
       <span class="flex-1 min-w-0">
         <span class="flex items-center justify-between gap-2"><span class="font-bold">${esc(a.ticker.replace(/^RF-/, ''))}</span><span class="font-bold">${fmtBRL0(m.valorAtual)}</span></span>
         <span class="flex items-center justify-between gap-2 text-[11px] text-zinc-500 mt-0.5"><span class="truncate">${rf ? esc(a.nome) : `${fmtQtd(m.qtd)} un • PM ${fmtBRL(m.pm)}`}</span><span class="shrink-0 font-semibold ${m.varPct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(m.varPct, true)}</span></span>
-        <span class="flex items-center gap-2 mt-1.5"><span class="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800"><span class="block h-full rounded-full" style="width:${(p / maxPeso * 100).toFixed(0)}%;background:${p > state.aporte.limiteAtivo ? '#f43f5e' : CORES_CLASSE[a.classe]}"></span></span><span class="text-[10px] text-zinc-500 w-9 text-right">${p.toFixed(1)}%</span></span>
+        <span class="flex items-center gap-2 mt-1.5"><span class="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800"><span class="block h-full rounded-full" style="width:${(p / maxPeso * 100).toFixed(0)}%;background:${p > state.aporte.limiteAtivo ? '#f43f5e' : CORES_CLASSE[a.classe]}"></span></span><span class="text-[10px] text-zinc-500 w-9 text-right">${fmtPct1(p)}</span></span>
         <span class="flex justify-between text-[10px] text-zinc-500 mt-1"><span>${varDia}</span><span class="text-emerald-500 font-semibold">${fmtBRL(m.rendaMensal)}/mês</span></span>
       </span>
     </button>`;
@@ -1022,7 +1023,7 @@ function renderRadar(s) {
     <div class="flex items-center gap-3 p-3 rounded-2xl tile">
       ${avatar(r)}
       <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><strong>${esc(r.ticker.replace(/^TESOURO-/, 'Tesouro '))}</strong><span class="font-bold">${rf ? esc(rotuloRF(r.rf)) : fmtPreco(r.cotacao)}</span></div>
-      <p class="text-[11px] text-zinc-500 truncate">${rf ? '' : `DY ${fmtPct1(r.dy12m)}${r.pvp ? ' • P/VP ' + num(r.pvp).toFixed(2) : ''} • `}${esc(r.nota || r.exposicao)}</p></div>
+      <p class="text-[11px] text-zinc-500 truncate">${rf ? '' : `DY ${fmtPct1(r.dy12m)}${r.pvp ? ' • P/VP ' + fmtN2(r.pvp) : ''} • `}${esc(r.nota || r.exposicao)}</p></div>
       <div class="flex flex-col gap-1">${rf ? '' : `<button type="button" data-noticias="${esc(r.ticker)}" class="text-violet-500 p-1"><i data-lucide="info" class="w-4 h-4"></i></button>`}<button type="button" data-radar-edit="${esc(r.ticker)}" class="text-zinc-500 p-1"><i data-lucide="pencil" class="w-4 h-4"></i></button></div>
     </div>`; }).join('');
 }
@@ -1132,9 +1133,9 @@ function montarRec(c, valor, s, chave) {
       novoPM = (m.custoTotal + total) / (m.qtd + cotas);
       motivo = c.desc > 1
         ? `Cotação ${fmtPreco(preco)} está ${fmtPct1(c.desc)} abaixo do seu PM (${fmtBRL(m.pm)}). Comprando ${cotas}, o PM cai para ${fmtBRL(novoPM)}.`
-        : `Peso atual ${fmtPct1(c.peso)}, dentro do limite de ${state.aporte.limiteAtivo}%. DY ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${a.pvp.toFixed(2)}` : ''}.`;
+        : `Peso atual ${fmtPct1(c.peso)}, dentro do limite de ${state.aporte.limiteAtivo}%. DY ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${fmtN2(a.pvp)}` : ''}.`;
     } else {
-      motivo = `${a.nota || ''} Hoje você tem ${fmtPct1(c.pe)} em ${a.exposicao}. DY ref. ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${a.pvp.toFixed(2)}` : ''}.`;
+      motivo = `${a.nota || ''} Hoje você tem ${fmtPct1(c.pe)} em ${a.exposicao}. DY ref. ${fmtPct(a.dy12m)}${a.pvp ? `, P/VP ${fmtN2(a.pvp)}` : ''}.`;
     }
   }
   return { ticker: a.ticker, nome: a.nome, classe: a.classe, origem: c.origem, cotas, preco, total, novoPM, renda, motivo, chave };
@@ -1441,7 +1442,7 @@ function abrirDetalhes(t) {
     if (x.dy12m != null) ind.push(['DY 12 meses', fmtPct(x.dy12m)]);
     if (x.proventos12m) ind.push(['Proventos 12 meses', 'R$ ' + num(x.proventos12m).toLocaleString('pt-BR', { maximumFractionDigits: 4 }) + '/cota']);
     if (x.vpCota) ind.push(['Valor patrimonial/cota', fmtPreco(x.vpCota) + (x.vpData ? ' (' + fmtMes(ym(x.vpData)) + ')' : '')]);
-    if (x.pvp) ind.push(['P/VP', num(x.pvp).toFixed(2)]);
+    if (x.pvp) ind.push(['P/VP', fmtN2(x.pvp)]);
     if (x.dyMesCVM) ind.push(['DY do mês (CVM)', fmtPct(x.dyMesCVM)]);
     if (x.cotistas) ind.push(['Cotistas', x.cotistas.toLocaleString('pt-BR')]);
     if (x.patrimonio) ind.push(['Patrimônio do fundo', 'R$ ' + (x.patrimonio / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mi']);

@@ -1,5 +1,5 @@
 // CarteiraPro: abre na hora, com ou sem internet. A versão do cache é atualizada por "npm run build".
-const CACHE = 'carteirapro-v3.0.0-fa998b33';
+const CACHE = 'carteirapro-v3.0.0-1f0b60a1';
 const SHELL = ['./', './index.html', './app.css', './app.js', './lib/chart.umd.min.js', './lib/icones.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 // cache: 'reload' ignora o cache HTTP do navegador, para nunca misturar arquivos de versões diferentes.

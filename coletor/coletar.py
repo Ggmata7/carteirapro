@@ -117,7 +117,7 @@ def num(v):
 def macro_bcb():
     out = {}
     for chave, cod in (('selic', 432), ('cdi', 4389), ('ipca', 13522)):
-        j = http_json(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.{cod}/dados/ultimos/1?formato=json')
+        j = http_json(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.{cod}/dados/ultimos/1?formato=json', headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
         it = j[-1]
         out[chave] = float(it['valor'].replace(',', '.'))
         out[chave + 'Data'] = iso(br_para_date(it['data']))
