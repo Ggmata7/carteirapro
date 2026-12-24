@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T22:44:52.136200+00:00",
+ "geradoEm": "2026-12-24T23:48:09.178035+00:00",
  "macro": {
   "selic": 13.75,
   "selicData": "2027-01-27",
@@ -823,12 +823,6 @@
    ],
    "noticias": [
     {
-     "titulo": "BBSE3 ou CXSE3: qual vale a pena comprar agora?",
-     "fonte": "ativovirtual.com.br",
-     "data": "2026-12-24T18:49:21+00:00",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVzZRQjJyVmNrMkM0OVVSa1J4cm5ySTRsZnVGbjkwQkZjUm5tNDFrQ2tDU3JQX01VMmZHbEZDQlZWbTkwaTNHX3F5cGZPUTZ6bHBYd0NVNlJKWEpoZkpxOXd0aW9FdE04UGVhMms1TFJPSTUwdG1GcElaUGh1M0VvVExMaHRzcWFwWWVFTTBzSHJuX1lvTE5HNmhWckl6Zm1LdzRyTmRxUk83cTlEMlM5QUF3?oc=5"
-    },
-    {
      "titulo": "BB Seguridade (BBSE3) pagará R$ 41,7 mil em dividendos",
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-24T13:01:56+00:00",
@@ -857,6 +851,12 @@
      "fonte": "ativovirtual.com.br",
      "data": "2026-12-23T10:45:32+00:00",
      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVExOZDJxem1pamJZOVppTlR0dHV2YVV0SWZTdFZETUd2WHZ2NHREem1tOWhIaXlSRHlkVi1vQmxwSUJTbThTeHF0M1hSelZGYjhsaTB6UmJmX0w0UUdEbU92Mi1TVTVQNGpjSzM2cDVXeW9PUkRIQk9JaUI2ZHFTaHQycDZnWjZNSGlJenR4ZU1VWjJEOXRyN3lFZnpyT0hCT3hoN2JzZGgwRGF6aDNzQTRR?oc=5"
+    },
+    {
+     "titulo": "CXSE3, BBSE3, SAPR4 e CEAB3: dividendo alto ainda decide a tese?",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-22T10:45:25+00:00",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaU9KYVBfeWZIelc2Y1pFZ29LUXZXSlVDVXFGd0pvOGs2T0R6aU45ZWpRVEI4UnRVYkp0MEQ1RnNMMlR6SUtOTHlRMVF3X0ttc0R6MWg1RWJkaGphTHhzNVN0YzBWUkdoQjJ6UVZyS2U1ODFjRnNOT1QwUXlFUUVpdkdSU2tlTVMtYTdyYlkxbkJtQUYyemRWenk0ZmN2V2dxbmdoMzNvRWlFTGM?oc=5"
     }
    ],
    "proventos": [
@@ -1329,6 +1329,12 @@
    ],
    "noticias": [
     {
+     "titulo": "PRF prende quatro com três armas de numeração raspada na BR-319 na véspera de Natal",
+     "fonte": "O Chefão da Notícia",
+     "data": "2026-12-24T22:24:00+00:00",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5kcTJOSi1venY1ZTQzWWlJb0QyQlZIY3V1V2tOZ1pjQ3N6QW82ZVhOTzd6RU4yQ1pIck44T0NCMW9sblBHQTQ4bGNQb1ZQRWhVYnVsMHhSOFozTnZ2Tm1haUJOcGpTRzB5djBldGJ0U2lvY3NITGVRUXFDNA?oc=5"
+    },
+    {
      "titulo": "Menina de 12 anos acha dente de mamute de 700 mil anos em praia na Inglaterra",
      "fonte": "O Chefão da Notícia",
      "data": "2026-12-24T20:57:00+00:00",
@@ -1357,12 +1363,6 @@
      "fonte": "O Chefão da Notícia",
      "data": "2026-12-24T19:14:00+00:00",
      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ2puSVNsNlRoYW94N1R0Y1VqNzlZbTJDV3pGSFFnUkRtVnNVZDNKSkVRM0hHeGczdHgtOXEtdU1aTEs2dWhmVTBoaVY1djdBeUpjRkxnT19KYnNHeUxYNktGdlM3cC1WNHN2NTktSFhZVVJUZEFQam1HNV9Fa2h2M29rLTE?oc=5"
-    },
-    {
-     "titulo": "Arsenal estuda nova investida por Vini Jr. em janeiro, e Real aceitaria até empréstimo",
-     "fonte": "O Chefão da Notícia",
-     "data": "2026-12-24T17:12:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9BVHdLS0JoeHBlaE9VVDlYRVNaY1dFZC1DSWdudG1jTFVlWFY5VGd0LTBMeDhqd3NfbWZ1R2RBcWxJRnBxYlZpRFkyRS1MbDZJRm5JRGNyWW9PTko5WlZVZ3lON0U4ZDFXYTB5Qk1iRWRPczg?oc=5"
     }
    ],
    "proventos": [
@@ -2104,6 +2104,12 @@
    ],
    "noticias": [
     {
+     "titulo": "os shoppings que XPML11 e VISC11 têm em comum",
+     "fonte": "Fiis",
+     "data": "2026-12-24T16:07:10+00:00",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OQTRFMk9RNVNsZUV0c19PVnlVejN4QUxab1BBMzAxZXFIdDJSejduY1hYV2hYdVVRWDg1d2pJbEo1aXl5cnZrS2J3MGJsWnM3ZjBicEZvNWNCMldjbTFJZlRoZ0ljLVZhWHo0UVBwOXVjSEQ3TGc?oc=5"
+    },
+    {
      "titulo": "IBBP11 tem valorização de 15,28% após reavaliação de ativos",
      "fonte": "Fiis",
      "data": "2026-12-24T14:02:31+00:00",
@@ -2132,12 +2138,6 @@
      "fonte": "Fiis",
      "data": "2026-12-23T10:33:07+00:00",
      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1YM29WWE4wMFhDSEc4b0lSY1BqYUdCNjFfU2xCUDBLQUR3ZGwzQmxkMC1GaUoyQ0hPUndla3JGNjh2MnBGYVpwdXFIdVI0NXp2eFRNb0lTTDg5YUNldGc?oc=5"
-    },
-    {
-     "titulo": "IFIX emenda segunda alta consecutiva e supera os 3.560 pontos",
-     "fonte": "Fiis",
-     "data": "2026-12-22T21:54:38+00:00",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1BM21pX0RUWkRVZVBwbWRhenBCczJ5bm9qcENwMlUtR2YwQkdfQkdVS081YTRJLXRRbXdmUVpVb3doN3QwVWJONl9iY3h6ZUk1cEZxd1dqdkxrdnZpbkFnTTI3UHRRclV3R0JyclgxZG1ZbU1LQTUwa2dR?oc=5"
     }
    ],
    "proventos": [
@@ -2283,6 +2283,12 @@
      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOc1Q2TnRMZ3B1VDJXZ1pWMmV4c2l2ODluelZBeWVHb0s0TnphS0dJLWhpOFZTU1lqZGItLWVMQ1ZuT3JXdHR0TkoxNVYwZG5XcVFVSGpmOTF4d3N1UTBGUElpZ3FGOFRVTmRncl9zQWhhRkxTVllTMWxmV09RQU5rM9IBhgFBVV95cUxNeE1IaWZTWm43X1ZIZ1B2dFNkcGEwaVZJWFZGWUZST3BNNm1wc1pqVG9oRDltMDNteHg0QnBMRGFkb2tmRGt3SkdNWHNHaHp2ZnNPUW1pQm5VWURiMTg0ajAyamVGanBRaVp6cmVWV19JaTd0MFJlaVR5RnNPVnhJQ0hHbnBiUQ?oc=5"
     },
     {
+     "titulo": "PETR4: P-79 atinge 180 mil bpd antes do previsto",
+     "fonte": "ativovirtual.com.br",
+     "data": "2026-12-24T14:20:46+00:00",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUFdwd0pHUEo0Z1o0Q3FXR2FhYmhfX3hhQkpBSDZCV2NtWEpwOUdwalZnLTU2VDlXUWVNX3AybDNmSElLV1JvVGtMOUVZZWpacWZMLUhLRWNvLTlCVTNEMThGR1FwNjVrTGltQnRySTd0dmFKWEFtZkgwTFZnZE9ZQU5NeWxpbVFJdmFoN3Z1aDhPY091SUhPUjhR?oc=5"
+    },
+    {
      "titulo": "Petrobras (PETR4): Plataforma P-79, do pré-sal, atinge topo de produção dois meses antes do esperado",
      "fonte": "Money Times",
      "data": "2026-12-24T14:06:00+00:00",
@@ -2299,12 +2305,6 @@
      "fonte": "Acionista.com.br",
      "data": "2026-12-24T11:08:06+00:00",
      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE55ZS1VdzQxRmdncFBmbndDVVRIME1RbDdEMU1GRi1yd1hQNzB2SGl1aEhDTGZ1dHR2dWZKTXQ5emlNRmxnM1E4N2VrOUJDRXBpbm1hX0VJZmZtNTd0ZG9TVXZicUw1VEpFRUhKamJNUm1fZ3p4MHE2c0tn?oc=5"
-    },
-    {
-     "titulo": "O ano em que tudo deu certo para Petrobras (PETR4): o que explica o salto de 40% das ações em 2026?",
-     "fonte": "Money Times",
-     "data": "2026-12-24T11:00:00+00:00",
-     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQczdoZmtoOHhpMkZtTUxmS3BCRHFRVl9SRXdDR2t4aE1kNTRXcEtJNzBZWVhSbDNHTmNOelhSYm5icTRGSGRXMk5obzM0ZHJ4QkNYQ0hmcDYzWDJKRkE5T2xJMElZTXRyazk2MlEzSkZiNEVBakItXzRFSDlBWm5UYS1JRE9FOTJQV2tHTXE2anpfSjNqWFZLbGZDQmFsOUFYUWl1WHdnc1lqRjNkUEdDTEpvSmZQRkF6THlQaTdadzA5bVQ4WmpjS1VVSkh3c0h4OF9DUHVxcUM1bTdX?oc=5"
     }
    ],
    "proventos": [
@@ -2865,14 +2865,14 @@
  "fontes": {
   "bcb": {
    "ok": true,
-   "tentativa": "2026-12-24T22:44:52.136200+00:00",
-   "sucesso": "2026-12-24T22:44:52.136200+00:00",
+   "tentativa": "2026-12-24T23:48:09.178035+00:00",
+   "sucesso": "2026-12-24T23:48:09.178035+00:00",
    "detalhe": ""
   },
   "yahoo": {
    "ok": true,
-   "tentativa": "2026-12-24T22:44:52.136200+00:00",
-   "sucesso": "2026-12-24T22:44:52.136200+00:00",
+   "tentativa": "2026-12-24T23:48:09.178035+00:00",
+   "sucesso": "2026-12-24T23:48:09.178035+00:00",
    "detalhe": "14/14"
   },
   "cvm": {
@@ -2883,8 +2883,8 @@
   },
   "fnet": {
    "ok": true,
-   "tentativa": "2026-12-24T22:44:52.136200+00:00",
-   "sucesso": "2026-12-24T22:44:52.136200+00:00",
+   "tentativa": "2026-12-24T23:48:09.178035+00:00",
+   "sucesso": "2026-12-24T23:48:09.178035+00:00",
    "detalhe": "7/7"
   },
   "ipe": {
@@ -2895,8 +2895,8 @@
   },
   "noticias": {
    "ok": true,
-   "tentativa": "2026-12-24T22:44:52.136200+00:00",
-   "sucesso": "2026-12-24T22:44:52.136200+00:00",
+   "tentativa": "2026-12-24T23:48:09.178035+00:00",
+   "sucesso": "2026-12-24T23:48:09.178035+00:00",
    "detalhe": "14/14"
   },
   "tesouro": {
