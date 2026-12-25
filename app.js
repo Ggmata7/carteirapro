@@ -2,7 +2,7 @@
 // =====================================================================
 // UTILITÁRIOS
 // =====================================================================
-const VERSAO = '3.0.0';
+const VERSAO = '3.0.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -1898,7 +1898,12 @@ window.addEventListener('offline', () => { if (ghToken) sync.estado = 'offline';
 let swReg = null;
 if ('serviceWorker' in navigator && window.isSecureContext) {
   const jaTinha = !!navigator.serviceWorker.controller; const inicio = Date.now(); let trocou = false;
-  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { swReg = r; }).catch(() => {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    swReg = r;
+    const assumir = () => { if (r.waiting && navigator.serviceWorker.controller) r.waiting.postMessage('assumir'); };
+    const vigiar = w => { if (w) w.addEventListener('statechange', assumir); };
+    assumir(); vigiar(r.installing); r.addEventListener('updatefound', () => vigiar(r.installing));
+  }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!jaTinha || trocou) return; trocou = true;
     const livre = !modalAberto() && !iaOcupada && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
@@ -1910,6 +1915,7 @@ Chart.defaults.color = '#a1a1aa'; Chart.defaults.font.family = getComputedStyle(
 
 sync.hash = hashPessoal();
 renderAll();
+window.carteiraproIniciou();
 (async () => {
   if (ghToken) { await pullPessoal(); carregarCartoes(false); }
   if (state.autoRefresh && precisaAtualizar()) await atualizarDados(false); else sincronizarTickers();

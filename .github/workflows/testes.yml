@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -23,6 +25,10 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
+      - name: diagnostico
+        run: |
+          mkdir /tmp/v264 /tmp/v300 && git archive f59e341 | tar x -C /tmp/v264 && git archive 5325e41 | tar x -C /tmp/v300
+          timeout 150 node testes/_troca.mjs /tmp/v264 /tmp/v300 "$PWD"
       - run: npm test
       - name: Mesmos testes no motor do Safari (iPhone)
         run: MOTOR=webkit node --test testes/app.test.mjs
