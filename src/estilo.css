@@ -22,6 +22,8 @@
 
 :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
 html, body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+/* No iPhone, com pouco conteúdo na tela, a barra inferior ficava acima da borda. */
+html { min-height: calc(100% + var(--safe-top)); }
 body { padding-bottom: calc(82px + var(--safe-bottom)); }
 .ios-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .ios-tab-bar { padding-bottom: calc(8px + var(--safe-bottom)); }
