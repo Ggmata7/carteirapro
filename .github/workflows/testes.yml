@@ -22,5 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm test
+      - name: Mesmos testes no motor do Safari (iPhone)
+        run: MOTOR=webkit node --test testes/app.test.mjs

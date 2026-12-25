@@ -53,7 +53,14 @@ window.lucide = (() => {
 gravar('lib/chart.umd.min.js', fs.readFileSync(path.join(path.dirname(require.resolve('chart.js')), 'chart.umd.js'), 'utf8').replace(/\n?\/\/# sourceMappingURL=.*\s*$/, '\n'));
 gravar('lib/xlsx.full.min.js', fs.readFileSync(path.join(path.dirname(require.resolve('xlsx')), 'dist/xlsx.full.min.js'), 'utf8').replace(/\n?\/\/# sourceMappingURL=.*\s*$/, '\n'));
 
-// 4. Versão do cache = versão do app + impressão digital do conteúdo
+// 4. Vigia da abertura embutido na página, liberado na política de segurança pela impressão digital
+const vigia = '\n' + ler('src/inicio.js').trim().split('\n').map(l => '    ' + l).join('\n') + '\n  ';
+const digital = createHash('sha256').update(vigia).digest('base64');
+gravar('index.html', ler('index.html')
+  .replace(/<script>[\s\S]*?<\/script>/, () => `<script>${vigia}</script>`)
+  .replace(/script-src 'self'(?: 'sha256-[^']+')?/, () => `script-src 'self' 'sha256-${digital}'`));
+
+// 5. Versão do cache = versão do app + impressão digital do conteúdo
 const sw = ler('sw.js');
 const versao = ler('app.js').match(/const VERSAO = '([^']+)'/)[1];
 const lista = eval(sw.match(/const SHELL = (\[[^\]]+\])/)[1]).filter(f => f !== './');

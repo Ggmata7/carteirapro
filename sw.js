@@ -1,11 +1,15 @@
 // CarteiraPro: abre na hora, com ou sem internet. A versão do cache é atualizada por "npm run build".
-const CACHE = 'carteirapro-v3.0.0-1f0b60a1';
+const CACHE = 'carteirapro-v3.0.1-96abe099';
 const SHELL = ['./', './index.html', './app.css', './app.js', './lib/chart.umd.min.js', './lib/icones.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 // cache: 'reload' ignora o cache HTTP do navegador, para nunca misturar arquivos de versões diferentes.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+    // As versões até a 3.0.0 não avisam quando podem ser trocadas: espera a abertura terminar e assume.
+    .then(() => caches.keys()).then(ks => { if (ks.some(k => /^carteirapro-v(2\.|3\.0\.0)/.test(k))) return new Promise(ok => setTimeout(ok, 5000)).then(() => self.skipWaiting()); }));
 });
+// Trocar de versão no meio da abertura derruba arquivos a caminho. Só assume quando o app avisa que já abriu.
+self.addEventListener('message', e => { if (e.data === 'assumir') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('carteirapro-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });

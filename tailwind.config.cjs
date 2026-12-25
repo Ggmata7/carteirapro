@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./index.html', './app.js'],
+  content: ['./index.html', './app.js', './src/inicio.js'],
   darkMode: 'class',
   theme: { extend: {
     fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'] },

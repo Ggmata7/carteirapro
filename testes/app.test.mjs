@@ -4,20 +4,34 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { chromium, devices } from 'playwright';
+import * as playwright from 'playwright';
+
+// MOTOR=webkit usa o motor do Safari, o mesmo do iPhone.
+const motor = process.env.MOTOR || 'chromium';
+const { devices } = playwright;
 
 const raiz = path.resolve(import.meta.dirname, '..');
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-let srv, nav, base;
+let srv, nav, base, antigo = false;
+// Página e service worker como os da versão 2.6.4, para testar a troca pela atual.
+const ANTIGO = {
+  '/index.html': '<!DOCTYPE html><title>antiga</title><p id="antiga">antiga</p>',
+  '/sw.js': `const CACHE = 'carteirapro-v2.6.4';
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => { if (e.request.method === 'GET' && !e.request.url.includes('/dados/')) e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))); });`
+};
 
 before(async () => {
   srv = http.createServer((q, r) => {
     const f = path.join(raiz, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+    const velho = antigo && ANTIGO[f.slice(raiz.length)];
+    if (velho) { r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] }); return r.end(velho); }
     if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'text/plain' }); r.end(fs.readFileSync(f));
   }).listen(0);
   base = `http://localhost:${srv.address().port}/`;
-  nav = await chromium.launch();
+  nav = await playwright[motor].launch();
 });
 after(async () => { await nav.close(); srv.close(); });
 
@@ -181,8 +195,44 @@ test('depois da primeira visita, abre sem internet', async () => {
   const a = await abrir({ sw: 'allow' });
   await a.pg.evaluate(async () => { await navigator.serviceWorker.ready; });
   await a.pg.waitForFunction(() => navigator.serviceWorker.controller);
-  await a.ctx.setOffline(true); await a.pg.reload();
+  const { port } = srv.address(); srv.close(); srv.closeAllConnections(); // sem servidor = sem internet
+  await a.pg.reload();
   await a.pg.locator('#kpi-total').filter({ hasText: '7.000' }).waitFor();
   await a.ir('metas'); await a.pg.locator('#chart-proj-pat').waitFor();
   await a.ctx.close();
+  await new Promise(ok => srv.listen(port, ok));
+});
+
+test('se um arquivo do app falhar, ele se recupera sozinho; se insistir, avisa e não perde dados', async () => {
+  const a = await abrir({ extra: { carteirapro_gemini: 'chave-ficticia' } });
+  let falhas = 1;
+  await a.ctx.route('**/app.js', r => falhas-- > 0 ? r.fulfill({ status: 404, body: '' }) : r.continue());
+  await a.pg.goto(base); await a.pg.clock.runFor(1000);
+  await a.pg.waitForFunction(() => window.carteiraproPronto);
+  assert.equal(await a.pg.locator('#falha-inicio').count(), 0);
+  falhas = 99;
+  await a.pg.goto(base); await a.pg.clock.runFor(1000);
+  for (let i = 0; i < 20 && !await a.pg.locator('#falha-inicio').count().catch(() => 0); i++) { await a.pg.clock.runFor(500).catch(() => {}); await new Promise(ok => setTimeout(ok, 100)); }
+  await a.pg.getByText('Motivo: não carregou app.js').waitFor();
+  falhas = 0;
+  await a.pg.getByText('Tentar de novo').click(); await a.pg.waitForFunction(() => window.carteiraproPronto);
+  assert.equal(await a.pg.evaluate(() => localStorage.carteirapro_gemini), 'chave-ficticia');
+  await a.ctx.close();
+});
+
+test('quem tem a versão antiga instalada passa para a nova sem tela vazia', async () => {
+  const ctx = await nav.newContext({ ...devices['iPhone 14'], defaultBrowserType: undefined });
+  const pg = await ctx.newPage(); const erros = [];
+  // O Safari acusa assim as buscas de dados interrompidas ao trocar de página; não é erro do app.
+  pg.on('pageerror', e => { if (!/due to access control checks/.test(e.message)) erros.push(e.message); });
+  antigo = true;
+  try {
+    await pg.goto(base); await pg.evaluate(() => navigator.serviceWorker.register('sw.js').then(() => 0));
+    await pg.waitForFunction(() => navigator.serviceWorker.controller); await pg.goto(base); await pg.locator('#antiga').waitFor();
+  } finally { antigo = false; }
+  await pg.goto(base); await pg.waitForFunction(() => window.carteiraproPronto);
+  await pg.waitForFunction(async () => { const k = await caches.keys(); return k.length === 1 && k[0] !== 'carteirapro-v2.6.4'; }, null, { timeout: 15000 });
+  await pg.goto(base); await pg.waitForFunction(() => window.carteiraproPronto);
+  assert.equal(await pg.locator('i[data-lucide]').count(), 0); assert.deepEqual(erros, []);
+  await ctx.close();
 });
