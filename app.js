@@ -1495,7 +1495,7 @@ const chaveClasse = c => c === 'Ação' ? 'acoes' : isFundo(c) ? 'fiis' : 'rf';
 function carteiraIdeal(s) {
   const M = state.metasAtivos || {}; const out = [];
   Object.keys(CLASSE_META).forEach(k => {
-    const meta = num(state.metas[k]); const as = state.assets.filter(a => chaveClasse(a.classe) === k && (s.met[a.ticker].valorAtual > 0 || num(M[a.ticker]) > 0));
+    const meta = num(state.metas[k]); const as = state.assets.filter(a => chaveClasse(a.classe) === k && (s.met[a.ticker].valorAtual > 0 || num(M[a.ticker]) > 0)).sort((a, b) => s.met[b.ticker].valorAtual - s.met[a.ticker].valorAtual);
     if (!as.length) { if (meta > 0) out.push({ ticker: null, nome: CLASSE_META[k], k, meta, atual: 0, valor: 0, preco: 0 }); return; }
     const fixos = as.filter(a => M[a.ticker] != null).map(a => num(M[a.ticker])); const media = fixos.length ? fixos.reduce((a, b) => a + b, 0) / fixos.length : 1;
     const pesos = as.map(a => M[a.ticker] != null ? num(M[a.ticker]) : media); const soma = pesos.reduce((a, b) => a + b, 0);
@@ -1659,7 +1659,7 @@ let cofreArquivo = null;
 function abrirCofre(arq) {
   cofreArquivo = arq || null; $('cofre-titulo').textContent = arq ? 'Restaurar cópia' : 'Criar senha da cópia'; $('cofre-senha').value = ''; $('cofre-senha2').value = '';
   $('cofre-senha2').classList.toggle('hidden', !!arq); $('cofre-dica').textContent = arq ? 'Digite a senha que você criou.' : 'Sem ela não dá para abrir a cópia. Guarde num lugar seguro.';
-  $('btn-cofre-ok').textContent = arq ? 'Restaurar' : 'Proteger e salvar arquivo'; abrir('modal-cofre');
+  $('btn-cofre-ok').textContent = arq ? 'Restaurar' : 'Proteger'; abrir('modal-cofre');
 }
 async function confirmarCofre(ev) {
   ev.preventDefault(); const senha = $('cofre-senha').value; const b = $('btn-cofre-ok');
