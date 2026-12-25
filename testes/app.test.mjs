@@ -297,7 +297,7 @@ test('cópia protegida: senha errada não abre, a certa devolve chaves e convers
 });
 
 test('avisos: ligar grava a chave e o aparelho no repositório privado; desligar remove', async () => {
-  const remoto = { carteira: CARTEIRA() }; const a = await abrir({ remoto, sw: 'allow' });
+  const remoto = { carteira: CARTEIRA() }; const a = await abrir({ remoto }); // com service worker ativo, o Safari ignora o GitHub de mentira
   await a.pg.evaluate(() => {
     let sub = null; const f = { subscribe: async o => sub = { endpoint: 'https://push.exemplo/1', options: { applicationServerKey: o.applicationServerKey.buffer }, toJSON: () => ({ endpoint: 'https://push.exemplo/1', keys: { p256dh: 'p', auth: 'a' } }), unsubscribe: async () => { sub = null; } }, getSubscription: async () => sub };
     window.PushManager = window.PushManager || function () {}; window.Notification = { permission: 'default', requestPermission: async () => 'granted' };
