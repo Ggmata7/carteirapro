@@ -222,7 +222,9 @@ test('se um arquivo do app falhar, ele se recupera sozinho; se insistir, avisa e
 
 test('quem tem a versão antiga instalada passa para a nova sem tela vazia', async () => {
   const ctx = await nav.newContext({ ...devices['iPhone 14'], defaultBrowserType: undefined });
-  const pg = await ctx.newPage(); const erros = []; pg.on('pageerror', e => erros.push(e.message));
+  const pg = await ctx.newPage(); const erros = [];
+  // O Safari acusa assim as buscas de dados interrompidas ao trocar de página; não é erro do app.
+  pg.on('pageerror', e => { if (!/due to access control checks/.test(e.message)) erros.push(e.message); });
   antigo = true;
   try {
     await pg.goto(base); await pg.evaluate(() => navigator.serviceWorker.register('sw.js').then(() => 0));
