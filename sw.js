@@ -1,16 +1,24 @@
-// CarteiraPro: funciona offline com a última versão do app; dados de mercado sempre pela rede.
-const CACHE = 'carteirapro-v2.6.4';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// CarteiraPro: abre na hora, com ou sem internet. A versão do cache é atualizada por "npm run build".
+const CACHE = 'carteirapro-v3.0.0-1f0b60a1';
+const SHELL = ['./', './index.html', './app.css', './app.js', './lib/chart.umd.min.js', './lib/icones.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+
+// cache: 'reload' ignora o cache HTTP do navegador, para nunca misturar arquivos de versões diferentes.
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('carteirapro-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || /brapi\.dev|bcb\.gov\.br|github(usercontent)?\.com/.test(u.hostname) || u.pathname.includes('/dados/')) return;
-  if (u.origin === location.origin) {
-    // app: rede primeiro (pega atualizações), cache se offline
-    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
-  } else {
-    // bibliotecas (Tailwind, Chart.js, Lucide): cache primeiro
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return res; })));
-  }
+  // APIs e dados de mercado: sempre pela rede (o app guarda a última cópia boa).
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/dados/')) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const pronto = await c.match(e.request.mode === 'navigate' ? './index.html' : e.request, { ignoreSearch: true });
+    if (pronto) return pronto;
+    const r = await fetch(e.request);
+    if (r.ok) c.put(e.request, r.clone());
+    return r;
+  })());
 });
