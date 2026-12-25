@@ -124,6 +124,27 @@ def macro_bcb():
     return out
 
 
+def indices(ant):
+    """Fechamento diário do Ibovespa e CDI diário (%), para comparar com a carteira."""
+    out = dict(ant or {})
+    try:
+        r = http_json('https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?range=2y&interval=1d', tentativas=2)['chart']['result'][0]
+        closes = r['indicators']['quote'][0]['close']
+        dias = {iso(dt.datetime.fromtimestamp(s, dt.timezone.utc).date()): round(c) for s, c in zip(r['timestamp'], closes) if c}
+        if dias:
+            out['ibov'] = [[d, dias[d]] for d in sorted(dias)]
+    except Exception as e:  # noqa: BLE001
+        log(f'Ibovespa: {e}')
+    try:
+        de = (HOJE - dt.timedelta(days=730)).strftime('%d/%m/%Y')
+        j = http_json(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={HOJE.strftime("%d/%m/%Y")}', headers={'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
+        if j:
+            out['cdi'] = [[iso(br_para_date(x['data'])), float(x['valor'].replace(',', '.'))] for x in j]
+    except Exception as e:  # noqa: BLE001
+        log(f'CDI diário: {e}')
+    return out
+
+
 def semanal(hist):
     """Último fechamento de cada semana: suficiente para o gráfico de 12 meses e bem leve."""
     semanas = {d.isocalendar()[:2]: [iso(d), round(c, 2)] for d, c in hist}
@@ -569,6 +590,7 @@ def main():
         'versao': 1,
         'geradoEm': AGORA.isoformat(),
         'macro': macro,
+        'indices': indices(ant.get('indices')),
         'tesouro': tes,
         'ativos': dict(sorted(saida.items())),
         'fontes': fontes,

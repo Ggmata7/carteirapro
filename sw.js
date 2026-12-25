@@ -1,5 +1,5 @@
 // CarteiraPro: abre na hora, com ou sem internet. A versão do cache é atualizada por "npm run build".
-const CACHE = 'carteirapro-v3.0.1-96abe099';
+const CACHE = 'carteirapro-v3.1.0-1254d4b0';
 const SHELL = ['./', './index.html', './app.css', './app.js', './lib/chart.umd.min.js', './lib/icones.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 // cache: 'reload' ignora o cache HTTP do navegador, para nunca misturar arquivos de versões diferentes.
@@ -25,4 +25,14 @@ self.addEventListener('fetch', e => {
     if (r.ok) c.put(e.request, r.clone());
     return r;
   })());
+});
+
+// Avisos enviados pela rotina do repositório privado.
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json(); } catch (err) { /* sem conteúdo */ }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'CarteiraPro', { body: d.texto || '', icon: './icon-192.png', tag: d.tag, data: { aba: d.aba || 'inicio' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const aba = e.notification.data.aba;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { const c = cs[0]; if (c) { c.postMessage({ aba }); return c.focus(); } return self.clients.openWindow('./?aba=' + aba); }));
 });

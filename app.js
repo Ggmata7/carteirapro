@@ -2,7 +2,7 @@
 // =====================================================================
 // UTILITÁRIOS
 // =====================================================================
-const VERSAO = '3.0.1';
+const VERSAO = '3.1.0';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -119,7 +119,7 @@ function novoEstado() {
     assets: [], trades: [], proventos: [], radar: JSON.parse(JSON.stringify(RADAR_PADRAO)),
     perfil: 'moderado', metas: { acoes: 35, fiis: 45, rf: 20 },
     aporte: { dia: 10, valor: 2000, limiteAtivo: 20, limiteExposicao: 40 },
-    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 }, metaRenda: 3000, planosIA: [], iaMemoria: [], cartoesCfg: {},
+    caixa: { renda: 0, gastos: 0, reserva: 0, meses: 6 }, metaRenda: 3000, planosIA: [], iaMemoria: [], cartoesCfg: {}, metasAtivos: {},
     macro: { selic: 13.75, cdi: 13.65, ipca: 4.63, selicData: null, cdiData: null, ipcaData: null, em: null },
     brapiToken: '', autoRefresh: true, lastRefresh: null, refreshInfo: '', divDia: null, planoDividendos: null,
     lastBackup: null, privacyMode: false, theme: 'dark', desde: hojeISO()
@@ -147,7 +147,7 @@ function migrar(p) {
       proventos: Array.isArray(p.proventos) ? p.proventos : [],
       radar: Array.isArray(p.radar) ? p.radar.map(normalizarAtivo) : base.radar,
       metas: { ...base.metas, ...(p.metas || {}) }, aporte: { ...base.aporte, ...(p.aporte || {}) },
-      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }, metaRenda: num(p.metaRenda) || 3000, planosIA: Array.isArray(p.planosIA) ? p.planosIA : [], iaMemoria: Array.isArray(p.iaMemoria) ? p.iaMemoria : [], cartoesCfg: p.cartoesCfg && typeof p.cartoesCfg === 'object' ? p.cartoesCfg : {}
+      caixa: { ...base.caixa, ...(p.caixa || {}) }, macro: { ...base.macro, ...(p.macro || {}) }, metaRenda: num(p.metaRenda) || 3000, planosIA: Array.isArray(p.planosIA) ? p.planosIA : [], iaMemoria: Array.isArray(p.iaMemoria) ? p.iaMemoria : [], cartoesCfg: p.cartoesCfg && typeof p.cartoesCfg === 'object' ? p.cartoesCfg : {}, metasAtivos: p.metasAtivos && typeof p.metasAtivos === 'object' ? p.metasAtivos : {}
     };
   }
   if (Array.isArray(p.assets)) { // formato v1 (backup do app antigo)
@@ -185,7 +185,7 @@ function saveState() {
 }
 
 let state = loadState();
-let agendaDias = 30, activeTab = 'inicio', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
+let evoModo = 'reais', agendaDias = 30, activeTab = 'inicio', filtroClasse = 'Todos', busca = '', tradeTipo = 'C', refreshing = false;
 const charts = {};
 
 // =====================================================================
@@ -490,7 +490,7 @@ function dadosPessoais() {
   return { version: 2, atualizadoEm: state.atualizadoEm || null, desde: state.desde, perfil: state.perfil, metas: state.metas, aporte: state.aporte, caixa: state.caixa,
     assets: state.assets, trades: state.trades, proventos: state.proventos.filter(p => p.fonte !== 'api'), radar: state.radar, lastBackup: state.lastBackup,
     removidos: (state.removidos || []).slice(-500), sincronizacao: state.sincronizacao || null, fluxoAuto: state.fluxoAuto || null,
-    metaRenda: state.metaRenda || 3000, iaMemoria: state.iaMemoria || [], planosIA: state.planosIA || [], cartoesCfg: state.cartoesCfg || {} };
+    metaRenda: state.metaRenda || 3000, iaMemoria: state.iaMemoria || [], planosIA: state.planosIA || [], cartoesCfg: state.cartoesCfg || {}, metasAtivos: state.metasAtivos || {} };
 }
 function hashPessoal() {
   const limpa = a => { const c = { ...a }; VOLATEIS.forEach(k => delete c[k]); if (c.rf && a.classe === 'Renda Fixa' && state.radar.includes(a)) c.rf = { indexador: c.rf.indexador }; return c; };
@@ -508,7 +508,7 @@ function mesclar(loc, rem) {
   const vivo = t => { if (rm.has('asset:' + t) && reviveu(t)) rm.delete('asset:' + t); };
   const remMaisNovo = num(rem.atualizadoEm) > num(loc.atualizadoEm);
   const base = { ...loc };
-  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA', 'cartoesCfg'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
+  if (remMaisNovo) ['perfil', 'metas', 'aporte', 'caixa', 'metaRenda', 'iaMemoria', 'planosIA', 'cartoesCfg', 'metasAtivos'].forEach(k => { if (remN[k] !== undefined) base[k] = remN[k]; });
   base.trades = porChave(loc.trades, remN.trades, x => x.id);
   base.proventos = porChave(loc.proventos.filter(p => p.fonte !== 'api'), remN.proventos.filter(p => p.fonte !== 'api'), x => x.id).concat(loc.proventos.filter(p => p.fonte === 'api'));
   [...loc.assets, ...remN.assets].forEach(a => vivo(a.ticker));
@@ -739,8 +739,8 @@ function renderCartoes() {
         <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Fecha ${temFech ? '' : '≈'}</p><p class="font-semibold">${fmtDc(p.fech)}</p></div>
         <div class="rounded-xl bg-black/20 p-2"><p class="text-white/60">Vence</p><p class="font-semibold">${fmtDc(p.venc)}${p.venc >= h ? ` <span class="text-white/60">· ${diasEntre(h, p.venc)}d</span>` : ''}</p></div>
       </div>
-      <div class="relative mt-3"><div class="flex justify-between text-[10px] text-white/70"><span>Limite usado (com parcelas futuras)</span><span>${fmtBRL0(usado)} de ${fmtBRL0(c.limite)}</span></div><div class="h-1.5 rounded-full bg-white/15 mt-1 overflow-hidden"><div class="h-full rounded-full ${pct > 85 ? 'bg-rose-400' : 'bg-white'}" style="width:${pct}%"></div></div></div>
-      <p class="relative text-[10px] text-white/60 mt-2">${temFech ? `Melhor dia de compra: ${melhor} · toque para ver todas as faturas` : 'Toque para ver as faturas e informar o fechamento'}</p>
+      <div class="relative mt-3"><div class="flex justify-between text-[10px] text-white/70"><span>Limite usado</span><span class="whitespace-nowrap">${fmtBRL0(usado)} de ${fmtBRL0(c.limite)}</span></div><div class="h-1.5 rounded-full bg-white/15 mt-1 overflow-hidden"><div class="h-full rounded-full ${pct > 85 ? 'bg-rose-400' : 'bg-white'}" style="width:${pct}%"></div></div></div>
+      <p class="relative text-[10px] text-white/60 mt-2">${temFech ? `Melhor dia de compra: ${melhor}` : 'Toque para ver as faturas e informar o fechamento'}</p>
     </button>`;
   }).join('');
 
@@ -903,10 +903,13 @@ function renderInicio(s) {
       <p class="text-base font-bold">Vamos começar</p>
       <button type="button" data-open="modal-config" class="btn-pri w-full"><i data-lucide="link" class="w-4 h-4"></i>Conectar GitHub</button>
       <label class="btn w-full cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Importar arquivo<input type="file" accept=".json,application/json" class="hidden" id="onb-import" /></label>
+      <label class="btn w-full cursor-pointer"><i data-lucide="shield-check" class="w-4 h-4"></i>Restaurar cópia protegida<input type="file" accept=".json,application/json" class="hidden" data-cofre-arquivo /></label>
     </div>` : '';
   const av = [];
   if (!ghToken && !vazio) av.push(`<button type="button" data-open="modal-config" class="w-full flex items-center gap-2 p-3 rounded-2xl border ${badgeCor('info')} text-xs font-semibold"><i data-lucide="link" class="w-4 h-4"></i>Conecte o GitHub para sincronizar</button>`);
   if (sync.estado === 'erro' && av.length === 0) av.push(`<button type="button" data-open="modal-config" class="w-full flex items-center gap-2 p-3 rounded-2xl border ${badgeCor('bad')} text-xs font-semibold"><i data-lucide="cloud-off" class="w-4 h-4"></i>Falha na sincronização</button>`);
+  if (ghToken && !vazio && !av.length && podeAvisar() && Notification.permission === 'default' && !lerLS('carteirapro_avisos_nao', ''))
+    av.push(`<div class="card p-3 flex items-center gap-3"><span class="w-10 h-10 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0"><i data-lucide="bell" class="w-5 h-5"></i></span><span class="flex-1 text-sm font-semibold">Receber avisos?</span><button type="button" data-avisos-nao class="btn">Não</button><button type="button" data-avisos-sim class="btn-pri">Ligar</button></div>`);
   $('avisos-topo').innerHTML = av.join('');
 
   $('kpi-total').textContent = fmtBRL0(s.totalAtual);
@@ -968,12 +971,23 @@ function renderEvolucao(s) {
   const dias = ((historico && historico.dias) || []).filter(x => x && x.d && num(x.total) > 0); const h = hojeISO();
   const pts = dias.filter(x => x.d < h).concat(s.totalAtual > 0 ? { d: h, total: s.totalAtual, aplicado: s.totalCusto } : []).slice(-400);
   const ok = pts.length > 2; $('card-evolucao').classList.toggle('hidden', !ok); if (!ok) return;
-  $('evolucao-info').textContent = `desde ${fmtD(pts[0].d)}`;
+  document.querySelectorAll('[data-evo]').forEach(b => b.classList.toggle('seg-on', b.dataset.evo === evoModo));
+  $('evolucao-info').textContent = `desde ${fmtDc(pts[0].d)}`; $('evolucao-placar').innerHTML = '';
+  if (evoModo === 'pct') return renderComparacao(pts);
   const linha = { borderWidth: 2, pointRadius: 0, pointHitRadius: 12, tension: .3 };
   grafico('chart-evolucao', { type: 'line', data: { labels: pts.map(x => fmtDc(x.d)), datasets: [
     { ...linha, label: 'Patrimônio', data: pts.map(x => x.total), borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.15)', fill: true, pointRadius: pts.map((_, i) => i === pts.length - 1 ? 4 : 0), pointBackgroundColor: '#8b5cf6' },
     { ...linha, label: 'Aplicado', data: pts.map(x => num(x.aplicado) || null), borderColor: '#a1a1aa', borderDash: [4, 4], borderWidth: 1.5, stepped: true }
   ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtBRL0(c.raw)}` } } }, scales: { y: { grace: '8%', grid: { color: 'rgba(161,161,170,0.12)' }, ticks: { maxTicksLimit: 5, callback: v => state.privacyMode ? '' : (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } } } } });
+}
+
+function renderComparacao(pts) {
+  const r = rentabilidade(pts, mercado && mercado.indices);
+  const series = [['Carteira', r.carteira, '#8b5cf6'], ['CDI', r.cdi, '#10b981'], ['Ibovespa', r.ibov, '#f59e0b']].filter(x => x[1]);
+  const fim = x => x[1][x[1].length - 1]; const melhor = Math.max(...series.map(fim));
+  $('evolucao-placar').innerHTML = series.map(x => `<div class="tile p-2.5 text-center"><p class="text-[10px] text-zinc-500 inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${x[2]}"></span>${x[0]}${fim(x) === melhor ? '<i data-lucide="trophy" class="w-3 h-3 text-amber-500"></i>' : ''}</p><p class="text-base font-bold ${fim(x) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(fim(x), true)}</p></div>`).join('');
+  grafico('chart-evolucao', { type: 'line', data: { labels: pts.map(x => fmtDc(x.d)), datasets: series.map(([n, d, c], i) => ({ label: n, data: d, borderColor: c, backgroundColor: c, borderWidth: i ? 1.75 : 2.75, pointRadius: 0, pointHitRadius: 12, tension: .3, fill: false })) },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtPct(c.raw, true)}` } } }, scales: { y: { grace: '8%', grid: { color: c => c.tick.value === 0 ? 'rgba(161,161,170,0.5)' : 'rgba(161,161,170,0.12)' }, ticks: { maxTicksLimit: 5, callback: v => fmtCurto(v) + '%' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } } } } });
 }
 
 // Um cartão por tipo em cada dia, com todos os ativos juntos.
@@ -1010,6 +1024,7 @@ function renderCarteira(s) {
       </span>
     </button>`;
   }).join('') : '<p class="sub text-center py-8">Nenhum ativo neste filtro.</p>';
+  renderIdeal(s);
   const tr = [...tradesOrdenados()].reverse();
   $('lista-trades').innerHTML = tr.length ? tr.map(t => `
     <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl tile text-xs">
@@ -1097,9 +1112,11 @@ function candidatos(chave, s) {
   const classes = chave === 'acoes' ? ['Ação'] : chave === 'fiis' ? ['FII/Fiagro', 'FI-Infra'] : ['Renda Fixa'];
   const lim = num(state.aporte.limiteAtivo), limE = num(state.aporte.limiteExposicao);
   const ok = [], bloq = [];
+  const ideal = Object.keys(state.metasAtivos || {}).length ? Object.fromEntries(carteiraIdeal(s).filter(x => x.ticker).map(x => [x.ticker, x.meta])) : {};
   state.assets.filter(a => classes.includes(a.classe)).forEach(a => {
     const m = s.met[a.ticker]; const peso = s.peso(a.ticker); const pe = s.pesoExp[a.exposicao] || 0;
     if (peso >= lim) return bloq.push(`${a.ticker} (${fmtPct1(peso)} da carteira)`);
+    if (ideal[a.ticker] != null && peso >= ideal[a.ticker]) return bloq.push(`${a.ticker} (já na meta de ${fmtPct1(ideal[a.ticker])})`);
     if (pe >= limE) return bloq.push(`${a.ticker} (${a.exposicao} já em ${fmtPct1(pe)})`);
     if (a.classe !== 'Renda Fixa' && !(num(a.cotacao) > 0)) return;
     const desc = a.classe !== 'Renda Fixa' && m.pm > 0 ? (m.pm - a.cotacao) / m.pm * 100 : 0;
@@ -1193,7 +1210,7 @@ let iaModelo = lerLS('carteirapro_gemini_modelo', IA.modeloPadrao);
 let iaWeb = lerLS('carteirapro_gemini_web', '1') === '1';
 let chat = []; try { chat = JSON.parse(lerLS('carteirapro_chat', '[]')) || []; } catch (e) { chat = []; }
 let iaOcupada = false;
-function salvarChat() { gravarLS('carteirapro_chat', JSON.stringify(chat.slice(-40))); }
+function salvarChat() { gravarLS('carteirapro_chat', JSON.stringify(chat.slice(-40))); agendarCofre(); }
 function ultimoPlano() { return (state.planosIA || []).slice(-1)[0] || null; }
 
 function historicoAportes() {
@@ -1237,6 +1254,7 @@ function contextoIA(valor) {
     historicoDeAportes: historicoAportes(), planosAnterioresDaIA: planosAnteriores(),
     proventosRecebidos12m: round2(state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || (p.mes || '') + '-15') >= iso(addDias(hoje(), -365))).reduce((a, p) => a + num(p.valor), 0)),
     macro: { selic: state.macro.selic, cdi: state.macro.cdi, ipca12m: state.macro.ipca }, tesouro: tes,
+    carteiraIdealPct: Object.fromEntries(carteiraIdeal(s).map(x => [x.nome, round2(x.meta)])),
     carteira, radar, noticiasEDocumentos: noticias,
     planoPorRegrasDoApp: regras.recs.map(r => ({ ticker: r.ticker, valor: round2(r.total), motivo: r.motivo.trim() })),
     cartoesDeCredito: resumoCartoesIA(),
@@ -1468,6 +1486,251 @@ function abrirDetalhes(t) {
 }
 
 // =====================================================================
+// CARTEIRA IDEAL
+// =====================================================================
+const CLASSE_META = { acoes: 'Ações', fiis: 'FIIs e Infra', rf: 'Renda fixa' };
+const COR_META = { acoes: '#8b5cf6', fiis: '#10b981', rf: '#f59e0b' };
+const chaveClasse = c => c === 'Ação' ? 'acoes' : isFundo(c) ? 'fiis' : 'rf';
+// A meta de cada classe é repartida entre os ativos dela: em partes iguais, ou no peso que você escolheu.
+function carteiraIdeal(s) {
+  const M = state.metasAtivos || {}; const out = [];
+  Object.keys(CLASSE_META).forEach(k => {
+    const meta = num(state.metas[k]); const as = state.assets.filter(a => chaveClasse(a.classe) === k && (s.met[a.ticker].valorAtual > 0 || num(M[a.ticker]) > 0));
+    if (!as.length) { if (meta > 0) out.push({ ticker: null, nome: CLASSE_META[k], k, meta, atual: 0, valor: 0, preco: 0 }); return; }
+    const fixos = as.filter(a => M[a.ticker] != null).map(a => num(M[a.ticker])); const media = fixos.length ? fixos.reduce((a, b) => a + b, 0) / fixos.length : 1;
+    const pesos = as.map(a => M[a.ticker] != null ? num(M[a.ticker]) : media); const soma = pesos.reduce((a, b) => a + b, 0);
+    as.forEach((a, i) => out.push({ ticker: a.ticker, nome: a.ticker.replace(/^RF-/, ''), k, meta: soma > 0 ? meta * pesos[i] / soma : meta / as.length, atual: s.peso(a.ticker), valor: s.met[a.ticker].valorAtual, preco: k === 'rf' ? 0 : num(a.cotacao) }));
+  });
+  return out;
+}
+// Quanto da carteira já está no lugar certo (100% = igual à ideal).
+function noAlvo(itens) { return Math.max(0, 100 - itens.reduce((a, x) => a + Math.max(0, x.meta - x.atual), 0)); }
+// Põe o aporte onde mais falta, em cotas inteiras e em no máximo 4 ativos. Só compra, nunca manda vender.
+function aporteIdeal(itens, total, valor) {
+  const f = itens.map(x => ({ ...x, falta: x.meta / 100 * (total + valor) - x.valor, qtd: 0, compra: 0 })).filter(x => x.falta > 0 && (x.k === 'rf' || x.preco > 0)).sort((a, b) => b.falta - a.falta).slice(0, 4);
+  let resto = valor;
+  for (let n = 0; n < 20000; n++) {
+    const c = f.filter(x => { const p = x.preco || 10; return p <= resto && x.falta - x.compra >= p / 2; }).sort((a, b) => (b.falta - b.compra) - (a.falta - a.compra))[0]; if (!c) break;
+    const p = c.preco || 10; c.qtd++; c.compra += p; resto -= p;
+  }
+  return { compras: f.filter(x => x.compra > 0).sort((a, b) => b.compra - a.compra), sobra: resto };
+}
+function renderIdeal(s) {
+  const el = $('card-ideal'); el.classList.toggle('hidden', !(s.totalAtual > 0)); if (!(s.totalAtual > 0)) return;
+  const itens = carteiraIdeal(s); const ap = aporteIdeal(itens, s.totalAtual, num(state.aporte.valor)); const maior = Math.max(1, ...ap.compras.map(c => c.compra));
+  $('ideal-pct').textContent = noAlvo(itens).toFixed(0) + '%';
+  $('ideal-valor').textContent = fmtBRL0(state.aporte.valor);
+  $('ideal-compras').innerHTML = ap.compras.length ? ap.compras.map(c => `
+    <div><div class="flex justify-between gap-2 text-xs"><strong>${esc(c.nome)}</strong><span class="font-semibold">${c.preco ? `+${c.qtd}` : fmtBRL0(c.compra)}</span></div>
+    <div class="h-1.5 mt-1 rounded-full bg-zinc-200 dark:bg-zinc-800"><div class="h-full rounded-full" style="width:${(c.compra / maior * 100).toFixed(0)}%;background:${COR_META[c.k]}"></div></div></div>`).join('') : '<p class="sub">Tudo no lugar.</p>';
+  const tom = (cor, i) => cor + ['', 'cc', '99', '77', '55'][i % 5]; const n = {};
+  const cores = itens.map(x => tom(COR_META[x.k], n[x.k] = (n[x.k] ?? -1) + 1));
+  grafico('chart-ideal', { type: 'doughnut', data: { labels: itens.map(x => x.nome), datasets: [
+    { label: 'Hoje', data: itens.map(x => x.atual), backgroundColor: cores, borderWidth: 0, weight: 2, spacing: 1 },
+    { label: 'Ideal', data: itens.map(x => x.meta), backgroundColor: cores, borderWidth: 0, weight: 1, spacing: 1 }
+  ] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false }, tooltip: { displayColors: false, callbacks: { title: () => '', label: c => `${c.label}: ${fmtPct1(c.raw)}` } } } } });
+}
+function abrirIdeal() { renderSheetIdeal(); abrir('modal-ideal'); }
+function renderSheetIdeal() {
+  const itens = carteiraIdeal(resumo());
+  $('ideal-lista').innerHTML = Object.keys(CLASSE_META).map(k => {
+    const xs = itens.filter(x => x.k === k); if (!xs.length) return '';
+    const max = Math.max(1, num(state.metas[k]));
+    return `<div class="space-y-3"><div class="flex justify-between text-sm font-bold"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${COR_META[k]}"></span>${CLASSE_META[k]}</span><span>${state.metas[k]}%</span></div>
+      ${xs.filter(x => x.ticker).map(x => `<div><div class="flex justify-between"><strong>${esc(x.nome)}</strong><span><span class="text-zinc-500">${fmtPct1(x.atual)}</span> <span data-ideal-lbl="${esc(x.ticker)}" class="font-bold">${fmtPct1(x.meta)}</span></span></div>
+        <input type="range" min="0" max="${max}" step="0.5" value="${x.meta}" data-ideal="${esc(x.ticker)}" ${xs.length < 2 ? 'disabled' : ''} aria-label="Meta de ${esc(x.nome)}" class="w-full" style="--p:${x.meta / max * 100}%" /></div>`).join('') || '<p class="sub">Nenhum ativo ainda.</p>'}</div>`;
+  }).join('');
+}
+// Mexer num ativo reparte o resto da classe entre os outros, na proporção que já tinham.
+function mudarIdeal(ticker, v) {
+  const itens = carteiraIdeal(resumo()); const x = itens.find(i => i.ticker === ticker); if (!x) return;
+  const meta = num(state.metas[x.k]); v = Math.min(meta, Math.max(0, v)); const outros = itens.filter(i => i.k === x.k && i !== x); const soma = outros.reduce((a, i) => a + i.meta, 0);
+  const M = { ...(state.metasAtivos || {}), [ticker]: round2(v) };
+  outros.forEach(i => { M[i.ticker] = round2((meta - v) * (soma > 0 ? i.meta / soma : 1 / outros.length)); });
+  state.metasAtivos = M; saveState();
+  carteiraIdeal(resumo()).filter(i => i.k === x.k).forEach(i => {
+    const r = document.querySelector(`[data-ideal="${CSS.escape(i.ticker)}"]`); if (!r) return; if (i.ticker !== ticker) r.value = i.meta;
+    r.style.setProperty('--p', i.meta / meta * 100 + '%'); document.querySelector(`[data-ideal-lbl="${CSS.escape(i.ticker)}"]`).textContent = fmtPct1(i.meta);
+  });
+}
+
+// =====================================================================
+// RENTABILIDADE CONTRA CDI E IBOVESPA
+// =====================================================================
+// Rentabilidade acumulada (%) descontando aportes e retiradas e somando proventos: só assim dá para comparar com um índice.
+function rentabilidade(pts, indices) {
+  const realizado = d => Object.values(posicoes(d)).reduce((a, p) => a + p.realizado, 0);
+  const recebido = (a, b) => state.proventos.filter(p => p.status === 'recebido' && p.dataPgto && p.dataPgto > a && p.dataPgto <= b).reduce((t, p) => t + num(p.valor), 0);
+  const ultimo = (serie, d) => { let v = null; for (const [x, c] of serie) { if (x > d) break; v = c; } return v; };
+  const ibov = (indices && indices.ibov) || [], cdi = (indices && indices.cdi) || [];
+  const ib0 = ultimo(ibov, pts[0].d); let f = 1; const real = pts.map(p => realizado(p.d));
+  return {
+    carteira: pts.map((p, i) => {
+      if (i) { const a = pts[i - 1]; const fluxo = num(p.aplicado) && num(a.aplicado) ? p.aplicado - a.aplicado - (real[i] - real[i - 1]) : 0; f *= (p.total - fluxo + recebido(a.d, p.d)) / a.total; }
+      return (f - 1) * 100;
+    }),
+    ibov: ib0 ? pts.map(p => (ultimo(ibov, p.d) / ib0 - 1) * 100) : null,
+    cdi: cdi.length && cdi[0][0] <= pts[0].d ? pts.map(p => (cdi.filter(([d]) => d >= pts[0].d && d < p.d).reduce((a, [, t]) => a * (1 + t / 100), 1) - 1) * 100) : null
+  };
+}
+
+// =====================================================================
+// IMPOSTO DE RENDA
+// =====================================================================
+let irAno = null;
+function tipoProvento(p) {
+  if (ehJCP(p.label)) return 'jcp'; if (p.label) return 'isento';
+  const a = infoAtivo(p.ticker); if (a && isFundo(a.classe)) return 'isento';
+  const x = mercado && mercado.ativos[p.ticker]; const m = x && (x.proventos || []).filter(q => q.dataPgto && q.dataPgto === p.dataPgto);
+  return m && m.length && m.every(q => ehJCP(q.tipo)) ? 'jcp' : 'isento';
+}
+function dadosIR(ano) {
+  const fim = `${ano}-12-31`; const pos = posicoes(fim); const prov = {}; const meses = {};
+  state.proventos.filter(p => p.status === 'recebido' && (p.dataPgto || p.mes || '').startsWith(ano)).forEach(p => { const x = prov[p.ticker] || (prov[p.ticker] = { isento: 0, jcp: 0 }); x[tipoProvento(p)] += num(p.valor); });
+  const ac = {};
+  tradesOrdenados().filter(t => t.data <= fim).forEach(t => {
+    const a = infoAtivo(t.ticker); if (a && a.classe === 'Renda Fixa') return;
+    const p = ac[t.ticker] || (ac[t.ticker] = { q: 0, c: 0 }); const q = num(t.qtd);
+    if (t.tipo !== 'V') { p.q += q; p.c += q * num(t.preco) + num(t.taxas); return; }
+    const v = Math.min(q, p.q); const pm = p.q > 0 ? p.c / p.q : 0; p.q -= v; p.c -= v * pm; if (!t.data.startsWith(ano)) return;
+    const grupo = a && a.classe === 'FI-Infra' ? 'infra' : a && a.classe !== 'Ação' ? 'fii' : 'acoes';
+    const m = meses[ym(t.data)] || (meses[ym(t.data)] = { acoes: { v: 0, l: 0 }, fii: { v: 0, l: 0 }, infra: { v: 0, l: 0 } });
+    m[grupo].v += v * num(t.preco); m[grupo].l += v * num(t.preco) - num(t.taxas) - v * pm;
+  });
+  const soma = k => Object.values(prov).reduce((a, x) => a + x[k], 0);
+  return {
+    bens: Object.entries(pos).filter(([, p]) => p.qtd > 0).map(([t, p]) => ({ t, ...p, a: infoAtivo(t) || { classe: 'Ação', nome: t } })).sort((a, b) => b.custo - a.custo),
+    prov, isento: soma('isento'), jcp: soma('jcp'),
+    // Lucro em ações é isento quando as vendas do mês somam até R$ 20 mil; em FII e Fiagro é sempre tributado; FI-Infra é isento para pessoa física.
+    vendas: Object.keys(meses).sort().map(k => { const m = meses[k]; return { mes: k, vendido: m.acoes.v + m.fii.v + m.infra.v, lucro: m.acoes.l + m.fii.l + m.infra.l, imposto: (m.acoes.v > 20000 && m.acoes.l > 0) || m.fii.l > 0 }; })
+  };
+}
+const textoIR = (b, ano) => b.a.classe === 'Renda Fixa' ? `${b.a.nome}. Custo ${fmtPreco(b.custo)} em 31/12/${ano}.` : `${num(b.qtd).toLocaleString('pt-BR')} ${isFundo(b.a.classe) ? 'cotas' : 'ações'} de ${b.t} (${b.a.nome}), custo médio ${fmtPreco(b.pm)}, total ${fmtPreco(b.custo)}.`;
+function abrirIR() { const h = hoje(); irAno = irAno || String(h.getMonth() < 5 && irAnos().includes(String(h.getFullYear() - 1)) ? h.getFullYear() - 1 : h.getFullYear()); renderIR(); abrir('modal-ir'); }
+function irAnos() { const ate = hoje().getFullYear(); const de = Math.min(ate, Number(String(state.desde || ate).slice(0, 4)) || ate); return Array.from({ length: Math.min(4, ate - de + 1) }, (_, i) => String(ate - i)); }
+function renderIR() {
+  const d = dadosIR(irAno); const aberto = irAno === String(hoje().getFullYear()); const maxB = Math.max(1, ...d.bens.map(b => b.custo)); const ps = Object.entries(d.prov).sort((a, b) => b[1].isento + b[1].jcp - a[1].isento - a[1].jcp); const maxP = Math.max(1, ...ps.map(([, x]) => x.isento + x.jcp));
+  const barra = (v, max, cor) => `<span style="width:${(v / max * 100).toFixed(1)}%;background:${cor}"></span>`;
+  $('ir-anos').innerHTML = irAnos().map(a => `<button type="button" data-ir-ano="${a}" class="px-4 py-2 rounded-2xl font-bold ${a === irAno ? 'bg-violet-600 text-white' : 'tile'}">${a}</button>`).join('');
+  $('ir-corpo').innerHTML = `
+    <div class="grid grid-cols-2 gap-2">
+      ${[['Isentos', d.isento, 'badge-check', '#10b981', 'dividendos e rendimentos'], ['JCP', d.jcp, 'landmark', '#f59e0b', 'já com imposto retido']].map(([n, v, i, c, l]) => `<div class="tile p-3"><span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background:${c}22;color:${c}"><i data-lucide="${i}" class="w-4 h-4"></i></span><p class="text-lg font-bold mt-2">${fmtBRL(v)}</p><p class="font-semibold">${n}</p><p class="text-[10px] text-zinc-500">${l}</p></div>`).join('')}
+    </div>
+    ${ps.length ? `<div class="space-y-2">${ps.map(([t, x]) => `<div class="flex items-center gap-2"><strong class="w-16 shrink-0">${esc(t)}</strong><span class="flex-1 flex h-2 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">${barra(x.isento, maxP, '#10b981')}${barra(x.jcp, maxP, '#f59e0b')}</span><span class="w-20 text-right">${fmtBRL(x.isento + x.jcp)}</span></div>`).join('')}</div>` : ''}
+    <div class="space-y-1"><div class="flex justify-between items-baseline"><p class="h3">${aberto ? 'Posição de hoje' : `Posição em 31/12/${irAno}`}</p><span class="sub">toque para copiar</span></div>
+      ${d.bens.map((b, i) => `<button type="button" data-ir-copiar="${i}" class="w-full text-left py-2 flex items-center gap-3">${avatar({ ticker: b.t, classe: b.a.classe })}<span class="flex-1 min-w-0"><span class="flex justify-between gap-2"><strong>${esc(b.t.replace(/^RF-/, ''))}</strong><strong>${fmtBRL(b.custo)}</strong></span><span class="flex h-1.5 mt-1.5 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">${barra(b.custo, maxB, CORES_CLASSE[b.a.classe] || '#71717a')}</span></span></button>`).join('') || '<p class="sub">Nada nesta data.</p>'}</div>
+    <div class="space-y-2"><p class="h3">Vendas</p>${d.vendas.length ? d.vendas.map(v => `<div class="tile p-3 flex items-center justify-between gap-2"><span><strong>${fmtMes(v.mes)}</strong> <span class="text-zinc-500">${fmtBRL0(v.vendido)}</span></span><span class="flex items-center gap-2"><strong class="${v.lucro >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${v.lucro >= 0 ? '+' : '−'}${fmtBRL(Math.abs(v.lucro))}</strong><span class="chip ${v.imposto ? 'bg-amber-500/15 text-amber-600' : 'bg-emerald-500/15 text-emerald-500'}">${v.imposto ? 'conferir DARF' : 'sem imposto'}</span></span></div>`).join('') : '<p class="sub">Nenhuma venda no ano.</p>'}</div>
+    <p class="sub">${String(state.desde || '') > `${irAno}-01-01` ? `O app acompanha desde ${fmtD(state.desde)}. ` : ''}Confira com os informes do banco e da corretora.</p>`;
+}
+
+// =====================================================================
+// CÓPIA PROTEGIDA: chaves e conversa com a IA, cifradas com a sua senha
+// =====================================================================
+const COFRE_LS = 'carteirapro_cofre', COFRE_ARQ = 'cofre.json', COFRE_ITER = 600000;
+const paraB64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+function lerCofre() { try { return JSON.parse(lerLS(COFRE_LS, 'null')); } catch (e) { return null; } }
+async function chaveDaSenha(senha, salB64, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+  return paraB64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: deB64(salB64), iterations: iter }, base, 256));
+}
+const chaveAES = k => crypto.subtle.importKey('raw', deB64(k), 'AES-GCM', false, ['encrypt', 'decrypt']);
+const conteudoCofre = () => ({ github: ghToken, gemini: iaKey, geminiModelo: iaModelo, geminiWeb: iaWeb, brapi: state.brapiToken || '', chat: chat.slice(-40) });
+async function cifrarCofre(c) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)); const txt = new TextEncoder().encode(JSON.stringify(conteudoCofre()));
+  const cif = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chaveAES(c.k), txt)); let bin = ''; for (let i = 0; i < cif.length; i += 0x8000) bin += String.fromCharCode.apply(null, cif.subarray(i, i + 0x8000));
+  return { app: 'carteirapro-cofre', v: 1, em: Date.now(), iter: c.iter, sal: c.sal, iv: paraB64(iv), dados: btoa(bin) };
+}
+async function decifrarCofre(arq, k) { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(arq.iv) }, await chaveAES(k), deB64(arq.dados)))); }
+// Depois de criada, a cópia no repositório privado se atualiza sozinha quando algo muda.
+async function guardarCofre() {
+  const c = lerCofre(); if (!c || !ghToken || guardarCofre.rodando) return; guardarCofre.rodando = true;
+  try {
+    const h = paraB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(c.sal + JSON.stringify(conteudoCofre())))); if (h === c.hash) return;
+    const r = await ghLer(GH.priv, COFRE_ARQ); await ghGravar(GH.priv, COFRE_ARQ, await cifrarCofre(c), r.sha, 'app: cópia protegida');
+    if (lerCofre()) gravarLS(COFRE_LS, JSON.stringify({ ...c, hash: h, em: Date.now() })); renderCofre();
+  } catch (e) { /* tenta na próxima abertura */ } finally { guardarCofre.rodando = false; }
+}
+function agendarCofre() { if (!lerCofre()) return; clearTimeout(agendarCofre.t); agendarCofre.t = setTimeout(guardarCofre, 5000); }
+function renderCofre() {
+  const c = lerCofre(); $('cofre-status').textContent = c ? `Protegido • ${c.em ? tempoRel(c.em) : 'só no arquivo'}` : 'Ainda não protegido';
+  $('cofre-icone').className = `w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${c ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}`;
+}
+let cofreArquivo = null;
+function abrirCofre(arq) {
+  cofreArquivo = arq || null; $('cofre-titulo').textContent = arq ? 'Restaurar cópia' : 'Criar senha da cópia'; $('cofre-senha').value = ''; $('cofre-senha2').value = '';
+  $('cofre-senha2').classList.toggle('hidden', !!arq); $('cofre-dica').textContent = arq ? 'Digite a senha que você criou.' : 'Sem ela não dá para abrir a cópia. Guarde num lugar seguro.';
+  $('btn-cofre-ok').textContent = arq ? 'Restaurar' : 'Proteger e salvar arquivo'; abrir('modal-cofre');
+}
+async function confirmarCofre(ev) {
+  ev.preventDefault(); const senha = $('cofre-senha').value; const b = $('btn-cofre-ok');
+  if (cofreArquivo) {
+    b.disabled = true;
+    try {
+      const arq = cofreArquivo; const k = await chaveDaSenha(senha, arq.sal, arq.iter); let d = await decifrarCofre(arq, k).catch(() => { throw new Error('Senha errada.'); });
+      if (d.github) { ghToken = d.github; try { const r = await ghLer(GH.priv, COFRE_ARQ); if (r.json && num(r.json.em) > num(arq.em)) d = await decifrarCofre(r.json, k); } catch (e) { /* fica com a do arquivo */ } }
+      ghToken = d.github || ghToken; iaKey = d.gemini || ''; iaModelo = d.geminiModelo || IA.modeloPadrao; iaWeb = d.geminiWeb !== false; chat = Array.isArray(d.chat) ? d.chat : [];
+      [['carteirapro_gh', ghToken], ['carteirapro_gemini', iaKey], ['carteirapro_gemini_modelo', iaModelo], ['carteirapro_gemini_web', iaWeb ? '1' : '0'], [COFRE_LS, JSON.stringify({ sal: arq.sal, iter: arq.iter, k, em: arq.em })]].forEach(([a, v]) => gravarLS(a, v));
+      if (d.brapi) state.brapiToken = d.brapi; salvarChat(); saveState(); fechar('modal-cofre'); fechar('modal-config'); renderAll(); toast('Cópia restaurada.');
+      if (ghToken) { await pullPessoal(); carregarCartoes(true); } atualizarDados(false);
+    } catch (e) { toast(e.message === 'Senha errada.' ? e.message : 'Não consegui abrir essa cópia.'); } finally { b.disabled = false; }
+    return;
+  }
+  if (senha.length < 8) return toast('Use pelo menos 8 caracteres.');
+  if (senha !== $('cofre-senha2').value) return toast('As senhas não são iguais.');
+  b.disabled = true;
+  try {
+    const sal = paraB64(crypto.getRandomValues(new Uint8Array(16))); const c = { sal, iter: COFRE_ITER, k: await chaveDaSenha(senha, sal, COFRE_ITER) };
+    cofrePronto = await cifrarCofre(c); gravarLS(COFRE_LS, JSON.stringify(c)); fechar('modal-cofre'); renderCofre(); guardarCofre();
+    toast('Cópia protegida.', { txt: 'Salvar arquivo', fn: salvarArquivoCofre });
+  } catch (e) { toast('Não consegui proteger: ' + e.message); } finally { b.disabled = false; }
+}
+let cofrePronto = null;
+async function salvarArquivoCofre() { const c = lerCofre(); if (!c) return abrirCofre(); await baixar('carteirapro-copia.json', JSON.stringify(cofrePronto || await cifrarCofre(c)), 'application/json'); cofrePronto = null; }
+function lerArquivoCofre(ev) {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; f.text().then(t => { const j = JSON.parse(t); if (j.app !== 'carteirapro-cofre') throw 0; abrirCofre(j); }).catch(() => toast('Este arquivo não é uma cópia protegida.'));
+}
+
+// =====================================================================
+// AVISOS NO IPHONE (quem envia é a rotina do repositório privado, depois de ler os bancos)
+// =====================================================================
+const AVISOS_ARQ = 'avisos.json', AVISOS_LS = 'carteirapro_avisos';
+const AVISOS_TIPOS = { fatura: ['Fatura vencendo', 'credit-card'], provento: ['Provento caindo', 'coins'], limite: ['Limite quase cheio', 'gauge'] };
+const podeAvisar = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function lerAvisos() { try { return JSON.parse(lerLS(AVISOS_LS, 'null')); } catch (e) { return null; } }
+const b64url = t => t.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), deB64url = t => deB64(t.replace(/-/g, '+').replace(/_/g, '/'));
+async function gravarAvisos(tipos) {
+  const r = await ghLer(GH.priv, AVISOS_ARQ); const cfg = r.json || {};
+  if (!cfg.vapid) {
+    const par = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    cfg.vapid = { publica: b64url(paraB64(await crypto.subtle.exportKey('raw', par.publicKey))), privada: (await crypto.subtle.exportKey('jwk', par.privateKey)).d };
+  }
+  const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription(); const chave = deB64url(cfg.vapid.publica);
+  if (sub && b64url(paraB64(sub.options.applicationServerKey || new ArrayBuffer(0))) !== cfg.vapid.publica) { await sub.unsubscribe(); sub = null; }
+  const algum = Object.values(tipos).some(Boolean);
+  if (algum && !sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave });
+  const antigo = (lerAvisos() || {}).endpoint; cfg.aparelhos = (cfg.aparelhos || []).filter(a => a.endpoint !== antigo && (!sub || a.endpoint !== sub.endpoint));
+  if (algum) { const j = sub.toJSON(); cfg.aparelhos.push({ endpoint: j.endpoint, keys: j.keys, tipos }); }
+  await ghGravar(GH.priv, AVISOS_ARQ, cfg, r.sha, 'app: avisos'); if (!algum && sub) await sub.unsubscribe();
+  gravarLS(AVISOS_LS, JSON.stringify({ tipos, endpoint: algum ? sub.endpoint : null }));
+}
+async function alternarAviso(k) {
+  if (alternarAviso.rodando) return;
+  if (!podeAvisar()) return toast('Abra pelo ícone na Tela de Início para receber avisos.');
+  if (!ghToken) return toast('Conecte o GitHub primeiro.');
+  const atual = lerAvisos(); const ligado = atual && atual.endpoint; const tipos = ligado ? { ...atual.tipos } : Object.fromEntries(Object.keys(AVISOS_TIPOS).map(x => [x, !k || x === k]));
+  if (ligado && k) tipos[k] = !tipos[k];
+  alternarAviso.rodando = true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') return toast('Avisos bloqueados. Libere em Ajustes, Notificações, CarteiraPro.');
+    await gravarAvisos(tipos); if (!ligado) toast('Avisos ligados.');
+  } catch (e) { toast('Não consegui mudar os avisos: ' + e.message); } finally { alternarAviso.rodando = false; renderAvisos(); renderAll(); }
+}
+function renderAvisos() {
+  const a = lerAvisos(); $('cfg-avisos').innerHTML = Object.entries(AVISOS_TIPOS).map(([k, [n, i]]) => { const on = !!(a && a.endpoint && a.tipos[k]); return `<button type="button" data-aviso="${k}" aria-pressed="${on}" class="rounded-2xl p-3 text-center border ${on ? 'bg-violet-600 border-violet-600 text-white' : 'bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-iosborder text-zinc-500'}"><i data-lucide="${i}" class="w-6 h-6 mx-auto"></i><span class="block text-[11px] font-semibold mt-1.5 leading-tight">${n}</span></button>`; }).join('');
+  lucide.createIcons();
+}
+
+// =====================================================================
 // IMPORTAR EXCEL DA ÁREA DO INVESTIDOR B3
 // =====================================================================
 function carregarScript(src) { return new Promise((ok, err) => { if (window.XLSX) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => err(new Error('não carregou o leitor de Excel')); document.head.appendChild(s); }); }
@@ -1691,7 +1954,7 @@ function abrirConfig() {
   $('cfg-token').value = state.brapiToken || ''; $('cfg-auto').checked = !!state.autoRefresh;
   $('cfg-dia').value = state.aporte.dia; $('cfg-lim').value = state.aporte.limiteAtivo; $('cfg-lime').value = state.aporte.limiteExposicao;
   $('cfg-gh').value = ghToken; renderSyncInfo();
-  renderCfgCartoes();
+  renderCfgCartoes(); renderCofre(); renderAvisos();
   $('cfg-gemini').value = iaKey; $('cfg-gemini-modelo').value = iaModelo; $('cfg-gemini-web').checked = iaWeb;
   $('cfg-gemini-status').textContent = iaKey ? `Usando ${iaModelo}.` : 'Sem chave: a IA usa só as regras do app.';
   $('cfg-memoria').innerHTML = (state.iaMemoria || []).length ? state.iaMemoria.map(m => `<p class="text-xs p-2 rounded-xl bg-white dark:bg-ioscard">${esc(m)}</p>`).join('') : '<p class="sub">Nada ainda. A IA anota suas preferências conforme vocês conversam.</p>';
@@ -1780,6 +2043,12 @@ document.addEventListener('click', ev => {
   if (d.filtro) { filtroClasse = d.filtro; renderCarteira(resumo()); return lucide.createIcons(); }
   if (d.trade || d.venda) { fechar('modal-noticias'); return abrirTrade(d.trade || d.venda, '', '', d.venda ? 'V' : 'C'); }
   if (d.editar) { fechar('modal-noticias'); return abrirAtivo(d.editar); }
+  if (d.evo) { evoModo = d.evo; renderEvolucao(resumo()); return lucide.createIcons(); }
+  if (d.irAno) { irAno = d.irAno; renderIR(); return lucide.createIcons(); }
+  if (d.irCopiar) { navigator.clipboard.writeText(textoIR(dadosIR(irAno).bens[d.irCopiar], irAno)).then(() => toast('Descrição copiada.'), () => toast('Não consegui copiar.')); return; }
+  if (d.aviso) return alternarAviso(d.aviso);
+  if ('avisosSim' in d) return alternarAviso();
+  if ('avisosNao' in d) { gravarLS('carteirapro_avisos_nao', '1'); return renderAll(); }
   if (d.tema) { state.theme = d.tema; saveState(); return renderAll(); }
   if (d.noticias) return abrirDetalhes(d.noticias);
   if (d.delTrade) return apagarItem('trades', d.delTrade, 'Movimentação apagada.');
@@ -1862,7 +2131,12 @@ $('btn-apagar').addEventListener('click', e => {
   try { Object.keys(localStorage).filter(k => k.startsWith('carteirapro')).forEach(k => localStorage.removeItem(k)); } catch (err) { /* sem storage */ }
   location.reload();
 });
-document.addEventListener('change', e => { if (e.target.id === 'onb-import') importarArquivo(e); });
+document.addEventListener('change', e => { if (e.target.id === 'onb-import') importarArquivo(e); if ('cofreArquivo' in e.target.dataset) lerArquivoCofre(e); });
+$('btn-ideal').addEventListener('click', abrirIdeal); $('btn-ir').addEventListener('click', abrirIR);
+$('ideal-lista').addEventListener('input', e => { if (e.target.dataset.ideal) mudarIdeal(e.target.dataset.ideal, num(e.target.value)); });
+$('ideal-lista').addEventListener('change', renderAll);
+$('btn-ideal-iguais').addEventListener('click', () => { state.metasAtivos = {}; saveState(); renderSheetIdeal(); renderAll(); });
+$('btn-cofre').addEventListener('click', () => lerCofre() ? salvarArquivoCofre() : abrirCofre()); $('form-cofre').addEventListener('submit', confirmarCofre);
 // Folhas: tocar fora, Esc ou arrastar para baixo fecha.
 document.querySelectorAll('.sheet').forEach(m => {
   const corpo = m.firstElementChild; corpo.tabIndex = -1; corpo.setAttribute('role', 'dialog'); corpo.setAttribute('aria-modal', 'true'); corpo.setAttribute('aria-label', (corpo.querySelector('h3') || {}).textContent || '');
@@ -1904,6 +2178,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     const vigiar = w => { if (w) w.addEventListener('statechange', assumir); };
     assumir(); vigiar(r.installing); r.addEventListener('updatefound', () => vigiar(r.installing));
   }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && ABAS.includes(e.data.aba)) irPara(e.data.aba); });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!jaTinha || trocou) return; trocou = true;
     const livre = !modalAberto() && !iaOcupada && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
@@ -1913,13 +2188,14 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 Chart.defaults.color = '#a1a1aa'; Chart.defaults.font.family = getComputedStyle(document.body).fontFamily; Chart.defaults.font.size = 11;
 
+const abaPedida = new URLSearchParams(location.search).get('aba'); if (ABAS.includes(abaPedida)) { activeTab = abaPedida; history.replaceState(null, '', location.pathname); }
 sync.hash = hashPessoal();
 renderAll();
 window.carteiraproIniciou();
 (async () => {
   if (ghToken) { await pullPessoal(); carregarCartoes(false); }
   if (state.autoRefresh && precisaAtualizar()) await atualizarDados(false); else sincronizarTickers();
-  planoAutomatico();
+  planoAutomatico(); guardarCofre();
 })();
 setInterval(renderHeader, 60000);
 }
