@@ -128,7 +128,8 @@
       </button>
 
       <div id="card-evolucao" class="card hidden">
-        <div class="flex items-baseline justify-between"><h3 class="h3">Evolução</h3><span id="evolucao-info" class="sub"></span></div>
+        <div class="flex items-center justify-between gap-2"><div><h3 class="h3">Evolução</h3><span id="evolucao-info" class="sub"></span></div><div class="grid grid-cols-2 gap-1 p-1 tile"><button type="button" data-evo="reais" class="seg px-3 !py-1.5 !text-xs">R$</button><button type="button" data-evo="pct" class="seg px-3 !py-1.5 !text-xs">vs CDI</button></div></div>
+        <div id="evolucao-placar" class="grid grid-cols-3 gap-2 mt-3"></div>
         <div class="relative h-48 mt-2"><canvas id="chart-evolucao" role="img" aria-label="Evolução do patrimônio"></canvas></div>
       </div>
 
@@ -203,6 +204,13 @@
           <button id="btn-novo-ativo" type="button" class="icon-btn" title="Novo ativo"><i data-lucide="plus" class="w-4 h-4"></i></button>
         </div>
       </div>
+      <div id="card-ideal" class="card hidden">
+        <div class="flex items-center justify-between"><h3 class="h3">Carteira ideal</h3><button id="btn-ideal" type="button" class="text-xs font-semibold text-violet-500">Ajustar</button></div>
+        <div class="flex items-center gap-4 mt-3">
+          <div class="relative w-32 h-32 shrink-0"><canvas id="chart-ideal" role="img" aria-label="Carteira de hoje por fora e a ideal por dentro"></canvas><div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"><span id="ideal-pct" class="text-lg font-bold leading-none"></span><span class="text-[10px] text-zinc-500">no alvo</span></div></div>
+          <div class="flex-1 min-w-0"><p class="sub">Próximo aporte <strong id="ideal-valor" class="text-zinc-900 dark:text-zinc-100"></strong></p><div id="ideal-compras" class="space-y-2 mt-2"></div></div>
+        </div>
+      </div>
       <div id="filtros" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       <div id="lista-ativos" class="space-y-2"></div>
       <details class="card">
@@ -227,6 +235,7 @@
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-xl font-bold tracking-tight">Proventos</h2>
         <div class="flex gap-1.5">
+          <button id="btn-ir" type="button" class="icon-btn" title="Imposto de Renda"><i data-lucide="landmark" class="w-4 h-4"></i></button>
           <button id="btn-ics" type="button" class="icon-btn" title="Adicionar ao Calendário"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
           <button id="btn-anuncio" type="button" class="icon-btn" title="Lançar anúncio"><i data-lucide="megaphone" class="w-4 h-4"></i></button>
         </div>
@@ -311,7 +320,7 @@
     <div class="max-w-3xl mx-auto px-2 pt-2 grid grid-cols-5 gap-1">
       <button type="button" data-tab="inicio" class="tab-btn flex flex-col items-center py-1"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Início</span></button>
       <button type="button" data-tab="carteira" class="tab-btn flex flex-col items-center py-1"><i data-lucide="pie-chart" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Carteira</span></button>
-      <button type="button" data-tab="ia" class="tab-btn flex flex-col items-center -mt-5"><span class="w-12 h-12 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/40"><i data-lucide="sparkles" class="w-6 h-6"></i></span><span class="text-[10px] font-semibold mt-0.5">IA</span></button>
+      <button type="button" data-tab="ia" aria-label="IA" class="tab-btn flex items-center justify-center"><span class="w-11 h-11 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-violet-600/30"><i data-lucide="sparkles" class="w-5 h-5"></i></span></button>
       <button type="button" data-tab="cartoes" class="tab-btn flex flex-col items-center py-1"><i data-lucide="credit-card" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Cartões</span></button>
       <button type="button" data-tab="metas" class="tab-btn flex flex-col items-center py-1"><i data-lucide="target" class="w-5 h-5"></i><span class="text-[10px] font-semibold mt-0.5">Metas</span></button>
     </div>
@@ -541,12 +550,42 @@
     </div>
   </div>
 
+  <!-- ===== CARTEIRA IDEAL ===== -->
+  <div id="modal-ideal" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between"><div><h3 class="text-lg font-bold">Carteira ideal</h3><p class="sub">hoje e <strong>meta</strong></p></div><button type="button" data-close="modal-ideal" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div id="ideal-lista" class="space-y-6"></div>
+      <button id="btn-ideal-iguais" type="button" class="btn w-full"><i data-lucide="equal" class="w-4 h-4"></i>Dividir por igual</button>
+    </div>
+  </div>
+
+  <!-- ===== IMPOSTO DE RENDA ===== -->
+  <div id="modal-ir" class="sheet hidden ios-blur">
+    <div class="sheet-body">
+      <div class="flex items-center justify-between"><h3 class="text-lg font-bold">Imposto de Renda</h3><button type="button" data-close="modal-ir" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div id="ir-anos" class="flex gap-2"></div>
+      <div id="ir-corpo" class="space-y-5"></div>
+    </div>
+  </div>
+
   <!-- ===== MODAL CONFIG ===== -->
   <div id="modal-config" class="sheet hidden ios-blur">
     <div class="sheet-body">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold">Configurações</h3>
         <button type="button" data-close="modal-config" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="font-bold text-sm flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-violet-500"></i>Avisos no iPhone</p>
+        <div id="cfg-avisos" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="tile p-3 flex items-center gap-3">
+        <span id="cofre-icone"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+        <div class="flex-1 min-w-0"><p class="font-bold text-sm">Chaves e conversa</p><p id="cofre-status" class="text-zinc-500"></p></div>
+        <label class="btn px-3 cursor-pointer" title="Restaurar cópia"><i data-lucide="upload" class="w-4 h-4"></i><input type="file" accept=".json,application/json" class="hidden" data-cofre-arquivo /></label>
+        <button id="btn-cofre" type="button" class="btn-pri px-3" title="Salvar cópia protegida"><i data-lucide="download" class="w-4 h-4"></i></button>
       </div>
 
       <div class="space-y-2.5">
@@ -634,6 +673,18 @@
       </div>
       <p id="cfg-versao" class="text-center text-zinc-500"></p>
     </div>
+  </div>
+
+  <!-- ===== CÓPIA PROTEGIDA ===== -->
+  <div id="modal-cofre" class="sheet hidden ios-blur">
+    <form id="form-cofre" class="sheet-body">
+      <div class="flex items-center justify-between"><h3 id="cofre-titulo" class="text-lg font-bold"></h3><button type="button" data-close="modal-cofre" class="p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div class="flex justify-center"><span class="w-16 h-16 rounded-3xl bg-violet-500/15 text-violet-500 flex items-center justify-center"><i data-lucide="shield-check" class="w-8 h-8"></i></span></div>
+      <input id="cofre-senha" type="password" autocomplete="off" placeholder="Senha" aria-label="Senha" class="inp" />
+      <input id="cofre-senha2" type="password" autocomplete="off" placeholder="Repita a senha" aria-label="Repita a senha" class="inp" />
+      <p id="cofre-dica" class="sub text-center"></p>
+      <button id="btn-cofre-ok" type="submit" class="btn-pri w-full py-3"></button>
+    </form>
   </div>
 
   <div id="toast" role="status" aria-live="polite" class="hidden fixed left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold shadow-2xl max-w-[90vw] text-center" style="top:calc(var(--safe-top) + 64px)"></div>

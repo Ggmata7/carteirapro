@@ -49,6 +49,15 @@ class Noticias(unittest.TestCase):
 
 
 class Historico(unittest.TestCase):
+    def test_indices_mantem_o_que_ja_tinha_se_a_fonte_falhar(self):
+        def falso(url, **k):
+            if 'BVSP' in url:
+                raise OSError('fora do ar')
+            return [{'data': '23/12/2026', 'valor': '0,050788'}]
+        with mock.patch.object(coletar, 'http_json', falso):
+            r = coletar.indices({'ibov': [['2026-12-22', 1]]})
+        self.assertEqual(r, {'ibov': [['2026-12-22', 1]], 'cdi': [['2026-12-23', 0.050788]]})
+
     def test_um_ponto_por_semana(self):
         dias = [(dt.date(2026, 12, 14) + dt.timedelta(days=i), 10 + i) for i in range(12)]
         self.assertEqual([x[0] for x in coletar.semanal(dias)], ['2026-12-20', '2026-12-25'])

@@ -73,10 +73,11 @@ async function abrir({ estado = CARTEIRA(), remoto = null, sw = 'block', extra =
     const u = r.request().url();
     if (u.includes('mercado.json')) return r.fulfill({ json: MERCADO });
     if (remoto && u.includes('api.github.com')) {
-      if (r.request().method() === 'PUT') { const b = JSON.parse(r.request().postData()); remoto.gravado = JSON.parse(Buffer.from(b.content, 'base64')); return r.fulfill({ json: { content: { sha: 'n' } } }); }
+      if (r.request().method() === 'PUT') { const b = JSON.parse(r.request().postData()); remoto.gravado = JSON.parse(Buffer.from(b.content, 'base64')); (remoto.arquivos ||= {})[u.split('/').pop()] = remoto.gravado; return r.fulfill({ json: { content: { sha: 'n' } } }); }
       if (u.includes('/carteira.json')) return r.fulfill({ json: { sha: 's', content: Buffer.from(JSON.stringify(remoto.carteira)).toString('base64') } });
       if (u.includes('/cartoes.json')) return r.fulfill({ json: CARTOES });
       if (u.includes('/historico.json')) return r.fulfill({ json: HISTORICO });
+      return r.fulfill({ status: 404, json: {} });
     }
     return r.abort();
   });
@@ -235,4 +236,78 @@ test('quem tem a versão antiga instalada passa para a nova sem tela vazia', asy
   await pg.goto(base); await pg.waitForFunction(() => window.carteiraproPronto);
   assert.equal(await pg.locator('i[data-lucide]').count(), 0); assert.deepEqual(erros, []);
   await ctx.close();
+});
+
+test('carteira ideal: metas somam 100%, ajustar um ativo mexe só na classe dele e o aporte vai onde falta', async () => {
+  const a = await abrir(); await a.ir('carteira');
+  const ver = () => a.pg.evaluate(() => { const s = resumo(); const i = carteiraIdeal(s); return { soma: i.reduce((t, x) => t + x.meta, 0), metas: Object.fromEntries(i.map(x => [x.nome, x.meta])), ap: aporteIdeal(i, s.totalAtual, 2000) }; });
+  const x = await ver(); assert.ok(Math.abs(x.soma - 100) < 1e-6);
+  // Ação está acima da meta (5000 de 7000); a maior falta é em FII.
+  assert.deepEqual(x.ap.compras.map(c => [c.nome, c.qtd]), [['FUND11', 20]]);
+  assert.ok(x.ap.compras.reduce((t, c) => t + c.compra, 0) <= 2000 && x.ap.sobra === 0);
+  await a.pg.getByRole('button', { name: 'Ajustar' }).click(); await a.pg.getByText('Dividir por igual').waitFor();
+  assert.equal(await a.pg.locator('#ideal-lista input[type=range]').count(), 3);
+  await a.fim();
+});
+
+test('ajuste da carteira ideal sincroniza e se mantém na soma da classe', async () => {
+  const e = CARTEIRA(); e.assets.push({ ticker: 'NOVO3', nome: 'Outra', classe: 'Ação', exposicao: 'Bancos', cotacao: 10 }); e.trades.push({ id: 't9', ticker: 'NOVO3', tipo: 'C', data: '2026-02-01', qtd: 10, preco: 10, taxas: 0 });
+  const remoto = { carteira: e }; const a = await abrir({ estado: { ...e, syncOk: true }, remoto }); await a.ir('carteira');
+  await a.pg.locator('#btn-ideal').click(); await a.pg.locator('[data-ideal="TEST3"]').fill('30');
+  assert.deepEqual((await a.ler()).metasAtivos, { TEST3: 30, NOVO3: 5 });
+  await a.pg.clock.runFor(3000); await a.pg.waitForTimeout(300);
+  assert.deepEqual(remoto.gravado.metasAtivos, { TEST3: 30, NOVO3: 5 });
+  await a.fim();
+});
+
+test('rentabilidade desconta aporte, soma provento e compara com CDI e Ibovespa', async () => {
+  const a = await abrir();
+  const r = await a.pg.evaluate(() => rentabilidade([{ d: '2026-12-01', total: 1000, aplicado: 1000 }, { d: '2026-12-02', total: 1600, aplicado: 1500 }, { d: '2026-12-03', total: 1600, aplicado: 1500 }],
+    { ibov: [['2026-11-30', 100], ['2026-12-02', 110]], cdi: [['2026-11-30', 9], ['2026-12-01', 1], ['2026-12-02', 1], ['2026-12-03', 9]] }));
+  assert.deepEqual([r.carteira, r.ibov, r.cdi].map(s => s.map(v => +v.toFixed(4))), [[0, 10, 10], [0, 10, 10], [0, 1, 2.01]]);
+  await a.fim();
+});
+
+test('imposto de renda separa JCP, usa custo médio e marca venda tributada', async () => {
+  const e = CARTEIRA(); e.trades.push({ id: 'v1', ticker: 'TEST3', tipo: 'V', data: '2026-03-10', qtd: 20, preco: 50, taxas: 0 }, { id: 'v2', ticker: 'FUND11', tipo: 'V', data: '2026-04-10', qtd: 2, preco: 105, taxas: 0 });
+  const a = await abrir({ estado: e }); await a.ir('agenda'); await a.pg.locator('#btn-ir').click();
+  const d = await a.pg.evaluate(() => dadosIR('2026'));
+  assert.deepEqual(d.vendas.map(v => [v.mes, v.lucro, v.imposto]), [['2026-03', 100, false], ['2026-04', 20, true]]);
+  assert.deepEqual(d.bens.map(b => [b.t, b.custo]), [['TEST3', 3600], ['RF-CDB', 950], ['FUND11', 760]]);
+  assert.equal(d.jcp, 132); assert.equal(d.isento, 87.2);
+  await a.pg.locator('#modal-ir').getByText('conferir DARF').waitFor();
+  await a.fim();
+});
+
+test('cópia protegida: senha errada não abre, a certa devolve chaves e conversa num aparelho novo', async () => {
+  const chat = [{ de: 'eu', papel: 'user', texto: 'oi', em: 1 }];
+  const remoto = { carteira: CARTEIRA() }; const a = await abrir({ remoto, extra: { carteirapro_gemini: 'gem-ficticia', carteirapro_chat: JSON.stringify(chat) } });
+  await a.pg.locator('#btn-open-config').click(); await a.pg.locator('#btn-cofre').click();
+  await a.pg.locator('#cofre-senha').fill('senha-boa-1'); await a.pg.locator('#cofre-senha2').fill('senha-boa-1'); await a.pg.locator('#btn-cofre-ok').click();
+  await a.pg.waitForFunction(() => localStorage.carteirapro_cofre);
+  for (let i = 0; i < 50 && !(remoto.arquivos || {})['cofre.json']; i++) await new Promise(ok => setTimeout(ok, 100));
+  const arq = JSON.stringify(remoto.arquivos['cofre.json']); assert.ok(!/ficticia|ficticio|"oi"/.test(arq)); await a.fim();
+  const b = await abrir({ estado: { version: 2, assets: [], trades: [] } });
+  await b.pg.locator('#onboarding [data-cofre-arquivo]').setInputFiles({ name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(arq) });
+  await b.pg.locator('#cofre-senha').fill('errada-123'); await b.pg.locator('#btn-cofre-ok').click(); await b.pg.getByText('Senha errada.').waitFor();
+  assert.equal(await b.pg.evaluate(() => localStorage.carteirapro_gemini), undefined);
+  await b.pg.locator('#cofre-senha').fill('senha-boa-1'); await b.pg.locator('#btn-cofre-ok').click(); await b.pg.waitForFunction(() => localStorage.carteirapro_gemini === 'gem-ficticia');
+  assert.deepEqual(await b.pg.evaluate(() => [localStorage.carteirapro_gh, JSON.parse(localStorage.carteirapro_chat)[0].texto]), ['ficticio', 'oi']);
+  await b.ctx.close();
+});
+
+test('avisos: ligar grava a chave e o aparelho no repositório privado; desligar remove', async () => {
+  const remoto = { carteira: CARTEIRA() }; const a = await abrir({ remoto }); // com service worker ativo, o Safari ignora o GitHub de mentira
+  await a.pg.evaluate(() => {
+    let sub = null; const f = { subscribe: async o => sub = { endpoint: 'https://push.exemplo/1', options: { applicationServerKey: o.applicationServerKey.buffer }, toJSON: () => ({ endpoint: 'https://push.exemplo/1', keys: { p256dh: 'p', auth: 'a' } }), unsubscribe: async () => { sub = null; } }, getSubscription: async () => sub };
+    window.PushManager = window.PushManager || function () {}; window.Notification = { permission: 'default', requestPermission: async () => 'granted' };
+    Object.defineProperty(navigator.serviceWorker, 'ready', { value: Promise.resolve({ pushManager: f }) });
+  });
+  await a.pg.locator('#btn-open-config').click(); await a.pg.locator('[data-aviso="limite"]').click();
+  await a.pg.locator('[data-aviso="limite"][aria-pressed="true"]').waitFor();
+  const g = remoto.arquivos['avisos.json']; assert.equal(Buffer.from(g.vapid.publica, 'base64url').length, 65); assert.equal(Buffer.from(g.vapid.privada, 'base64url').length, 32);
+  assert.deepEqual(g.aparelhos.map(x => [x.endpoint, x.tipos]), [['https://push.exemplo/1', { fatura: false, provento: false, limite: true }]]);
+  await a.pg.locator('[data-aviso="limite"]').click(); await a.pg.locator('[data-aviso="limite"][aria-pressed="false"]').waitFor();
+  assert.deepEqual(remoto.arquivos['avisos.json'].aparelhos, []);
+  await a.ctx.close();
 });
