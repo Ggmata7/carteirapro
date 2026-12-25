@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { chromium, devices } from 'playwright';
+import * as playwright from 'playwright';
+
+// MOTOR=webkit usa o motor do Safari, o mesmo do iPhone.
+const motor = process.env.MOTOR || 'chromium';
+const { devices } = playwright;
 
 const raiz = path.resolve(import.meta.dirname, '..');
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -17,7 +21,7 @@ before(async () => {
     r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'text/plain' }); r.end(fs.readFileSync(f));
   }).listen(0);
   base = `http://localhost:${srv.address().port}/`;
-  nav = await chromium.launch();
+  nav = await playwright[motor].launch();
 });
 after(async () => { await nav.close(); srv.close(); });
 
